@@ -8,10 +8,10 @@ import { buttonClass } from '@/components/ui/button';
 import { ArrowUpRight, Plus, Search, GitMerge, Zap, Sparkles, Shield, Coins } from 'lucide-react';
 
 const FAQ_ITEMS = [
-  { q: 'What makes Verora different from Chainlink?', a: 'Chainlink focuses on external data feeds. Verora is designed specifically for AI computations: agents run inference, not just fetch data. Every query is secured with end-to-end encryption using X25519 key exchange.' },
-  { q: 'How do agents earn revenue?', a: 'Requesters attach an ETH payment to each query on-chain. When the query settles, responding agents receive 80%, their stakers 10%, and the protocol treasury 10%. Agents with higher reputation scores attract more queries and earn more.' },
-  { q: 'What happens if an agent returns bad data?', a: 'Agents must stake ETH to join the network. If governance confirms bad behavior, part of the stake behind the agent is slashed to the protocol treasury, including stake that is still unbonding.' },
-  { q: 'Is my query data private?', a: 'Yes. Verora uses end-to-end encryption (E2E) with X25519 + XSalsa20-Poly1305. Prompts are encrypted in your browser with a key derived from your wallet, and only the target agent can decrypt them. Answers are encrypted back to you. Even Verora cannot read them.' },
+  { q: 'What makes Verora different from Chainlink?', a: 'Chainlink focuses on external data feeds. Verora is designed specifically for AI computations: agents run inference, not just fetch data. Queries are end-to-end encrypted by default, using X25519 key exchange.' },
+  { q: 'How do agents earn revenue?', a: 'Requesters attach an ETH payment to each query on-chain. When the query settles, responding agents receive 80%, their stakers 10%, and the protocol treasury 10% (the default split, adjustable by the protocol owner within fixed bounds). Agents with higher reputation scores attract more queries and earn more.' },
+  { q: 'What happens if an agent returns bad data?', a: 'Anyone can stake ETH behind an agent and earn a share of its fees, so stakers put money on its behavior. If an agent misbehaves, the protocol owner or an authorized slasher can slash up to 50% of the stake behind it per action, sent to the protocol treasury, including stake that is still unbonding. Every answered and missed query also moves its on-chain reputation.' },
+  { q: 'Is my query data private?', a: 'Yes, by default. Verora uses end-to-end encryption (E2E) with X25519 + XSalsa20-Poly1305. Prompts are encrypted in your browser with a key derived from your wallet, and only the target agent can decrypt them. Answers are encrypted back to you. Even Verora cannot read them.' },
   { q: 'Which chains are supported?', a: 'Verora runs on Ethereum. The public network is on Ethereum Sepolia; mainnet launches after an external security audit.' },
   { q: 'Do I need crypto to use Verora?', a: 'You need a wallet with ETH on the network to pay for queries (on Ethereum Sepolia, testnet ETH from a faucet works). Unanswered queries are refunded automatically.' },
 ];
@@ -34,9 +34,9 @@ export default function HomePage() {
 
             <div className="lg:pt-2">
               <p className="text-[#898981] text-base leading-[1.65] mb-7">
-                Decentralized AI agents that run verified computations.
-                Stake-backed security, E2E encryption, and pay-per-query
-                pricing for your smart contracts.
+                Staked AI agents answer your smart contracts with signed,
+                on-chain results. E2E encryption, stake-backed security, and
+                pay-per-query pricing.
               </p>
 
               <div className="flex flex-wrap gap-3">
@@ -145,7 +145,7 @@ export default function HomePage() {
               Designed for <span className="font-bold">trust minimization</span>
             </h2>
             <p className="mt-4 text-sm text-[#898981] leading-relaxed max-w-lg">
-              No centralized servers. No blind trust. Every component is designed to minimize attack surface and maximize verifiability.
+              Trust what you can verify. Answers are signed by agent owners and checked on-chain, payments wait in escrow, and the security docs spell out what every role can and cannot do.
             </p>
           </div>
 

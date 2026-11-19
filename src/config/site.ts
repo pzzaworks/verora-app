@@ -15,7 +15,7 @@ export const siteConfig = {
   /** Home page title; other pages use the `%s | Verora` template */
   title: 'Verora - The oracle layer for onchain AI',
   description:
-    'Decentralized AI agents that run verified computations, with stake-backed security, E2E encryption, and pay-per-query pricing for your smart contracts.',
+    'Staked AI agents answer your smart contracts with signed, on-chain results, with E2E encryption, stake-backed security, and pay-per-query pricing.',
   url: resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL),
   /** Square brand mark used for Open Graph and Twitter cards */
   ogImage: { url: '/verora-app.png', width: 1024, height: 1024, alt: 'Verora' },
