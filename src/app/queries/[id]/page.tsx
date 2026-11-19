@@ -118,8 +118,8 @@ function statusTone(status: QueryStatus): StatusTone {
 const Dash = () => <span className="text-[13px] text-[#a0a098]">-</span>;
 
 // Column layouts for the agents table: Agent, Status, Answer on phones; Paid joins at md; all six at lg
-const AGENT_COLS = 'grid-cols-[minmax(0,1fr)_96px_132px] md:grid-cols-[minmax(0,1fr)_130px_120px_180px] lg:grid-cols-[minmax(0,1fr)_130px_180px_160px_120px_180px]';
-const PAYOUT_COLS = 'grid-cols-[minmax(0,1fr)_72px_112px] sm:grid-cols-[minmax(0,1fr)_120px_140px]';
+const AGENT_COLS = 'grid-cols-[minmax(0,1fr)_132px] sm:grid-cols-[minmax(0,1fr)_96px_132px] md:grid-cols-[minmax(0,1fr)_130px_120px_180px] lg:grid-cols-[minmax(0,1fr)_130px_180px_160px_120px_180px]';
+const PAYOUT_COLS = 'grid-cols-[minmax(0,1fr)_56px_112px] sm:grid-cols-[minmax(0,1fr)_120px_140px]';
 
 export default function QueryDetailPage() {
   const params = useParams<{ id: string }>();
@@ -460,7 +460,7 @@ export default function QueryDetailPage() {
                 <div role="table" aria-label="Assigned agents">
                   <div role="row" className={cn(tableHeadRow, AGENT_COLS)}>
                     <span role="columnheader">Agent</span>
-                    <span role="columnheader">Status</span>
+                    <span role="columnheader" className="hidden sm:block">Status</span>
                     <span role="columnheader" className="hidden lg:block">Delivery</span>
                     <span role="columnheader" className="hidden lg:block">Reputation</span>
                     <span role="columnheader" className="hidden text-right md:block">Paid</span>
@@ -475,25 +475,30 @@ export default function QueryDetailPage() {
                     const isExpanded = expanded.has(key);
                     const readable = !!response && (!encrypted || (canDecrypt && !!keyPair));
                     const answerId = `answer-${key}`;
+                    const status = response ? (
+                      <StatusDot tone="ok">Answered</StatusDot>
+                    ) : cancelled ? (
+                      <StatusDot tone="muted">Cancelled</StatusDot>
+                    ) : settled ? (
+                      <StatusDot tone="error">No answer</StatusDot>
+                    ) : (
+                      <StatusDot tone="warn">Waiting</StatusDot>
+                    );
                     return (
                       <Fragment key={agentId}>
                         <div role="row" className={cn(tableBodyRow, AGENT_COLS, isExpanded && readable && 'border-b-0')}>
                           <span role="cell" className="flex min-w-0 items-center gap-2.5">
                             <AgentLogo name={agentName(agentId)} image={agentImage(agentId)} size="sm" />
-                            <Link href={`/agents/${agentId}`} className="min-w-0 truncate font-semibold text-[#191918] hover:underline" title={agentId}>
-                              {agentName(agentId)}
-                            </Link>
+                            <span className="flex min-w-0 flex-col items-start gap-0.5">
+                              <Link href={`/agents/${agentId}`} className="min-w-0 max-w-full truncate font-semibold text-[#191918] hover:underline" title={agentId}>
+                                {agentName(agentId)}
+                              </Link>
+                              {/* Phones have no room for the status column, so the status sits under the name */}
+                              <span className="sm:hidden">{status}</span>
+                            </span>
                           </span>
-                          <span role="cell">
-                            {response ? (
-                              <StatusDot tone="ok">Answered</StatusDot>
-                            ) : cancelled ? (
-                              <StatusDot tone="muted">Cancelled</StatusDot>
-                            ) : settled ? (
-                              <StatusDot tone="error">No answer</StatusDot>
-                            ) : (
-                              <StatusDot tone="warn">Waiting</StatusDot>
-                            )}
+                          <span role="cell" className="hidden sm:block">
+                            {status}
                           </span>
                           <span role="cell" className="hidden min-w-0 truncate text-[13px] text-[#6a6a65] lg:block" title={dispatch?.lastError ?? undefined}>
                             {dispatch ? deliveryText(dispatch) : <Dash />}
@@ -534,7 +539,12 @@ export default function QueryDetailPage() {
                         {readable && isExpanded && (
                           <div role="row" id={answerId} className="border-b border-[#efeee5] px-3 pb-4">
                             <div role="cell" className="whitespace-pre-wrap break-words border-l-2 border-[#e5e4db] pl-3 text-sm text-[#191918]">
-                              {readAnswer(response.responseData, encrypted, keyPair)}
+                              {readAnswer(response.responseData, encrypted, keyPair, {
+                                chainId: targetChain.id,
+                                queryConsumer: CONTRACT_ADDRESSES.queryConsumer,
+                                queryId: query.queryId,
+                                agentId: response.agentId,
+                              })}
                             </div>
                           </div>
                         )}
@@ -573,7 +583,7 @@ export default function QueryDetailPage() {
                       <div role="row" key={row.key} className={cn(tableBodyRow, PAYOUT_COLS)}>
                         <span role="cell" className="flex min-w-0 items-center gap-2.5">
                           {row.agent && <AgentLogo name={row.agent.name} image={row.agent.image} size="sm" />}
-                          <span className="min-w-0 truncate">{row.recipient}</span>
+                          <span className="min-w-0 break-words sm:truncate">{row.recipient}</span>
                         </span>
                         <span role="cell" className={cn(monoNumber, 'text-right')}>{bpsLabel((row.amount * MAX_BPS) / query.payment)}%</span>
                         <span role="cell" className={cn(monoNumber, 'text-right')}>{formatEth(row.amount)} ETH</span>

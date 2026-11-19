@@ -626,7 +626,12 @@ export default function AgentDetailPage() {
                             )}
                             {(activeResponses ?? []).map((response) => (
                               <p key={response.agentId} className="m-0 whitespace-pre-wrap break-words text-[#191918]">
-                                {readAnswer(response.responseData, activeQuery?.queryType === 'encrypted', keyPair)}
+                                {readAnswer(response.responseData, activeQuery?.queryType === 'encrypted', keyPair, {
+                                  chainId: targetChain.id,
+                                  queryConsumer: CONTRACT_ADDRESSES.queryConsumer,
+                                  queryId: activeQueryId,
+                                  agentId: response.agentId,
+                                })}
                               </p>
                             ))}
                           </div>

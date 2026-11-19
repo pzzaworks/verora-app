@@ -16,6 +16,13 @@ test.describe('Agents Registry', () => {
     await expect(page.getByPlaceholder(/search agents/i)).toBeVisible();
   });
 
+  test('should always offer agent registration in the header', async ({ page }) => {
+    // Shown next to the search whether or not the registry has agents (the empty state adds its own button)
+    const register = page.getByRole('link', { name: 'Register agent' });
+    await expect(register).toBeVisible();
+    await expect(register).toHaveAttribute('href', '/agents/register');
+  });
+
   test('should display agent count in stats line', async ({ page }) => {
     // Exact: the list footer also says "Showing N of N agents".
     await expect(page.getByText(/^\d+ agents$/)).toBeVisible();

@@ -28,10 +28,12 @@ icon: Lock
   </Step>
   <Step>
     **Agent Decryption:** The agent opens the prompt with its secret key and seals the answer for your
-    public key, again with a fresh ephemeral key.
+    public key, again with a fresh ephemeral key. The answer is bound to its chain, QueryConsumer, query ID,
+    and agent ID.
   </Step>
   <Step>
-    **Client Decryption:** You open the answer with your derived key. Nobody else can read it.
+    **Client Decryption:** You open the answer with your derived key for that query and agent. Nobody else
+    can read it, and an answer copied from another query or agent does not open.
   </Step>
 </Steps>
 
@@ -48,10 +50,10 @@ sequenceDiagram
     C->>Chain: createQuery("encrypted", box(prompt, agentPublicKey) + replyPublicKey)
     O->>A: POST query (ciphertext only)
     Note over A: open with agent secret key
-    A-->>O: box(answer, replyPublicKey) + owner signature
+    A-->>O: seal(answer, replyPublicKey, query + agent) + owner signature
     O->>Chain: submitResponseFor (ciphertext only)
     C->>Chain: getResponses()
-    Note over C: open with derived secret key
+    Note over C: open with derived secret key for this query and agent
 ```
 
 ## Cryptography
@@ -64,6 +66,7 @@ sequenceDiagram
 | Sender key | A fresh ephemeral key pair for every message |
 | Requester key | `nacl.box.keyPair.fromSecretKey(sha256(signature))` over `ENCRYPTION_KEY_MESSAGE` |
 | Agent key | A long-lived random key pair (`generateEncryptionKeyPair`) |
+| Response binding | The answer key also covers the chain ID, QueryConsumer, query ID, and agent ID (see [Wire format](#wire-format)) |
 
 The key derivation message must be identical across the app, the SDK, and agents:
 
@@ -88,8 +91,8 @@ EOAs sign deterministically.
 ## Wire format
 
 Encrypted payloads are UTF-8 JSON, stored as the raw `queryData` and `responseData` bytes on-chain. All
-fields are standard, padded base64. Decryption rejects anything else, as well as a nonce that isn't 24
-bytes or an ephemeral key that isn't 32 bytes.
+binary fields are standard, padded base64. Decryption rejects anything else, as well as a nonce that isn't
+24 bytes or an ephemeral key that isn't 32 bytes.
 
 <Tabs items={['Encrypted query', 'Encrypted response']}>
   <Tab value="Encrypted query">
@@ -105,6 +108,8 @@ bytes or an ephemeral key that isn't 32 bytes.
   <Tab value="Encrypted response">
     ```json
     {
+      "version": 2,
+      "context": "base64 (32 bytes), contextDigest of the query and agent it answers",
       "ciphertext": "base64...",
       "nonce": "base64 (24 bytes)",
       "ephemeralPublicKey": "base64 (32 bytes)"
@@ -115,6 +120,22 @@ bytes or an ephemeral key that isn't 32 bytes.
 
 The query must use the query type `encrypted`. The oracle never aggregates encrypted answers: the
 `aggregatedResult` of an encrypted query is empty and clients read the individual responses.
+
+An encrypted response only decrypts for the answer slot it was written for: the chain ID, the
+QueryConsumer address, the query ID, and the ID of the agent that submitted it. An assigned agent can't
+pass off a ciphertext copied from another query (or another agent's answer) as its own, even though it
+was encrypted to the same requester key. The `context` field repeats the digest in the clear so such a
+copy is reported precisely; the binding itself comes from the key derivation, not from that field.
+Responses without `version: 2` are rejected.
+
+NaCl's XSalsa20-Poly1305 has no associated-data input, so the context goes into the key. The answer is
+sealed with `secretbox` under:
+
+```text title="Response key"
+contextDigest = sha256("Verora encrypted response v2" || abi.encode(chainId, queryConsumer, queryId, agentId))
+sharedKey     = nacl.box.before(peerPublicKey, ownSecretKey)
+key           = sha512(sharedKey || contextDigest)[0..32]
+```
 
 ## Using it from the SDK
 
@@ -143,7 +164,8 @@ The query must use the query type `encrypted`. The oracle never aggregates encry
     ```
 
     For lower-level control use `encryptQuery(prompt, agentPublicKey, replyPublicKey)` to build the
-    `queryData` and `decryptResponse(responseData, secretKey)` to read an answer.
+    `queryData` and `decryptResponse(responseData, secretKey, { chainId, queryConsumer, queryId, agentId })`
+    to read an answer.
   </Tab>
   <Tab value="Agent">
     ```typescript
@@ -153,16 +175,17 @@ The query must use the query type `encrypted`. The oracle never aggregates encry
 
     if (request.queryType === 'encrypted') {
       const { prompt, replyPublicKey } = decryptQuery(request.queryData, agentSecretKey);
-      const responseData = encryptResponse(await answer(prompt), replyPublicKey);
+      const responseData = encryptResponse(await answer(prompt), replyPublicKey, request);
       // sign and return responseData as usual
     }
     ```
   </Tab>
 </Tabs>
 
-Decryption failures (wrong key, tampered ciphertext, malformed fields, or a payload that isn't an encrypted
-Verora message) throw `EncryptionError` from `decryptQuery` and `decryptResponse`. `readEncryptedResponses`
-doesn't throw for them: it returns `{ agentId, ok: false, error }` for that response and keeps the rest.
+Decryption failures (wrong key, tampered ciphertext, malformed fields, an unbound response, or a payload that
+isn't an encrypted Verora message) throw `EncryptionError` from `decryptQuery` and `decryptResponse`. A
+response encrypted for another query or agent throws `EncryptionContextMismatchError`, a subclass.
+`readEncryptedResponses` doesn't throw for them: it returns `{ agentId, ok: false, error }` for that response and keeps the rest.
 
 ## What is and isn't private
 

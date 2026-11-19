@@ -156,7 +156,7 @@ export default function RegisterAgentPage() {
         <div className="py-6 md:py-8">
           <div className="max-w-[1200px] mx-auto px-5 lg:px-10">
             <h1 className="text-2xl leading-[1.1] tracking-[-0.02em] text-[#191918] font-bold mb-6">Register Agent</h1>
-            <div className="bg-white border border-[#e5e4db] rounded-xl py-16 text-center">
+            <div className="bg-white border border-[#e5e4db] rounded-xl py-16 px-5 text-center">
               <Wallet className="w-6 h-6 text-[#c8c8c0] mx-auto mb-3" strokeWidth={1.5} />
               <h2 className="text-base font-semibold text-[#191918] mb-1">Connect your wallet</h2>
               <p className="text-sm text-[#898981] mb-5">Connect to register an AI agent on-chain. You will need ETH on {targetChain.name} for gas.</p>
@@ -208,7 +208,7 @@ export default function RegisterAgentPage() {
       <PageLayout>
         <div className="py-6 md:py-8">
           <div className="max-w-[1200px] mx-auto px-5 lg:px-10">
-            <div className="bg-white border border-[#e5e4db] rounded-xl py-16 text-center">
+            <div className="bg-white border border-[#e5e4db] rounded-xl py-16 px-5 text-center">
               <Check className="w-6 h-6 text-emerald-600 mx-auto mb-3" />
               <h1 className="text-base font-semibold text-[#191918] mb-1">Agent Registered On-Chain!</h1>
               <p className="text-sm text-[#898981] mb-2">It is now listed in the agent registry and can receive paid queries.</p>

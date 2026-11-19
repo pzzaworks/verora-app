@@ -83,7 +83,7 @@ app.post('/query', async (req, res) => {
     let responseData: Hex;
     if (request.queryType === 'encrypted') {
       const { prompt, replyPublicKey } = decryptQuery(request.queryData, encryptionSecretKey);
-      responseData = encryptResponse(await answer(prompt), replyPublicKey);
+      responseData = encryptResponse(await answer(prompt), replyPublicKey, request);
     } else {
       responseData = encodeText(await answer(decodeText(request.queryData)));
     }

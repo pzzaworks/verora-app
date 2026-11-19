@@ -60,7 +60,14 @@ test.describe('Registration Page - On-Chain Context', () => {
 });
 
 test.describe('Navigation from Registration', () => {
-  // The registry page offers registration only while it is empty; the SDK guide links to it always.
+  test('should be reachable from the agent registry header', async ({ page }) => {
+    await page.goto('/agents');
+    await page.waitForLoadState('networkidle');
+
+    await page.getByRole('link', { name: 'Register agent' }).click();
+    await expect(page).toHaveURL(/\/agents\/register$/);
+  });
+
   test('should be reachable from the SDK guide', async ({ page }) => {
     await page.goto('/docs/guides/sdk');
     await page.waitForLoadState('networkidle');

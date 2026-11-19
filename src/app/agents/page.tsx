@@ -4,9 +4,9 @@ import Link from 'next/link';
 import { useState, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { PageLayout } from '@/components/shared/page-layout';
-import { Button } from '@/components/ui/button';
+import { Button, buttonClass } from '@/components/ui/button';
 import { AgentLogo } from '@/components/ui/agent-logo';
-import { Loader2, Search, Shield, X, ChevronRight, Activity } from 'lucide-react';
+import { Loader2, Search, Shield, X, ChevronRight, Activity, Plus } from 'lucide-react';
 import {
   StatusDot,
   UnderlineTabs,
@@ -181,28 +181,34 @@ export default function AgentsPage() {
                 AI agents registered on-chain. Each one is backed by stake and scored by its query history.
               </p>
             </div>
-            <div className="relative w-full md:w-72" role="search">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#a0a098]" aria-hidden />
-              <input
-                type="search"
-                aria-label="Search agents by name, description or capability"
-                placeholder="Search agents or capabilities..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-9 py-2.5 bg-white border border-[#e5e4db] rounded-xl text-sm text-[#191918] placeholder:text-[#a0a098] focus:outline-none focus:border-[#c8c8c0] focus:ring-1 focus:ring-[#e5e4db] transition-all [&::-webkit-search-cancel-button]:hidden"
-              />
-              {searchQuery && (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  icon
-                  onClick={() => setSearchQuery('')}
-                  aria-label="Clear search"
-                  className="absolute right-1.5 top-1/2 -translate-y-1/2"
-                >
-                  <X className="size-3.5" aria-hidden />
-                </Button>
-              )}
+            <div className="flex w-full flex-col gap-2 sm:flex-row sm:items-center md:w-auto">
+              <div className="relative w-full sm:min-w-0 sm:flex-1 md:w-72 md:flex-none" role="search">
+                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#a0a098]" aria-hidden />
+                <input
+                  type="search"
+                  aria-label="Search agents by name, description or capability"
+                  placeholder="Search agents or capabilities..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full pl-10 pr-9 py-2.5 bg-white border border-[#e5e4db] rounded-xl text-sm text-[#191918] placeholder:text-[#a0a098] focus:outline-none focus:border-[#c8c8c0] focus:ring-1 focus:ring-[#e5e4db] transition-all [&::-webkit-search-cancel-button]:hidden"
+                />
+                {searchQuery && (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    icon
+                    onClick={() => setSearchQuery('')}
+                    aria-label="Clear search"
+                    className="absolute right-1.5 top-1/2 -translate-y-1/2"
+                  >
+                    <X className="size-3.5" aria-hidden />
+                  </Button>
+                )}
+              </div>
+              <Link href="/agents/register" className={buttonClass({ variant: 'secondary', size: 'lg', className: 'self-start sm:self-auto' })}>
+                <Plus className="size-3.5" strokeWidth={2} aria-hidden />
+                Register agent
+              </Link>
             </div>
           </div>
 

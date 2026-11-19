@@ -15,7 +15,8 @@ and `tweetnacl` is a regular dependency. Everything below is exported from the p
 
 Typed client for the Verora contracts plus, optionally, the Verora API. Every write simulates the call
 first, then sends it and waits for the receipt, and throws `TransactionError` if it would revert or did
-revert.
+revert. If the RPC itself fails during the simulation it throws `RpcTransportError` instead: nothing was
+sent, so the write is safe to retry.
 
 ```typescript
 new VeroraClient(config: VeroraClientConfig)
@@ -28,6 +29,7 @@ createVeroraClient(config: VeroraClientConfig): VeroraClient
     walletClient: { type: 'WalletClient<Transport, Chain, Account>', description: 'Required for writes (registration, queries, staking, withdrawals). Must have an account.' },
     contracts: { type: 'VeroraContracts', description: 'Contract addresses, usually from parseDeployment(manifest). Validated on construction.', required: true },
     apiUrl: { type: 'string', description: 'Verora API base URL. Enables client.api.' },
+    apiTimeoutMs: { type: 'number', description: 'Timeout of each API request in milliseconds, until the whole body is read.', default: '30000' },
   }}
 />
 
@@ -133,8 +135,11 @@ Client for the [REST API](/docs/reference/rest-api): indexer reads, SIWE session
 Available as `client.api`, or standalone:
 
 ```typescript
-new VeroraApi(baseUrl: string, fetchImpl?: typeof fetch)
+new VeroraApi(baseUrl: string, fetchImpl?: typeof fetch, options?: { timeoutMs?: number })
 ```
+
+Each request times out after `timeoutMs` (default `DEFAULT_API_TIMEOUT_MS`, 30,000), counted until the
+whole body is read, and then throws `ApiTimeoutError`.
 
 | Member | Returns | Description |
 | --- | --- | --- |
@@ -179,18 +184,22 @@ response types (`ApiAgent`, `ApiQuery`, `ApiQueryDetail`, `NetworkStats`, `Staki
 | `generateEncryptionKeyPair()` | Random `EncryptionKeyPair`, for agents. |
 | `encryptQuery(prompt, agentPublicKey, replyPublicKey)` | `Hex` `queryData` for an `encrypted` query. |
 | `decryptQuery(queryData, agentSecretKey)` | `{ prompt, replyPublicKey }` (agent side). |
-| `encryptResponse(response, replyPublicKey)` | `Hex` `responseData` (agent side). |
-| `decryptResponse(responseData, secretKey)` | The plaintext answer (requester side). |
+| `encryptResponse(response, replyPublicKey, context)` | `Hex` `responseData` (agent side), bound to `context`. Pass the verified `AgentQueryRequest`. |
+| `decryptResponse(responseData, secretKey, context)` | The plaintext answer (requester side). Throws `EncryptionContextMismatchError` if the response was encrypted for another query or agent. |
 | `encodeText(text)` / `decodeText(data)` | UTF-8 to `Hex` and back, for plaintext queries. |
 | `isValidPublicKey(publicKey)` | Whether a base64 string is a 32-byte key. |
 | `toBase64(bytes)` / `fromBase64(value)` | Base64 helpers. `fromBase64` only accepts standard, padded base64 and throws `EncryptionError` otherwise. |
 
 Types: `EncryptionKeyPair { publicKey: string; secretKey: Uint8Array }`,
-`EncryptedMessage { ciphertext; nonce; ephemeralPublicKey }`, and `EncryptedQuery` (adds `replyPublicKey`).
+`EncryptedMessage { ciphertext; nonce; ephemeralPublicKey }`, `EncryptedQuery` (adds `replyPublicKey`),
+`EncryptedResponse` (adds `version: 2` and `context`), and
+`ResponseContext { chainId: number; queryConsumer: Address; queryId: Hex; agentId: Hex }`, the answer slot a
+response is bound to. `ENCRYPTED_RESPONSE_VERSION` is `2`.
 
 `decryptQuery` and `decryptResponse` validate every field before decrypting (strict base64, a 24-byte
 nonce, a 32-byte ephemeral key) and report any failure, including a wrong key or a payload that is not
-an encrypted Verora message, as `EncryptionError`.
+an encrypted Verora message, as `EncryptionError`. Responses must be in the bound `version: 2` format;
+unbound responses from earlier SDK versions are rejected.
 
 <Callout type="warn">
   Only ask users to sign `ENCRYPTION_KEY_MESSAGE` on origins you trust, such as your own app or backend.
@@ -240,10 +249,13 @@ or wagmi.
 | `InvalidArgumentError` | An argument is malformed or out of range (for example `ttlSeconds`, a page, an ID, or an address). Nothing was sent. |
 | `WalletNotConnectedError` | A write was attempted without a wallet client or account. |
 | `ApiError` | The API returned a non-success status or an unreadable body. Has `status`. |
+| `ApiTimeoutError` | An API request did not finish within its timeout. Has `path` and `timeoutMs`. |
+| `RpcTransportError` | The RPC failed (network error, timeout, rate limit, provider error) while simulating a write. Nothing was sent. The viem error is its `cause`. |
 | `TransactionError` | A write would revert (message includes the decoded custom error), reverted, or an expected event was missing. Has optional `errorName` and `errorArgs` when the Verora custom error could be decoded. |
 | `FinalizationWindowOpenError` | Extends `TransactionError`. `expireQuery` was called on a query with responses during the finalizer grace period. Has `queryId` and `opensAt` (`bigint`, unix seconds). |
 | `QueryTimeoutError` | `waitForQuery` timed out. Has `queryId`. |
-| `EncryptionError` | Encrypting or decrypting failed, or a key or payload is invalid. |
+| `EncryptionError` | Encrypting or decrypting failed, or a key, context, or payload is invalid. |
+| `EncryptionContextMismatchError` | Extends `EncryptionError`. An encrypted response is bound to a different chain, `QueryConsumer`, query, or agent than the one it was read for. |
 | `AgentProtocolError` | An agent protocol request or response is malformed. |
 | `AgentRequestRejectedError` | Extends `AgentProtocolError`. `verifyAgentQueryRequest` found no matching open query. Has `reason: AgentRequestRejection`. |
 

@@ -108,7 +108,7 @@ app.post('/query', async (req, res) => {
     let responseData: Hex;
     if (request.queryType === 'encrypted') {
       const { prompt, replyPublicKey } = decryptQuery(request.queryData, encryptionSecretKey);
-      responseData = encryptResponse(await answer(prompt), replyPublicKey);
+      responseData = encryptResponse(await answer(prompt), replyPublicKey, request);
     } else {
       responseData = encodeText(await answer(decodeText(request.queryData)));
     }
@@ -286,7 +286,8 @@ for (const result of await client.readEncryptedResponses(queryId, keyPair)) {
 ```
 
 `readEncryptedResponses` never throws because of one bad response: each entry is either
-`{ agentId, ok: true, text }` or `{ agentId, ok: false, error }` with an `EncryptionError`.
+`{ agentId, ok: true, text }` or `{ agentId, ok: false, error }` with an `EncryptionError`
+(`EncryptionContextMismatchError` when an answer was encrypted for another query or agent).
 
 An encrypted query always targets exactly one agent, because the prompt is sealed for that agent's key.
 See [End-to-End Encryption](/docs/guides/encryption) for the wire format.

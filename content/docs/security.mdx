@@ -67,7 +67,8 @@ timing, or payload sizes. See [End-to-End Encryption](/docs/guides/encryption#wh
 A requester's key pair is derived from a wallet signature of `ENCRYPTION_KEY_MESSAGE`. Anyone who obtains
 that signature can derive the key and read every encrypted answer sent to it, so only ask users to sign
 it on origins you trust. Decryption validates every field (strict base64, nonce and key lengths) and
-reports any failure as `EncryptionError`.
+reports any failure as `EncryptionError`. Answers are bound to their chain, QueryConsumer, query, and agent,
+so an agent cannot replay a ciphertext from another query as its own answer.
 
 ## Operator checklist
 
