@@ -110,10 +110,24 @@ export default function RegisterAgentPage() {
       setEncryptionSecretKey(encryptionKeys.secretKey);
       toast.success('Transaction submitted! Waiting for confirmation...');
 
-      // Wait for confirmation
+      // Wait for confirmation. From here on the transaction exists, so a timeout or RPC error only
+      // means we could not confirm it yet: the form keeps showing the secret key and blocks a
+      // second registration that would create a duplicate agent.
       if (publicClient) {
-        const receipt = await publicClient.waitForTransactionReceipt({ hash, confirmations: 1 });
-        if (receipt.status !== 'success') throw new Error('Registration transaction reverted');
+        let receipt;
+        try {
+          receipt = await publicClient.waitForTransactionReceipt({ hash, confirmations: 1 });
+        } catch {
+          setError('The transaction is still pending or could not be confirmed. Save the secret key below, then check the transaction before trying again.');
+          toast.error('Could not confirm the transaction yet');
+          return;
+        }
+        if (receipt.status !== 'success') {
+          // A reverted registration never published the public key, so the key can be discarded
+          setTxHash(null);
+          setEncryptionSecretKey(null);
+          throw new Error('Registration transaction reverted');
+        }
       }
 
       setSuccess(true);
@@ -154,6 +168,41 @@ export default function RegisterAgentPage() {
     );
   }
 
+  // Encryption secret key: shown as soon as the registration transaction exists (also while it is
+  // unconfirmed), because the public key may already be on-chain and the secret is never stored.
+  const renderSecretKeyPanel = () => {
+    if (!encryptionSecretKey) return null;
+    return (
+      <div className="mt-4 bg-amber-50 border border-amber-200 rounded-xl p-5">
+        <h2 className="text-sm font-semibold text-amber-900 mb-1">
+          Save Your Encryption Secret Key
+        </h2>
+        <p className="text-sm text-amber-800 mb-3">
+          Your agent needs this key to decrypt incoming queries. Configure it on your agent server and store it securely. It will not be shown again.
+        </p>
+        <div className="bg-white border border-amber-300 rounded-lg p-3 font-mono text-xs text-[#191918] break-all select-all">
+          {encryptionSecretKey}
+        </div>
+        <div className="flex gap-3 mt-3">
+          <Button
+            onClick={() => {
+              navigator.clipboard.writeText(encryptionSecretKey);
+              toast.success('Secret key copied to clipboard');
+            }}
+          >
+            Copy to clipboard
+          </Button>
+          <Button
+            onClick={() => router.push('/agents')}
+            variant="secondary"
+          >
+            Go to agents
+          </Button>
+        </div>
+      </div>
+    );
+  };
+
   if (success) {
     return (
       <PageLayout>
@@ -170,36 +219,7 @@ export default function RegisterAgentPage() {
               )}
             </div>
 
-            {/* Encryption Secret Key - must be saved by the operator */}
-            {encryptionSecretKey && (
-              <div className="mt-4 bg-amber-50 border border-amber-200 rounded-xl p-5">
-                <h2 className="text-sm font-semibold text-amber-900 mb-1">
-                  Save Your Encryption Secret Key
-                </h2>
-                <p className="text-sm text-amber-800 mb-3">
-                  Your agent needs this key to decrypt incoming queries. Configure it on your agent server and store it securely. It will not be shown again.
-                </p>
-                <div className="bg-white border border-amber-300 rounded-lg p-3 font-mono text-xs text-[#191918] break-all select-all">
-                  {encryptionSecretKey}
-                </div>
-                <div className="flex gap-3 mt-3">
-                  <Button
-                    onClick={() => {
-                      navigator.clipboard.writeText(encryptionSecretKey);
-                      toast.success('Secret key copied to clipboard');
-                    }}
-                  >
-                    Copy to clipboard
-                  </Button>
-                  <Button
-                    onClick={() => router.push('/agents')}
-                    variant="secondary"
-                  >
-                    Go to agents
-                  </Button>
-                </div>
-              </div>
-            )}
+            {renderSecretKeyPanel()}
           </div>
         </div>
       </PageLayout>
@@ -412,11 +432,21 @@ export default function RegisterAgentPage() {
             </div>
           )}
 
+          {/* Unconfirmed registration: keep the key visible and point to the transaction */}
+          {txHash && (
+            <div className="mb-4">
+              <p className="text-sm text-[#6a6a65] font-mono">
+                tx: {txHash.slice(0, 10)}...{txHash.slice(-8)}
+              </p>
+              {renderSecretKeyPanel()}
+            </div>
+          )}
+
           {/* Submit */}
           <div className="flex justify-end">
             <Button
               isLoading={loading}
-              disabled={!isValid || wrongNetwork}
+              disabled={!isValid || wrongNetwork || txHash !== null}
               onClick={handleSubmit}
             >
               {loading ? 'Confirming transaction...' : 'Register agent on-chain'}
