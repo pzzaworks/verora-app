@@ -107,7 +107,16 @@ export async function apiRequest<T>(path: string, init: RequestInit = {}): Promi
     headers: { accept: 'application/json', ...(init.body ? { 'content-type': 'application/json' } : {}), ...init.headers },
   });
   const text = await response.text();
-  const body: unknown = text ? JSON.parse(text) : null;
+  // A gateway or proxy can answer with an HTML page (404, 502). Parsing that threw a SyntaxError,
+  // which bypassed ApiRequestError and with it the 404 fallback to the chain read.
+  let body: unknown = null;
+  if (text) {
+    try {
+      body = JSON.parse(text);
+    } catch {
+      if (response.ok) throw new ApiRequestError(response.status, 'The API returned a response that is not JSON');
+    }
+  }
   if (!response.ok) {
     const message = (body as { message?: string | string[] } | null)?.message;
     throw new ApiRequestError(response.status, Array.isArray(message) ? message.join('; ') : (message ?? response.statusText));
