@@ -60,12 +60,13 @@ test.describe('Registration Page - On-Chain Context', () => {
 });
 
 test.describe('Navigation from Registration', () => {
-  test('should be accessible from agents page register CTA', async ({ page }) => {
-    await page.goto('/agents');
+  // The registry page offers registration only while it is empty; the SDK guide links to it always.
+  test('should be reachable from the SDK guide', async ({ page }) => {
+    await page.goto('/docs/guides/sdk');
     await page.waitForLoadState('networkidle');
+    await page.getByRole('button', { name: 'Got it' }).click();
 
-    const registerBtn = page.getByRole('button', { name: /register/i }).first();
-    await registerBtn.click();
+    await page.getByRole('link', { name: '/agents/register' }).first().click();
     await expect(page).toHaveURL(/\/agents\/register/);
   });
 });

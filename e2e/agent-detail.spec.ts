@@ -1,8 +1,15 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4100';
 
 let agentOnChainId: string;
+
+// The detail page: an Overview region of labelled fields, then tabs (Queries, Send query, Stake).
+const overview = (page: Page) => page.getByRole('region', { name: 'Overview' });
+const openTab = (page: Page, name: 'Queries' | 'Send query' | 'Stake') =>
+  page.getByRole('tab', { name, exact: true }).click();
+const mainConnectButton = (page: Page) =>
+  page.getByRole('main').getByRole('button', { name: 'Connect wallet' });
 
 test.beforeAll(async () => {
   const res = await fetch(`${API_URL}/agents?limit=1`);
@@ -30,8 +37,8 @@ test.describe('Agent Detail - Overview', () => {
     await expect(badge).toBeVisible();
   });
 
-  test('should show reputation score circle', async ({ page }) => {
-    await expect(page.getByText('SCORE')).toBeVisible();
+  test('should show the reputation field', async ({ page }) => {
+    await expect(overview(page).getByText('Reputation', { exact: true })).toBeVisible();
   });
 
   test('should display agent description', async ({ page }) => {
@@ -40,46 +47,42 @@ test.describe('Agent Detail - Overview', () => {
     await expect(desc).toBeVisible();
   });
 
-  test('should have Overview, Query, and Staking tabs', async ({ page }) => {
-    await expect(page.getByRole('button', { name: 'Overview' })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Query', exact: true })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Staking' })).toBeVisible();
+  test('should have Queries, Send query and Stake tabs', async ({ page }) => {
+    for (const name of ['Queries', 'Send query', 'Stake']) {
+      await expect(page.getByRole('tab', { name, exact: true })).toBeVisible();
+    }
   });
 
-  test('should show stats row with Queries, Success Rate, Total Staked, Stakers', async ({ page }) => {
-    await expect(page.getByText(/queries/i).first()).toBeVisible();
-    await expect(page.getByText(/success rate/i).first()).toBeVisible();
-    await expect(page.getByText(/total staked/i).first()).toBeVisible();
-    await expect(page.getByText(/stakers/i).first()).toBeVisible();
+  test('should show success rate, stake and failure fields', async ({ page }) => {
+    for (const label of ['Success rate', 'Staked', 'Failed']) {
+      await expect(overview(page).getByText(label, { exact: true })).toBeVisible();
+    }
   });
 
-  test('should show technical details section', async ({ page }) => {
-    await expect(page.getByText(/technical details/i)).toBeVisible();
+  test('should show the overview section', async ({ page }) => {
+    await expect(overview(page)).toBeVisible();
   });
 
-  test('should show owner address in technical details', async ({ page }) => {
-    // The "OWNER" label appears in the technical details section
-    const ownerLabel = page.locator('text=OWNER').first();
-    await expect(ownerLabel).toBeVisible();
+  test('should show the owner field', async ({ page }) => {
+    await expect(overview(page).getByText('Owner', { exact: true })).toBeVisible();
   });
 
-  test('should show endpoint in technical details', async ({ page }) => {
-    const endpointLabel = page.locator('text=ENDPOINT').first();
-    await expect(endpointLabel).toBeVisible();
+  test('should show the endpoint field', async ({ page }) => {
+    await expect(overview(page).getByText('Endpoint', { exact: true })).toBeVisible();
   });
 
-  test('should show agent ID in technical details', async ({ page }) => {
-    const agentIdLabel = page.locator('text=AGENT ID').first();
-    await expect(agentIdLabel).toBeVisible();
+  test('should show the agent ID field', async ({ page }) => {
+    await expect(overview(page).getByText('Agent ID', { exact: true })).toBeVisible();
   });
 
-  test('should show the end-to-end encryption capability', async ({ page }) => {
-    await expect(page.getByText(/encrypted queries supported/i)).toBeVisible();
+  test('should offer end-to-end encryption when sending a query', async ({ page }) => {
+    await openTab(page, 'Send query');
+    await expect(page.getByText('Encryption', { exact: true })).toBeVisible();
   });
 
   test('should offer an in-app query tab that requires a wallet', async ({ page }) => {
-    await page.getByRole('button', { name: 'Query', exact: true }).click();
-    await expect(page.getByText(/connect wallet to send a paid query/i)).toBeVisible();
+    await openTab(page, 'Send query');
+    await expect(mainConnectButton(page)).toBeVisible();
   });
 });
 
@@ -90,23 +93,17 @@ test.describe('Agent Detail - Tab Switching', () => {
     await page.waitForLoadState('networkidle');
   });
 
-  test('should switch to Staking tab', async ({ page }) => {
-    await page.getByRole('button', { name: 'Staking' }).click();
-    // Staking tab should show "Stake on Agent" heading and connect wallet prompt (no wallet connected)
-    const hasConnect = await page.getByText(/connect wallet/i).first().isVisible().catch(() => false);
-    const hasStakeForm = await page.getByText(/stake on agent/i).isVisible().catch(() => false);
-    expect(hasConnect || hasStakeForm).toBeTruthy();
+  test('should switch to the Stake tab', async ({ page }) => {
+    await openTab(page, 'Stake');
+    await expect(page.getByRole('tab', { name: 'Stake', exact: true })).toHaveAttribute('aria-selected', 'true');
+    await expect(page.getByText(/of every query fee this agent earns is shared among its stakers/i)).toBeVisible();
   });
 
-  test('should show "Your Position" section on staking tab', async ({ page }) => {
-    await page.getByRole('button', { name: 'Staking' }).click();
-    await expect(page.getByText(/your position/i)).toBeVisible();
-  });
-
-  test('should switch back to Overview tab', async ({ page }) => {
-    await page.getByRole('button', { name: 'Staking' }).click();
-    await page.getByRole('button', { name: 'Overview' }).click();
-    await expect(page.getByText(/technical details/i)).toBeVisible();
+  test('should switch back to the Queries tab', async ({ page }) => {
+    await openTab(page, 'Stake');
+    await openTab(page, 'Queries');
+    await expect(page.getByRole('tab', { name: 'Queries', exact: true })).toHaveAttribute('aria-selected', 'true');
+    await expect(overview(page)).toBeVisible();
   });
 });
 
@@ -117,20 +114,9 @@ test.describe('Agent Detail - Staking Without Wallet', () => {
     await page.waitForLoadState('networkidle');
   });
 
-  test('should show connect wallet prompt on staking tab', async ({ page }) => {
-    await page.getByRole('button', { name: 'Staking' }).click();
-    await expect(page.getByText(/connect wallet to stake/i)).toBeVisible();
-  });
-
-  test('should show connect wallet prompt for position view', async ({ page }) => {
-    await page.getByRole('button', { name: 'Staking' }).click();
-    await expect(page.getByText(/connect wallet to view position/i)).toBeVisible();
-  });
-
-  test('should have connect wallet button on staking tab', async ({ page }) => {
-    await page.getByRole('button', { name: 'Staking' }).click();
-    const connectBtn = page.getByRole('button', { name: /connect wallet/i }).first();
-    await expect(connectBtn).toBeVisible();
+  test('should ask to connect a wallet on the Stake tab', async ({ page }) => {
+    await openTab(page, 'Stake');
+    await expect(mainConnectButton(page)).toBeVisible();
   });
 });
 

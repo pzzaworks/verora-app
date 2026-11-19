@@ -15,6 +15,8 @@ export default defineConfig({
 
   use: {
     baseURL: process.env.APP_URL || 'http://localhost:4101',
+    // Reduced motion: no smooth scrolling under clicks, so actionability checks see a page at rest.
+    reducedMotion: 'reduce',
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
   },

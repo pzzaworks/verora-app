@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4100';
 
@@ -17,35 +17,31 @@ test.describe('Agents Registry', () => {
   });
 
   test('should display agent count in stats line', async ({ page }) => {
-    await expect(page.getByText(/\d+ agents/)).toBeVisible();
+    // Exact: the list footer also says "Showing N of N agents".
+    await expect(page.getByText(/^\d+ agents$/)).toBeVisible();
   });
 
-  test('should display agent cards from on-chain data', async ({ page }) => {
-    // Agent cards are clickable white bordered containers
-    const cards = page.locator('[class*="cursor-pointer"][class*="bg-white"][class*="border"]');
-    await expect(cards.first()).toBeVisible();
-    const count = await cards.count();
-    expect(count).toBeGreaterThan(0);
+  // The registry is an accessible table: one link row per agent under the column headers.
+  const agentRows = (page: Page) => page.getByRole('table', { name: 'Agents' }).locator('a[role="row"]');
+
+  test('should display agent rows from on-chain data', async ({ page }) => {
+    await expect(agentRows(page).first()).toBeVisible();
+    expect(await agentRows(page).count()).toBeGreaterThan(0);
   });
 
-  test('should show agent names in cards', async ({ page }) => {
-    // At least one agent card should have a visible name (text inside semibold span)
-    const agentNames = page.locator('[class*="font-semibold"][class*="truncate"]');
-    await expect(agentNames.first()).toBeVisible();
-    const text = await agentNames.first().textContent();
-    expect(text!.length).toBeGreaterThan(0);
+  test('should show agent names in rows', async ({ page }) => {
+    const name = agentRows(page).first().getByRole('cell').first();
+    await expect(name).toBeVisible();
+    expect((await name.textContent())?.trim().length).toBeGreaterThan(0);
   });
 
-  test('should show query count and stake in card footer', async ({ page }) => {
-    // Each card footer shows the indexed query count and stake
-    await expect(page.getByText(/eth staked/i).first()).toBeVisible();
+  test('should show answered queries and stake columns', async ({ page }) => {
+    await expect(page.getByRole('columnheader', { name: /answered/i })).toBeVisible();
+    await expect(page.getByRole('columnheader', { name: /staked/i })).toBeVisible();
   });
 
-  test('should show reputation score in cards', async ({ page }) => {
-    // Cards should show some numeric score or reputation indicator
-    const cards = page.locator('[class*="cursor-pointer"][class*="bg-white"][class*="border"]');
-    const firstCard = cards.first();
-    await expect(firstCard).toBeVisible();
+  test('should show the success rate column', async ({ page }) => {
+    await expect(page.getByRole('columnheader', { name: /success/i })).toBeVisible();
   });
 
   test('should filter agents on search', async ({ page }) => {
@@ -86,24 +82,12 @@ test.describe('Agents Registry', () => {
     await page.waitForTimeout(300);
 
     // Should be back to showing agent count
-    await expect(page.getByText(/\d+ agents/)).toBeVisible();
+    await expect(page.getByText(/^\d+ agents$/)).toBeVisible();
   });
 
-  test('should navigate to agent detail on card click', async ({ page }) => {
-    const card = page.locator('[class*="cursor-pointer"][class*="bg-white"][class*="border"]').first();
-    await card.click();
+  test('should navigate to agent detail on row click', async ({ page }) => {
+    await agentRows(page).first().click();
     // Agent detail URL uses on-chain bytes32 IDs (0x...)
     await expect(page).toHaveURL(/\/agents\/0x[a-fA-F0-9]+/);
-  });
-
-  test('should show register CTA banner', async ({ page }) => {
-    await expect(page.getByText(/deploy your own agent/i)).toBeVisible();
-    await expect(page.getByText(/register.*on-chain/i)).toBeVisible();
-  });
-
-  test('should navigate to register page from CTA', async ({ page }) => {
-    const registerBtn = page.getByRole('button', { name: /register/i }).first();
-    await registerBtn.click();
-    await expect(page).toHaveURL(/\/agents\/register/);
   });
 });

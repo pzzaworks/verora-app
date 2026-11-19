@@ -74,11 +74,11 @@ test.describe('Agent Detail - Staking Tab Without Wallet', () => {
     await page.goto(`/agents/${agentOnChainId}`);
     await page.waitForLoadState('networkidle');
 
-    await page.getByRole('button', { name: 'Staking' }).click();
+    await page.getByRole('tab', { name: 'Stake', exact: true }).click();
 
-    // Should show connect wallet prompt for staking and position
-    await expect(page.getByText(/connect wallet to stake/i)).toBeVisible();
-    await expect(page.getByText(/connect wallet to view position/i)).toBeVisible();
+    // Without a wallet the Stake tab explains staking and asks to connect
+    await expect(page.getByText(/of every query fee this agent earns is shared among its stakers/i)).toBeVisible();
+    await expect(page.getByRole('main').getByRole('button', { name: 'Connect wallet' })).toBeVisible();
   });
 
   test('staking tab should have connect wallet button', async ({ page }) => {
@@ -87,7 +87,7 @@ test.describe('Agent Detail - Staking Tab Without Wallet', () => {
     await page.goto(`/agents/${agentOnChainId}`);
     await page.waitForLoadState('networkidle');
 
-    await page.getByRole('button', { name: 'Staking' }).click();
+    await page.getByRole('tab', { name: 'Stake', exact: true }).click();
 
     const connectBtn = page.getByRole('button', { name: /connect wallet/i }).first();
     await expect(connectBtn).toBeVisible();
@@ -137,7 +137,7 @@ test.describe('Connect Wallet Buttons on Protected Pages', () => {
     await page.goto(`/agents/${agentOnChainId}`);
     await page.waitForLoadState('networkidle');
 
-    await page.getByRole('button', { name: 'Staking' }).click();
+    await page.getByRole('tab', { name: 'Stake', exact: true }).click();
 
     const connectElements = page.getByText(/connect wallet/i);
     await expect(connectElements.first()).toBeVisible();

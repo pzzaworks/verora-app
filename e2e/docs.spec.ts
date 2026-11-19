@@ -59,6 +59,8 @@ test.describe('Documentation', () => {
     });
 
     test('should navigate to the next page', async ({ page }) => {
+      // The storage notice sits over the bottom of the page until dismissed, as a visitor would.
+      await page.getByRole('button', { name: 'Got it' }).click();
       await page.getByRole('link', { name: /core concepts/i }).last().click();
       await expect(page).toHaveURL(/\/docs\/concepts$/);
       await expect(page.getByRole('heading', { level: 1, name: 'Core Concepts' })).toBeVisible();
@@ -101,7 +103,8 @@ test.describe('Documentation', () => {
 
   test('should show the encryption security note', async ({ page }) => {
     await page.goto('/docs/guides/encryption');
-    await expect(page.getByRole('heading', { name: 'How It Works', exact: true })).toBeVisible();
+    // The heading's accessible name runs straight into its "Link to this section" anchor.
+    await expect(page.getByRole('heading', { name: /^How It Works/ })).toBeVisible();
     await expect(page.getByRole('note').filter({ hasText: 'Security Note' })).toBeVisible();
   });
 

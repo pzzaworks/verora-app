@@ -36,8 +36,12 @@
   * {
     @apply border-[var(--color-border)];
   }
-  html {
-    scroll-behavior: smooth;
+  /* Smooth scrolling only for people who have not asked for less motion. It also kept
+     automated clicks from ever seeing a link at rest while the page glided towards it. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
   body {
     @apply bg-[var(--color-cream)] text-[var(--color-dark)] antialiased;

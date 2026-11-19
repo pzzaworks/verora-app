@@ -19,9 +19,9 @@ test.beforeAll(async () => {
   agentId = agent.id;
 });
 
-async function openAgentTab(page: Page, tab: 'Query' | 'Staking') {
+async function openAgentTab(page: Page, tab: 'Send query' | 'Stake') {
   await page.goto(`/agents/${agentId}`);
-  await page.getByRole('button', { name: tab, exact: true }).click();
+  await page.getByRole('tab', { name: tab, exact: true }).click();
   await connectWallet(page);
 }
 
@@ -48,41 +48,49 @@ test.describe('Wallet - user', () => {
   });
 
   test('stakes on an agent', async ({ page }) => {
-    await openAgentTab(page, 'Staking');
+    await openAgentTab(page, 'Stake');
     await page.getByPlaceholder('0.00').fill('1');
     await page.getByRole('button', { name: 'Stake ETH' }).click();
     await expectToast(page, 'Staked successfully');
-    await expect(page.getByText('Staked Balance').locator('..')).toContainText(/[1-9]/);
+    const position = page.getByRole('region', { name: 'Your position' });
+    await expect(position.getByText('Staked', { exact: true }).locator('..')).toContainText(/[1-9]/);
   });
 
   test('sends a plaintext query and shows the answer', async ({ page }) => {
     test.setTimeout(120000);
-    await openAgentTab(page, 'Query');
-    await page.getByPlaceholder('What is the ETH price?').fill('What is the ETH price?');
-    await page.getByRole('button', { name: 'Send query' }).click();
+    await openAgentTab(page, 'Send query');
+    // Queries are sealed by default whenever the agent publishes a key.
+    await page.getByLabel("Seal the prompt to this agent's key").uncheck();
+    await page.getByPlaceholder('ETH price and 24h change').fill('What is the ETH price?');
+    // The form's submit, not the "Send query" shortcut button above the tabs.
+    await page.getByRole('button', { name: 'Send query' }).and(page.locator('[type="submit"]')).click();
     await expectToast(page, 'Query submitted');
 
-    const answer = page.locator('pre').first();
+    // The answer field of the submitted query, filled once the query settles.
+    const answer = page.getByRole('region', { name: 'Your query' }).locator('[aria-live="polite"] p').first();
     await expect(answer).toBeVisible({ timeout: 90000 });
     await expect(answer).not.toBeEmpty();
 
-    await page.getByRole('link', { name: 'View query details' }).click();
+    // The submitted query links to its page by id.
+    await page.getByRole('region', { name: 'Your query' }).getByRole('link').first().click();
     await expect(page).toHaveURL(/\/queries\/0x[0-9a-f]{64}$/);
-    await expect(page.getByRole('heading', { name: 'Query', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: /^Query/ })).toBeVisible();
     await expect(page.getByText('What is the ETH price?')).toBeVisible();
   });
 
   test('sends an encrypted query and decrypts the answer', async ({ page }) => {
     test.setTimeout(120000);
-    await openAgentTab(page, 'Query');
-    const encrypt = page.getByLabel('End-to-end encrypt prompt and answer');
+    await openAgentTab(page, 'Send query');
+    const encrypt = page.getByLabel("Seal the prompt to this agent's key");
     await expect(encrypt).toBeEnabled();
     await encrypt.check();
-    await page.getByPlaceholder('What is the ETH price?').fill('Encrypted: what is the ETH price?');
-    await page.getByRole('button', { name: 'Send query' }).click();
+    await page.getByPlaceholder('ETH price and 24h change').fill('Encrypted: what is the ETH price?');
+    // The form's submit, not the "Send query" shortcut button above the tabs.
+    await page.getByRole('button', { name: 'Send query' }).and(page.locator('[type="submit"]')).click();
     await expectToast(page, 'Query submitted');
 
-    const answer = page.locator('pre').first();
+    // The answer field of the submitted query, filled once the query settles.
+    const answer = page.getByRole('region', { name: 'Your query' }).locator('[aria-live="polite"] p').first();
     await expect(answer).toBeVisible({ timeout: 90000 });
     const unlock = page.getByRole('button', { name: 'Unlock to decrypt' });
     if (await unlock.isVisible()) await unlock.click();
@@ -92,7 +100,7 @@ test.describe('Wallet - user', () => {
   });
 
   test('claims staking rewards earned from queries', async ({ page }) => {
-    await openAgentTab(page, 'Staking');
+    await openAgentTab(page, 'Stake');
     const claim = page.getByRole('button', { name: 'Claim', exact: true });
     await expect(claim).toBeEnabled({ timeout: 15000 });
     await claim.click();
@@ -100,7 +108,7 @@ test.describe('Wallet - user', () => {
   });
 
   test('unbonds and withdraws after the unstaking period', async ({ page }) => {
-    await openAgentTab(page, 'Staking');
+    await openAgentTab(page, 'Stake');
     await page.getByRole('button', { name: 'Unstake', exact: true }).click();
     await page.getByPlaceholder('0.00').fill('1');
     await page.getByRole('button', { name: 'Start unbonding' }).click();
@@ -109,8 +117,10 @@ test.describe('Wallet - user', () => {
     // Unstaking period on the local deployment is well under 30 days
     await increaseTime(30 * 24 * 60 * 60 + 1);
     await page.reload();
-    await page.getByRole('button', { name: 'Staking', exact: true }).click();
-    const withdraw = page.getByRole('button', { name: /^Withdraw .*ETH/ });
+    await page.getByRole('tab', { name: 'Stake', exact: true }).click();
+    const withdraw = page
+      .getByRole('region', { name: 'Your position' })
+      .getByRole('button', { name: 'Withdraw', exact: true });
     await expect(withdraw).toBeEnabled({ timeout: 15000 });
     await withdraw.click();
     await expectToast(page, 'Stake withdrawn');
