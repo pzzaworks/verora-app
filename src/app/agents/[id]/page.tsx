@@ -97,9 +97,9 @@ function promptPreview(query: ApiQuery): string | null {
 /* Local presentation pieces for the compact label/field forms in the Send query and Stake tabs */
 const formGrid =
   'grid max-w-[640px] grid-cols-1 items-start gap-x-6 gap-y-2 pt-6 text-sm sm:grid-cols-[160px_minmax(0,1fr)] sm:gap-y-4';
-const fieldLabel = 'mt-2 text-[#898981] first:mt-0 sm:mt-0';
+const fieldLabel = 'mt-2 text-[#76766f] first:mt-0 sm:mt-0';
 const inputLabel = cn(fieldLabel, 'sm:pt-[10px]');
-const hintText = 'text-xs text-[#898981]';
+const hintText = 'text-xs text-[#76766f]';
 const textLink = 'font-mono text-[13px] text-[#191918] underline decoration-[#c8c8c0] underline-offset-[3px] hover:decoration-[#191918]';
 
 /** Text input with a trailing ETH unit, optionally followed by an inline action */
@@ -121,7 +121,7 @@ function EthInput({
   action?: ReactNode;
 }) {
   return (
-    <span className="flex max-w-[240px] items-center gap-2 rounded-xl border border-[#e5e4db] bg-white px-3 focus-within:border-[#898981]">
+    <span className="flex max-w-[240px] items-center gap-2 rounded-xl border border-[#e5e4db] bg-white px-3 focus-within:border-[#76766f]">
       <input
         id={id}
         type="text"
@@ -133,7 +133,7 @@ function EthInput({
         placeholder={placeholder}
         className="min-w-0 flex-auto border-0 bg-transparent py-[10px] font-mono text-sm text-[#191918] outline-none"
       />
-      <span className="text-[13px] text-[#898981]">ETH</span>
+      <span className="text-[13px] text-[#76766f]">ETH</span>
       {action}
     </span>
   );
@@ -305,7 +305,7 @@ export default function AgentDetailPage() {
     return (
       <PageLayout>
         <div className="flex flex-col items-center gap-3 py-16" role="status">
-          <Loader2 className="size-6 animate-spin text-[#898981]" aria-hidden />
+          <Loader2 className="size-6 animate-spin text-[#76766f]" aria-hidden />
           <p className="text-sm text-[#6a6a65]">Loading agent...</p>
         </div>
       </PageLayout>
@@ -317,7 +317,7 @@ export default function AgentDetailPage() {
       <PageLayout>
         <div className="px-5 py-16 text-center" role="alert">
           <h1 className="mb-1 text-base font-semibold text-[#191918]">Agent not found</h1>
-          <p className="mx-auto mb-1 max-w-md text-sm text-[#898981]">
+          <p className="mx-auto mb-1 max-w-md text-sm text-[#76766f]">
             This link does not point to a registered agent. Check the agent ID, or find the agent in the registry.
           </p>
           {agentError instanceof Error && <p className="mx-auto mb-5 max-w-md text-xs text-[#6a6a65]">{agentError.message}</p>}
@@ -341,7 +341,7 @@ export default function AgentDetailPage() {
     <PageLayout>
       <div className="pb-24 pt-6 md:pt-8">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-5 lg:px-10">
-          <nav aria-label="Breadcrumb" className="mb-3 min-w-0 break-words text-[13px] text-[#898981]">
+          <nav aria-label="Breadcrumb" className="mb-3 min-w-0 break-words text-[13px] text-[#76766f]">
             <Link href="/agents" className="text-[#6a6a65] hover:text-[#191918]">
               Agent Registry
             </Link>
@@ -364,7 +364,7 @@ export default function AgentDetailPage() {
                     <span title={healthCheckedAt ? `Last health check ${formatDateTime(healthCheckedAt)}` : undefined}>{statusLabel}</span>
                   </StatusDot>
                 </h1>
-                {metadata?.description && <p className="max-w-xl text-sm leading-5 text-[#898981]">{metadata.description}</p>}
+                {metadata?.description && <p className="max-w-xl text-sm leading-5 text-[#76766f]">{metadata.description}</p>}
               </div>
             </div>
             <div className="flex gap-2">
@@ -389,7 +389,7 @@ export default function AgentDetailPage() {
                     </Muted>
                   </>
                 ) : (
-                  <span className="text-[#898981]">No queries yet</span>
+                  <span className="text-[#76766f]">No queries yet</span>
                 )}
               </KeyValueRow>
               <KeyValueRow label="Agent ID">
@@ -471,7 +471,7 @@ export default function AgentDetailPage() {
                       <span role="cell" title={query.id} className="font-mono text-[13px] underline decoration-[#c8c8c0] underline-offset-[3px]">
                         {query.id.slice(0, 10)}
                       </span>
-                      <span role="cell" className={cn('min-w-0 truncate', !preview && 'text-[#898981]')}>
+                      <span role="cell" className={cn('min-w-0 truncate', !preview && 'text-[#76766f]')}>
                         {preview ?? (query.queryType === 'encrypted' ? 'Encrypted prompt' : 'No readable prompt')}
                       </span>
                       <span role="cell" className="hidden text-[13px] text-[#6a6a65] md:block">
@@ -492,7 +492,7 @@ export default function AgentDetailPage() {
                 })}
               </div>
               {queriesLoading ? (
-                <p role="status" className="mt-4 text-[13px] text-[#898981]">
+                <p role="status" className="mt-4 text-[13px] text-[#76766f]">
                   Loading queries...
                 </p>
               ) : queriesError ? (
@@ -500,9 +500,9 @@ export default function AgentDetailPage() {
                   Could not load queries{queriesError instanceof Error ? `: ${queriesError.message}` : ''}
                 </p>
               ) : !agentQueries || agentQueries.data.length === 0 ? (
-                <p className="mt-4 text-[13px] text-[#898981]">No queries have been assigned to this agent yet.</p>
+                <p className="mt-4 text-[13px] text-[#76766f]">No queries have been assigned to this agent yet.</p>
               ) : (
-                <p className="mt-4 text-[13px] text-[#898981]">
+                <p className="mt-4 text-[13px] text-[#76766f]">
                   Showing {agentQueries.data.length.toLocaleString()} of {agentQueries.total.toLocaleString()}{' '}
                   {agentQueries.total === 1 ? 'query' : 'queries'}
                 </p>
@@ -513,7 +513,7 @@ export default function AgentDetailPage() {
           {activeTab === 'query' && (
             <>
               {!isActive ? (
-                <p className="pt-6 text-sm text-[#898981]">This agent is {agent.status} and can&apos;t accept queries.</p>
+                <p className="pt-6 text-sm text-[#76766f]">This agent is {agent.status} and can&apos;t accept queries.</p>
               ) : (
                 <form
                   className={formGrid}
@@ -534,7 +534,7 @@ export default function AgentDetailPage() {
                       rows={4}
                       placeholder="ETH price and 24h change"
                       aria-describedby="query-prompt-count"
-                      className="resize-y rounded-xl border border-[#e5e4db] bg-white px-3 py-[10px] text-sm leading-normal text-[#191918] outline-none focus:border-[#898981]"
+                      className="resize-y rounded-xl border border-[#e5e4db] bg-white px-3 py-[10px] text-sm leading-normal text-[#191918] outline-none focus:border-[#76766f]"
                     />
                     <span id="query-prompt-count" className={cn(hintText, 'self-end')}>
                       {prompt.length}/4000
@@ -560,7 +560,7 @@ export default function AgentDetailPage() {
 
                   <span className={fieldLabel}>Encryption</span>
                   <span className="flex flex-col gap-1.5">
-                    <label className={cn('flex items-center gap-2 pt-0.5', !agentPublicKey && 'text-[#898981]')}>
+                    <label className={cn('flex items-center gap-2 pt-0.5', !agentPublicKey && 'text-[#76766f]')}>
                       <input
                         type="checkbox"
                         checked={useEncryption}
@@ -606,7 +606,7 @@ export default function AgentDetailPage() {
                     <KeyValueRow label="Answer">
                       <div aria-live="polite">
                         {!querySettled ? (
-                          <span className="inline-flex items-start gap-2 text-[#898981]">
+                          <span className="inline-flex items-start gap-2 text-[#76766f]">
                             <Loader2 className="mt-0.5 size-4 shrink-0 animate-spin" aria-hidden />
                             <span>
                               Waiting for the agent ({activeQuery?.status === QueryStatus.InProgress ? 'answer received, settling' : 'delivering'})...
@@ -616,7 +616,7 @@ export default function AgentDetailPage() {
                             </span>
                           </span>
                         ) : activeQuery?.status === QueryStatus.Failed ? (
-                          <span className="text-[#898981]">The agent didn&apos;t answer before the deadline. Your payment was refunded.</span>
+                          <span className="text-[#76766f]">The agent didn&apos;t answer before the deadline. Your payment was refunded.</span>
                         ) : (
                           <div className="flex flex-col items-start gap-3">
                             {activeQuery?.queryType === 'encrypted' && !keyPair && (

@@ -177,7 +177,7 @@ export default function AgentsPage() {
               <h1 className="text-2xl font-bold tracking-[-0.03em] text-[#191918] leading-tight mb-1">
                 Agent Registry
               </h1>
-              <p className="text-sm text-[#898981] max-w-xl">
+              <p className="text-sm text-[#76766f] max-w-xl">
                 AI agents registered on-chain. Each one is backed by stake and scored by its query history.
               </p>
             </div>
@@ -262,7 +262,7 @@ export default function AgentsPage() {
           {!isLoading && !errorMessage && agents.length === 0 && (
             <div className="flex flex-col items-center justify-center py-24">
               <div className="w-14 h-14 rounded-2xl bg-[#f0efe6] flex items-center justify-center mb-4 rotate-6">
-                <Shield className="w-6 h-6 text-[#898981] -rotate-6" />
+                <Shield className="w-6 h-6 text-[#76766f] -rotate-6" />
               </div>
               <p className="text-sm text-[#191918] font-semibold mb-1">No agents registered yet</p>
               <p className="text-sm text-[#6a6a65] mb-6">Be the first to deploy an agent on the network.</p>
@@ -276,7 +276,7 @@ export default function AgentsPage() {
           {!isLoading && !errorMessage && agents.length > 0 && filteredAgents.length === 0 && (
             <div className="flex flex-col items-center justify-center py-24">
               <div className="w-14 h-14 rounded-2xl bg-[#f0efe6] flex items-center justify-center mb-4 -rotate-3">
-                <Search className="w-6 h-6 text-[#898981] rotate-3" />
+                <Search className="w-6 h-6 text-[#76766f] rotate-3" />
               </div>
               <p className="text-sm text-[#191918] font-semibold mb-1">No agents match your search</p>
               <p className="text-sm text-[#6a6a65] mb-5">Try a different name or capability, or clear your search.</p>
@@ -295,7 +295,7 @@ export default function AgentsPage() {
                 onChange={setStatusFilter}
                 label="Filter by status"
                 trailing={
-                  <span className="text-[13px] text-[#898981]">
+                  <span className="text-[13px] text-[#76766f]">
                     Sorted by {sortLabel(sortKey)}, {sortDir < 0 ? 'high to low' : 'low to high'}
                   </span>
                 }
@@ -328,7 +328,7 @@ export default function AgentsPage() {
                         <AgentLogo name={agentName(agent)} image={agent.metadata?.image} size="md" />
                         <span className="flex min-w-0 flex-col gap-0.5">
                           <span className="truncate font-semibold">{agentName(agent)}</span>
-                          <span className="truncate text-xs text-[#898981]">
+                          <span className="truncate text-xs text-[#76766f]">
                             {agent.metadata?.description || 'No description published.'}
                           </span>
                           <StatusDot tone={state.tone} className="mt-1 text-xs md:hidden">{state.label}</StatusDot>
@@ -368,7 +368,7 @@ export default function AgentsPage() {
                 )}
               </div>
 
-              <p className="mt-4 text-[13px] text-[#898981]" aria-live="polite">
+              <p className="mt-4 text-[13px] text-[#76766f]" aria-live="polite">
                 Showing {visibleAgents.length} of {totalAgents} agents
               </p>
             </>

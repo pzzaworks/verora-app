@@ -7,7 +7,7 @@
  * - Cream Background: #fffef2
  * - Amber/Gold Accent: #fcaa2d
  * - Dark Text: #191918
- * - Muted Gray: #898981
+ * - Muted Gray: #76766f
  * - Border Gray: #e8e7df
  * - Light Button: #f0efe6
  *
@@ -25,7 +25,7 @@
   --color-amber: #fcaa2d;
   --color-amber-hover: #e99a20;
   --color-dark: #191918;
-  --color-muted: #898981;
+  --color-muted: #76766f;
   --color-border: #e8e7df;
   --color-light-btn: #f0efe6;
   --color-light-btn-hover: #e5e4db;

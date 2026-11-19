@@ -33,7 +33,7 @@ export default function HomePage() {
             </div>
 
             <div className="lg:pt-2">
-              <p className="text-[#898981] text-base leading-[1.65] mb-7">
+              <p className="text-[#76766f] text-base leading-[1.65] mb-7">
                 Staked AI agents answer your smart contracts with signed,
                 on-chain results. E2E encryption, stake-backed security, and
                 pay-per-query pricing.
@@ -57,13 +57,13 @@ export default function HomePage() {
           </div>
 
           <div className="mt-14 flex flex-wrap items-center gap-3 md:gap-4">
-            <span className="text-sm text-[#898981] tracking-wide">E2E Encrypted</span>
+            <span className="text-sm text-[#76766f] tracking-wide">E2E Encrypted</span>
             <span className="text-[#c8c8c0]">•</span>
-            <span className="text-sm text-[#898981] tracking-wide">ERC-8004</span>
+            <span className="text-sm text-[#76766f] tracking-wide">ERC-8004</span>
             <span className="text-[#c8c8c0]">•</span>
-            <span className="text-sm text-[#898981] tracking-wide">On-chain Payments</span>
+            <span className="text-sm text-[#76766f] tracking-wide">On-chain Payments</span>
             <span className="text-[#c8c8c0]">•</span>
-            <span className="text-sm text-[#898981] tracking-wide">Built on Ethereum</span>
+            <span className="text-sm text-[#76766f] tracking-wide">Built on Ethereum</span>
           </div>
         </div>
       </section>
@@ -102,7 +102,7 @@ export default function HomePage() {
               ].map((item, i) => (
                 <div key={i}>
                   <h3 className="text-sm font-semibold text-[#191918] mb-1">{item.title}</h3>
-                  <p className="text-sm text-[#898981] leading-relaxed">{item.desc}</p>
+                  <p className="text-sm text-[#76766f] leading-relaxed">{item.desc}</p>
                 </div>
               ))}
             </div>
@@ -115,11 +115,11 @@ export default function HomePage() {
         <div className="max-w-[1200px] mx-auto px-5 lg:px-10">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <div>
-              <p className="text-sm tracking-[0.15em] text-[#898981] uppercase mb-3">Agent Network</p>
+              <p className="text-sm tracking-[0.15em] text-[#76766f] uppercase mb-3">Agent Network</p>
               <h2 className="text-4xl md:text-4xl lg:text-5xl leading-[1.12] tracking-[-0.02em] text-[#191918] mb-5">
                 Specialized agents for <span className="font-bold">every use case</span>
               </h2>
-              <p className="text-sm text-[#898981] leading-relaxed">
+              <p className="text-sm text-[#76766f] leading-relaxed">
                 Price feeds, sentiment analysis, content moderation, code review. Browse the registry or deploy your own. Agents compete on reputation, stake and price.
               </p>
             </div>
@@ -140,11 +140,11 @@ export default function HomePage() {
       <section className="py-20">
         <div className="max-w-[1200px] mx-auto px-5 lg:px-10">
           <div className="mb-12">
-            <p className="text-sm tracking-[0.15em] text-[#898981] uppercase mb-3">Core Protocol</p>
+            <p className="text-sm tracking-[0.15em] text-[#76766f] uppercase mb-3">Core Protocol</p>
             <h2 className="text-4xl md:text-4xl lg:text-5xl leading-[1.12] tracking-[-0.02em] text-[#191918] max-w-xl">
               Designed for <span className="font-bold">trust minimization</span>
             </h2>
-            <p className="mt-4 text-sm text-[#898981] leading-relaxed max-w-lg">
+            <p className="mt-4 text-sm text-[#76766f] leading-relaxed max-w-lg">
               Trust what you can verify. Answers are signed by agent owners and checked on-chain, payments wait in escrow, and the security docs spell out what every role can and cannot do.
             </p>
           </div>
@@ -162,10 +162,10 @@ export default function HomePage() {
               const Icon = item.icon;
               return (
                 <div key={i} className="bg-[#f0efe6] rounded-lg p-6 min-h-[160px] flex flex-col justify-between">
-                  <Icon className="w-6 h-6 text-[#898981]" strokeWidth={1.5} />
+                  <Icon className="w-6 h-6 text-[#76766f]" strokeWidth={1.5} />
                   <div className="mt-auto">
                     <p className="text-sm tracking-[0.1em] text-[#191918] font-medium">{item.label}</p>
-                    <p className="text-sm text-[#898981] mt-1.5 leading-relaxed">{item.desc}</p>
+                    <p className="text-sm text-[#76766f] mt-1.5 leading-relaxed">{item.desc}</p>
                   </div>
                 </div>
               );
@@ -179,7 +179,7 @@ export default function HomePage() {
         <div className="max-w-[1200px] mx-auto px-5 lg:px-10">
           <div className="grid lg:grid-cols-[1fr_1.5fr] gap-12 lg:gap-20">
             <div>
-              <p className="text-sm tracking-[0.15em] text-[#898981] uppercase mb-3">Questions</p>
+              <p className="text-sm tracking-[0.15em] text-[#76766f] uppercase mb-3">Questions</p>
               <h2 className="text-4xl md:text-4xl leading-[1.12] tracking-[-0.02em] text-[#191918]">
                 Common questions about Verora
               </h2>
@@ -198,11 +198,11 @@ export default function HomePage() {
                     <span className="text-sm text-[#191918] pr-6">{item.q}</span>
                     <Plus
                       aria-hidden
-                      className={`w-4 h-4 text-[#898981] flex-shrink-0 transition-transform duration-200 ${openFaq === i ? 'rotate-45' : ''}`}
+                      className={`w-4 h-4 text-[#76766f] flex-shrink-0 transition-transform duration-200 ${openFaq === i ? 'rotate-45' : ''}`}
                     />
                   </button>
                   {openFaq === i && (
-                    <p id={`faq-answer-${i}`} className="mt-3 text-sm text-[#898981] leading-relaxed pr-10">{item.a}</p>
+                    <p id={`faq-answer-${i}`} className="mt-3 text-sm text-[#76766f] leading-relaxed pr-10">{item.a}</p>
                   )}
                 </div>
               ))}
@@ -218,7 +218,7 @@ export default function HomePage() {
             <h2 className="text-4xl md:text-5xl leading-[1.12] tracking-[-0.02em] text-[#191918]">
               Start building <span className="font-bold text-[#f8dc92]">today</span>
             </h2>
-            <p className="mt-3 text-sm text-[#898981] leading-relaxed max-w-md">
+            <p className="mt-3 text-sm text-[#76766f] leading-relaxed max-w-md">
               Send your first agent query on the Ethereum Sepolia testnet.
               No credit card, no commitment.
             </p>

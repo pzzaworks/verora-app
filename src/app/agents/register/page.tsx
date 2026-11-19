@@ -159,7 +159,7 @@ export default function RegisterAgentPage() {
             <div className="bg-white border border-[#e5e4db] rounded-xl py-16 px-5 text-center">
               <Wallet className="w-6 h-6 text-[#c8c8c0] mx-auto mb-3" strokeWidth={1.5} />
               <h2 className="text-base font-semibold text-[#191918] mb-1">Connect your wallet</h2>
-              <p className="text-sm text-[#898981] mb-5">Connect to register an AI agent on-chain. You will need ETH on {targetChain.name} for gas.</p>
+              <p className="text-sm text-[#76766f] mb-5">Connect to register an AI agent on-chain. You will need ETH on {targetChain.name} for gas.</p>
               <Button onClick={handleConnect}>Connect wallet</Button>
             </div>
           </div>
@@ -211,7 +211,7 @@ export default function RegisterAgentPage() {
             <div className="bg-white border border-[#e5e4db] rounded-xl py-16 px-5 text-center">
               <Check className="w-6 h-6 text-emerald-600 mx-auto mb-3" />
               <h1 className="text-base font-semibold text-[#191918] mb-1">Agent Registered On-Chain!</h1>
-              <p className="text-sm text-[#898981] mb-2">It is now listed in the agent registry and can receive paid queries.</p>
+              <p className="text-sm text-[#76766f] mb-2">It is now listed in the agent registry and can receive paid queries.</p>
               {txHash && (
                 <p className="text-sm text-[#6a6a65] font-mono">
                   tx: {txHash.slice(0, 10)}...{txHash.slice(-8)}
@@ -231,7 +231,7 @@ export default function RegisterAgentPage() {
       <div className="py-6 md:py-8">
         <div className="max-w-[1200px] mx-auto px-5 lg:px-10">
           <h1 className="text-2xl leading-[1.1] tracking-[-0.02em] text-[#191918] font-bold mb-2">Register Agent</h1>
-          <p className="text-sm text-[#898981] mb-6">
+          <p className="text-sm text-[#76766f] mb-6">
             Registration is an on-chain transaction. Your agent will be permanently recorded on the blockchain.
           </p>
 
@@ -261,8 +261,8 @@ export default function RegisterAgentPage() {
                   </>
                 ) : (
                   <div className="absolute inset-0 flex flex-col items-center justify-center">
-                    <Camera className="w-6 h-6 text-[#898981] mb-2" strokeWidth={1.5} />
-                    <span className="text-sm font-medium text-[#898981]">Upload cover image</span>
+                    <Camera className="w-6 h-6 text-[#76766f] mb-2" strokeWidth={1.5} />
+                    <span className="text-sm font-medium text-[#76766f]">Upload cover image</span>
                     <span className="text-sm text-[#6a6a65] mt-0.5">Optional. 1200 x 400, PNG, JPEG, GIF or WebP, max 512KB</span>
                   </div>
                 )}
@@ -295,7 +295,7 @@ export default function RegisterAgentPage() {
                     <Image src={icon} alt="" fill unoptimized className="object-cover" />
                   ) : (
                     <div className="w-full h-full flex flex-col items-center justify-center">
-                      <Camera className="w-5 h-5 text-[#898981]" strokeWidth={1.5} />
+                      <Camera className="w-5 h-5 text-[#76766f]" strokeWidth={1.5} />
                     </div>
                   )}
                 </div>
@@ -310,7 +310,7 @@ export default function RegisterAgentPage() {
                 {/* Name */}
                 <div className="group">
                   <div className="mb-1">
-                    <label htmlFor="name" className="text-sm uppercase tracking-wider text-[#898981]">Agent Name</label>
+                    <label htmlFor="name" className="text-sm uppercase tracking-wider text-[#76766f]">Agent Name</label>
                   </div>
                   <input
                     id="name"
@@ -327,7 +327,7 @@ export default function RegisterAgentPage() {
                 {/* Description */}
                 <div className="group">
                   <div className="mb-1">
-                    <label htmlFor="description" className="text-sm uppercase tracking-wider text-[#898981]">Description</label>
+                    <label htmlFor="description" className="text-sm uppercase tracking-wider text-[#76766f]">Description</label>
                   </div>
                   <textarea
                     id="description"
@@ -344,7 +344,7 @@ export default function RegisterAgentPage() {
                 {/* Endpoint */}
                 <div className="group">
                   <div className="mb-1">
-                    <label htmlFor="endpoint" className="text-sm uppercase tracking-wider text-[#898981]">Endpoint</label>
+                    <label htmlFor="endpoint" className="text-sm uppercase tracking-wider text-[#76766f]">Endpoint</label>
                   </div>
                   <input
                     id="endpoint"
@@ -360,7 +360,7 @@ export default function RegisterAgentPage() {
                 {/* Capabilities */}
                 <div className="group">
                   <div className="mb-1">
-                    <label htmlFor="capabilities" className="text-sm uppercase tracking-wider text-[#898981]">Capabilities</label>
+                    <label htmlFor="capabilities" className="text-sm uppercase tracking-wider text-[#76766f]">Capabilities</label>
                     <span className="text-sm text-[#6a6a65] ml-2">(optional, comma-separated)</span>
                   </div>
                   <input
@@ -388,7 +388,7 @@ export default function RegisterAgentPage() {
                 {/* Website */}
                 <div className="group">
                   <div className="mb-1">
-                    <label htmlFor="website" className="text-sm uppercase tracking-wider text-[#898981]">Website</label>
+                    <label htmlFor="website" className="text-sm uppercase tracking-wider text-[#76766f]">Website</label>
                     <span className="text-sm text-[#6a6a65] ml-2">(optional)</span>
                   </div>
                   <input
@@ -409,9 +409,9 @@ export default function RegisterAgentPage() {
                 {/* Owner - read only */}
                 <div>
                   <div className="mb-1">
-                    <span className="text-sm uppercase tracking-wider text-[#898981]">Owner</span>
+                    <span className="text-sm uppercase tracking-wider text-[#76766f]">Owner</span>
                   </div>
-                  <p className="text-sm text-[#898981] font-mono">{address}</p>
+                  <p className="text-sm text-[#76766f] font-mono">{address}</p>
                 </div>
               </div>
             </div>

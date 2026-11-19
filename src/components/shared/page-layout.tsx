@@ -114,13 +114,13 @@ export function PageLayout({ children }: { children: React.ReactNode }) {
           className={buttonClass({ variant: 'tonal', className: walletButton })}
         >
           <span className="font-mono">{address?.slice(0, 6)}...{address?.slice(-4)}</span>
-          <ChevronDown className={`w-3.5 h-3.5 text-[#898981] transition-transform ${dropdownOpen ? 'rotate-180' : ''}`} />
+          <ChevronDown className={`w-3.5 h-3.5 text-[#76766f] transition-transform ${dropdownOpen ? 'rotate-180' : ''}`} />
         </button>
 
         {dropdownOpen && (
           <div className="absolute right-0 top-full mt-2 w-52 bg-white border border-[#e5e4db] rounded-lg overflow-hidden p-1">
             <div className="px-2.5 pt-2 pb-2.5 border-b border-[#f0efe6]">
-              <p className="text-[11px] text-[#898981] uppercase tracking-[0.06em] mb-0.5">Connected</p>
+              <p className="text-[11px] text-[#76766f] uppercase tracking-[0.06em] mb-0.5">Connected</p>
               <p className="text-xs font-mono text-[#191918] truncate" title={address}>{address}</p>
             </div>
             <div className="pt-1">
@@ -128,7 +128,7 @@ export function PageLayout({ children }: { children: React.ReactNode }) {
                 onClick={handleCopyAddress}
                 className="w-full flex items-center gap-2 h-8 px-2.5 rounded-md text-[13px] text-[#191918] hover:bg-[#f6f5e9] transition-colors cursor-pointer"
               >
-                {copied ? <Check className="size-3.5 text-[#3d8b3e]" /> : <Copy className="size-3.5 text-[#898981]" />}
+                {copied ? <Check className="size-3.5 text-[#3d8b3e]" /> : <Copy className="size-3.5 text-[#76766f]" />}
                 {copied ? 'Copied!' : 'Copy address'}
               </button>
             </div>
@@ -183,7 +183,7 @@ export function PageLayout({ children }: { children: React.ReactNode }) {
           className={buttonClass({ variant: 'tonal', className: walletButton })}
         >
           <span className="font-mono">{address?.slice(0, 6)}...{address?.slice(-4)}</span>
-          <ChevronDown className={`w-3.5 h-3.5 text-[#898981] transition-transform ${mobileDropdownOpen ? 'rotate-180' : ''}`} />
+          <ChevronDown className={`w-3.5 h-3.5 text-[#76766f] transition-transform ${mobileDropdownOpen ? 'rotate-180' : ''}`} />
         </button>
 
         {mobileDropdownOpen && (
@@ -192,7 +192,7 @@ export function PageLayout({ children }: { children: React.ReactNode }) {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="px-2.5 pt-2 pb-2.5 border-b border-[#f0efe6]">
-              <p className="text-[11px] text-[#898981] uppercase tracking-[0.06em] mb-0.5">Connected</p>
+              <p className="text-[11px] text-[#76766f] uppercase tracking-[0.06em] mb-0.5">Connected</p>
               <p className="text-xs font-mono text-[#191918] truncate" title={address}>{address}</p>
             </div>
             <div className="pt-1">
@@ -200,7 +200,7 @@ export function PageLayout({ children }: { children: React.ReactNode }) {
                 onClick={handleCopyAddress}
                 className="w-full flex items-center gap-2 h-8 px-2.5 rounded-md text-[13px] text-[#191918] hover:bg-[#f6f5e9] transition-colors cursor-pointer"
               >
-                {copied ? <Check className="size-3.5 text-[#3d8b3e]" /> : <Copy className="size-3.5 text-[#898981]" />}
+                {copied ? <Check className="size-3.5 text-[#3d8b3e]" /> : <Copy className="size-3.5 text-[#76766f]" />}
                 {copied ? 'Copied!' : 'Copy address'}
               </button>
             </div>

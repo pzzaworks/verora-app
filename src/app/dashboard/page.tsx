@@ -217,7 +217,7 @@ export default function DashboardPage() {
       <div className="mb-2 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="mb-1 text-2xl font-bold leading-tight tracking-[-0.03em] text-[#191918]">Dashboard</h1>
-          <p className="max-w-xl text-sm text-[#898981]">Your stakes, rewards and queries on Verora, read from the chain.</p>
+          <p className="max-w-xl text-sm text-[#76766f]">Your stakes, rewards and queries on Verora, read from the chain.</p>
         </div>
         {mounted && address && <HashLink value={address} explorer="address" />}
       </div>
@@ -234,8 +234,8 @@ export default function DashboardPage() {
             <div className="bg-white border border-[#e5e4db] rounded-xl py-16 px-5 text-center">
               <Wallet className="w-6 h-6 text-[#c8c8c0] mx-auto mb-3" strokeWidth={1.5} aria-hidden />
               <h2 className="text-base font-semibold text-[#191918] mb-1">Connect your wallet</h2>
-              <p className="text-sm text-[#898981] mb-1">Manage your staking positions and queries.</p>
-              <p className="text-sm text-[#898981] mb-5">Use a browser wallet on {targetChain.name}.</p>
+              <p className="text-sm text-[#76766f] mb-1">Manage your staking positions and queries.</p>
+              <p className="text-sm text-[#76766f] mb-5">Use a browser wallet on {targetChain.name}.</p>
               <Button onClick={handleConnect}>Connect wallet</Button>
             </div>
           </div>
@@ -357,7 +357,7 @@ export default function DashboardPage() {
                           <span role="cell" title={q.queryId} className="font-mono text-[13px] underline decoration-[#c8c8c0] underline-offset-[3px]">
                             {shortHex(q.queryId)}
                           </span>
-                          <span role="cell" className={cn('hidden min-w-0 truncate md:block', prompt === null && 'text-[#898981]')} title={prompt ?? undefined}>
+                          <span role="cell" className={cn('hidden min-w-0 truncate md:block', prompt === null && 'text-[#76766f]')} title={prompt ?? undefined}>
                             {prompt ?? 'Encrypted prompt'}
                           </span>
                           <span role="cell" className="hidden min-w-0 truncate text-[13px] text-[#6a6a65] lg:block" title={agents}>{agents}</span>
@@ -378,7 +378,7 @@ export default function DashboardPage() {
                       );
                     })}
                   </div>
-                  <p className="mt-4 text-[13px] text-[#898981]">
+                  <p className="mt-4 text-[13px] text-[#76766f]">
                     {queries.length > QUERY_PREVIEW_COUNT ? (
                       <>
                         {showAllQueries ? `Showing all ${queries.length} queries` : `Showing latest ${QUERY_PREVIEW_COUNT} of ${queries.length} queries`}
@@ -433,7 +433,7 @@ export default function DashboardPage() {
                           ) : (
                             <>
                               <span className={monoNumber}>{formatEthAmount(pos.unbondingAmount)} ETH</span>
-                              <span className="block text-xs text-[#898981]">
+                              <span className="block text-xs text-[#76766f]">
                                 {unlocked
                                   ? `${formatEthAmount(pos.withdrawableAmount)} ready`
                                   : pos.nextUnlockTime > 0n

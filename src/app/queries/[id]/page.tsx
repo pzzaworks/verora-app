@@ -217,7 +217,7 @@ export default function QueryDetailPage() {
     return (
       <PageLayout>
         <div className="py-16 flex flex-col items-center gap-3" role="status">
-          <Loader2 className="w-6 h-6 animate-spin text-[#898981]" aria-hidden />
+          <Loader2 className="w-6 h-6 animate-spin text-[#76766f]" aria-hidden />
           <p className="text-sm text-[#6a6a65]">Loading query...</p>
         </div>
       </PageLayout>
@@ -232,10 +232,10 @@ export default function QueryDetailPage() {
           {failed ? (
             <AlertCircle className="w-7 h-7 text-red-500 mx-auto mb-4" strokeWidth={1.5} aria-hidden />
           ) : (
-            <MessageSquare className="w-7 h-7 text-[#898981] mx-auto mb-4" strokeWidth={1.5} aria-hidden />
+            <MessageSquare className="w-7 h-7 text-[#76766f] mx-auto mb-4" strokeWidth={1.5} aria-hidden />
           )}
           <h1 className="text-base font-semibold text-[#191918] mb-1">{failed ? 'Could not load this query' : 'Query not found'}</h1>
-          <p className="text-sm text-[#898981] max-w-md mx-auto mb-1">
+          <p className="text-sm text-[#76766f] max-w-md mx-auto mb-1">
             {failed
               ? 'The query could not be read from the API or the chain. Try again in a moment.'
               : 'This link does not point to a query on this network. Check the query ID, or find your queries on the dashboard.'}
@@ -321,7 +321,7 @@ export default function QueryDetailPage() {
       <div className="pt-8 pb-24">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-5 lg:px-10">
 
-          <nav aria-label="Breadcrumb" className="mb-3 text-[13px] text-[#898981]">
+          <nav aria-label="Breadcrumb" className="mb-3 text-[13px] text-[#76766f]">
             <Link href="/dashboard" className="text-[#6a6a65] hover:text-[#191918]">Dashboard</Link>
             <span aria-hidden="true" className="mx-1.5">/</span>
             <span aria-current="page">Query {shortId}</span>
@@ -354,7 +354,7 @@ export default function QueryDetailPage() {
               {responseCount} of {agentCount} agent{agentCount === 1 ? '' : 's'} answered
             </p>
             {query.source === 'chain' && (
-              <p className="mt-2 text-[13px] text-[#898981]">Read directly from the chain while the indexer catches up. Delivery details appear once it is indexed.</p>
+              <p className="mt-2 text-[13px] text-[#76766f]">Read directly from the chain while the indexer catches up. Delivery details appear once it is indexed.</p>
             )}
             {isRequester && !!pendingRefund && pendingRefund > 0n && (
               <div role="status" className="mt-4 flex flex-col gap-3 border-y border-[#e5e4db] py-3 sm:flex-row sm:items-center sm:justify-between">
@@ -446,7 +446,7 @@ export default function QueryDetailPage() {
                       <Muted>agent / stakers / protocol</Muted>
                     </span>
                   ) : (
-                    <span className="text-[#898981]">{feeSplitError ? 'Could not read the fee split' : 'Loading...'}</span>
+                    <span className="text-[#76766f]">{feeSplitError ? 'Could not read the fee split' : 'Loading...'}</span>
                   )}
                 </KeyValueRow>
               </KeyValueList>
@@ -455,7 +455,7 @@ export default function QueryDetailPage() {
             <section aria-labelledby="agents-heading" className="min-w-0 md:col-span-2">
               <SectionLabel id="agents-heading">Assigned agents</SectionLabel>
               {agentCount === 0 ? (
-                <p className="border-t border-[#e5e4db] py-3 text-sm text-[#898981]">No agents were assigned to this query.</p>
+                <p className="border-t border-[#e5e4db] py-3 text-sm text-[#76766f]">No agents were assigned to this query.</p>
               ) : (
                 <div role="table" aria-label="Assigned agents">
                   <div role="row" className={cn(tableHeadRow, AGENT_COLS)}>
@@ -532,7 +532,7 @@ export default function QueryDetailPage() {
                                 {unlocking ? 'Unlocking...' : 'Unlock to decrypt'}
                               </Button>
                             ) : (
-                              <span className="text-[13px] text-[#898981]">Encrypted</span>
+                              <span className="text-[13px] text-[#76766f]">Encrypted</span>
                             )}
                           </span>
                         </div>
@@ -553,7 +553,7 @@ export default function QueryDetailPage() {
                   })}
                 </div>
               )}
-              {agentsNote && <p className="mt-3 text-[13px] text-[#898981]">{agentsNote}</p>}
+              {agentsNote && <p className="mt-3 text-[13px] text-[#76766f]">{agentsNote}</p>}
             </section>
 
             <section aria-labelledby="payout-heading" className="min-w-0 md:col-span-2">
@@ -595,10 +595,10 @@ export default function QueryDetailPage() {
                       <span role="cell" className={cn(monoNumber, 'text-right')}>{formatEth(paidOut)} ETH</span>
                     </div>
                   </div>
-                  {redistributionNote && <p className="mt-3 text-[13px] text-[#898981]">{redistributionNote}</p>}
+                  {redistributionNote && <p className="mt-3 text-[13px] text-[#76766f]">{redistributionNote}</p>}
                 </>
               ) : (
-                <p className="border-t border-[#e5e4db] py-3 text-sm text-[#898981]">
+                <p className="border-t border-[#e5e4db] py-3 text-sm text-[#76766f]">
                   {feeSplitError ? 'Could not read the fee split to break down the payout.' : 'Loading payout...'}
                 </p>
               )}

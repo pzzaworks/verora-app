@@ -62,11 +62,11 @@ export default function BrandPage() {
         <div className="max-w-[1200px] mx-auto px-5 lg:px-10">
           {/* Header */}
           <div className="mb-16">
-            <p className="text-sm tracking-[0.15em] text-[#898981] uppercase mb-3">Brand</p>
+            <p className="text-sm tracking-[0.15em] text-[#76766f] uppercase mb-3">Brand</p>
             <h1 className="text-4xl md:text-5xl leading-[1.12] tracking-[-0.02em] text-[#191918] mb-4">
               Brand Kit
             </h1>
-            <p className="text-sm text-[#898981] max-w-xl leading-relaxed">
+            <p className="text-sm text-[#76766f] max-w-xl leading-relaxed">
               Official brand assets for Verora. Use these guidelines to maintain consistency
               when representing our brand.
             </p>
@@ -75,7 +75,7 @@ export default function BrandPage() {
           {/* Logo Section */}
           <section className="mb-20">
             <h2 className="text-2xl font-semibold text-[#191918] mb-2">Logo</h2>
-            <p className="text-sm text-[#898981] mb-8 max-w-lg">
+            <p className="text-sm text-[#76766f] mb-8 max-w-lg">
               The Verora logo consists of an abstract &quot;V&quot; mark that represents verification and trust.
               Always maintain clear space around the logo.
             </p>
@@ -94,7 +94,7 @@ export default function BrandPage() {
 
             <div className="bg-[#f0efe6] rounded-xl p-6">
               <h3 className="text-base font-medium text-[#191918] mb-3">Usage Guidelines</h3>
-              <ul className="space-y-2 text-sm text-[#898981]">
+              <ul className="space-y-2 text-sm text-[#76766f]">
                 <li>• Maintain minimum clear space equal to the height of the &quot;V&quot; mark</li>
                 <li>• Do not stretch, rotate, or distort the logo</li>
                 <li>• Do not add effects like shadows or gradients</li>
@@ -107,7 +107,7 @@ export default function BrandPage() {
           {/* Colors Section */}
           <section className="mb-20">
             <h2 className="text-2xl font-semibold text-[#191918] mb-2">Colors</h2>
-            <p className="text-sm text-[#898981] mb-8 max-w-lg">
+            <p className="text-sm text-[#76766f] mb-8 max-w-lg">
               Our color palette is warm and approachable, with cream backgrounds and amber accents
               that convey trust and innovation.
             </p>
@@ -117,7 +117,7 @@ export default function BrandPage() {
               <ColorCard name="Cream" hex="#fffef2" textColor="text-[#191918]" />
               <ColorCard name="Amber" hex="#f8dc92" textColor="text-[#191918]" />
               <ColorCard name="Charcoal" hex="#191918" textColor="text-white" />
-              <ColorCard name="Gray" hex="#898981" textColor="text-white" />
+              <ColorCard name="Gray" hex="#76766f" textColor="text-white" />
             </div>
 
             <h3 className="text-sm font-medium text-[#191918] mb-4">Secondary Colors</h3>
@@ -130,11 +130,11 @@ export default function BrandPage() {
 
             <div className="bg-[#f0efe6] rounded-xl p-6">
               <h3 className="text-base font-medium text-[#191918] mb-3">Color Usage</h3>
-              <ul className="space-y-2 text-sm text-[#898981]">
+              <ul className="space-y-2 text-sm text-[#76766f]">
                 <li>• <strong className="text-[#191918]">Cream (#fffef2)</strong>: Primary background color</li>
                 <li>• <strong className="text-[#191918]">Amber (#f8dc92)</strong>: CTAs, highlights, and accents</li>
                 <li>• <strong className="text-[#191918]">Charcoal (#191918)</strong>: Primary text and dark elements</li>
-                <li>• <strong className="text-[#191918]">Gray (#898981)</strong>: Secondary text and descriptions</li>
+                <li>• <strong className="text-[#191918]">Gray (#76766f)</strong>: Secondary text and descriptions</li>
               </ul>
             </div>
           </section>
@@ -142,15 +142,15 @@ export default function BrandPage() {
           {/* Typography Section */}
           <section className="mb-20">
             <h2 className="text-2xl font-semibold text-[#191918] mb-2">Typography</h2>
-            <p className="text-sm text-[#898981] mb-8 max-w-lg">
+            <p className="text-sm text-[#76766f] mb-8 max-w-lg">
               We use Syne for headings and UI elements, providing a modern and distinctive look.
             </p>
 
             <div className="grid md:grid-cols-2 gap-6 mb-8">
               <div className="bg-[#fffef2] border border-[#e5e4db] rounded-xl p-6">
-                <p className="text-sm text-[#898981] uppercase tracking-wider mb-4">Primary Font</p>
+                <p className="text-sm text-[#76766f] uppercase tracking-wider mb-4">Primary Font</p>
                 <p className="text-5xl font-semibold text-[#191918] leading-none mb-4">Syne</p>
-                <p className="text-sm text-[#898981] mb-4">
+                <p className="text-sm text-[#76766f] mb-4">
                   Used for headings, navigation, buttons, and UI elements.
                 </p>
                 <div className="space-y-2 text-[#191918]">
@@ -162,9 +162,9 @@ export default function BrandPage() {
               </div>
 
               <div className="bg-[#fffef2] border border-[#e5e4db] rounded-xl p-6">
-                <p className="text-sm text-[#898981] uppercase tracking-wider mb-4">Code Font</p>
+                <p className="text-sm text-[#76766f] uppercase tracking-wider mb-4">Code Font</p>
                 <p className="text-5xl font-semibold text-[#191918] leading-none mb-4 font-mono">Mono</p>
-                <p className="text-sm text-[#898981] mb-4">
+                <p className="text-sm text-[#76766f] mb-4">
                   Used for code snippets, technical content, and data.
                 </p>
                 <div className="space-y-2 text-[#191918] font-mono">
@@ -179,23 +179,23 @@ export default function BrandPage() {
               <h3 className="text-base font-medium text-[#191918] mb-3">Type Scale</h3>
               <div className="space-y-4">
                 <div className="flex items-baseline gap-4">
-                  <span className="text-sm text-[#898981] w-20">48px</span>
+                  <span className="text-sm text-[#76766f] w-20">48px</span>
                   <span className="text-5xl font-semibold text-[#191918] leading-none">Heading 1</span>
                 </div>
                 <div className="flex items-baseline gap-4">
-                  <span className="text-sm text-[#898981] w-20">36px</span>
+                  <span className="text-sm text-[#76766f] w-20">36px</span>
                   <span className="text-4xl font-semibold text-[#191918] leading-none">Heading 2</span>
                 </div>
                 <div className="flex items-baseline gap-4">
-                  <span className="text-sm text-[#898981] w-20">24px</span>
+                  <span className="text-sm text-[#76766f] w-20">24px</span>
                   <span className="text-2xl font-semibold text-[#191918] leading-none">Heading 3</span>
                 </div>
                 <div className="flex items-baseline gap-4">
-                  <span className="text-sm text-[#898981] w-20">15px</span>
+                  <span className="text-sm text-[#76766f] w-20">15px</span>
                   <span className="text-sm text-[#191918]">Body text for paragraphs and descriptions</span>
                 </div>
                 <div className="flex items-baseline gap-4">
-                  <span className="text-sm text-[#898981] w-20">13px</span>
+                  <span className="text-sm text-[#76766f] w-20">13px</span>
                   <span className="text-sm text-[#191918]">Small text, buttons, and labels</span>
                 </div>
               </div>
@@ -205,7 +205,7 @@ export default function BrandPage() {
           {/* Spacing Section */}
           <section className="mb-20">
             <h2 className="text-2xl font-semibold text-[#191918] mb-2">Spacing & Layout</h2>
-            <p className="text-sm text-[#898981] mb-8 max-w-lg">
+            <p className="text-sm text-[#76766f] mb-8 max-w-lg">
               Consistent spacing creates visual harmony. We use a 4px base grid.
             </p>
 
@@ -216,7 +216,7 @@ export default function BrandPage() {
                     className="bg-[#f8dc92] rounded mx-auto mb-2"
                     style={{ width: size, height: size }}
                   />
-                  <p className="text-sm text-[#898981] font-mono">{size}px</p>
+                  <p className="text-sm text-[#76766f] font-mono">{size}px</p>
                 </div>
               ))}
             </div>
@@ -226,19 +226,19 @@ export default function BrandPage() {
               <div className="flex flex-wrap gap-6">
                 <div className="text-center">
                   <div className="w-16 h-16 bg-[#191918] rounded-md mb-2" />
-                  <p className="text-sm text-[#898981]">6px - Small</p>
+                  <p className="text-sm text-[#76766f]">6px - Small</p>
                 </div>
                 <div className="text-center">
                   <div className="w-16 h-16 bg-[#191918] rounded-lg mb-2" />
-                  <p className="text-sm text-[#898981]">8px - Default</p>
+                  <p className="text-sm text-[#76766f]">8px - Default</p>
                 </div>
                 <div className="text-center">
                   <div className="w-16 h-16 bg-[#191918] rounded-xl mb-2" />
-                  <p className="text-sm text-[#898981]">12px - Large</p>
+                  <p className="text-sm text-[#76766f]">12px - Large</p>
                 </div>
                 <div className="text-center">
                   <div className="w-16 h-16 bg-[#191918] rounded-full mb-2" />
-                  <p className="text-sm text-[#898981]">Full - Circle</p>
+                  <p className="text-sm text-[#76766f]">Full - Circle</p>
                 </div>
               </div>
             </div>

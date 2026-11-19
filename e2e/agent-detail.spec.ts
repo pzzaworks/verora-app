@@ -43,7 +43,7 @@ test.describe('Agent Detail - Overview', () => {
 
   test('should display agent description', async ({ page }) => {
     // Description text appears below the heading
-    const desc = page.locator('p[class*="text-[#898981]"]').first();
+    const desc = page.locator('p[class*="text-[#76766f]"]').first();
     await expect(desc).toBeVisible();
   });
 
