@@ -304,7 +304,15 @@ export function PageLayout({ children }: { children: React.ReactNode }) {
           </div>
           <div className="pt-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <p className="text-sm text-[#6a6a65]">
-              Copyright &copy; {new Date().getFullYear()} Verora
+              &copy; 2026{' '}
+              <a
+                href="https://pzza.works"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#191918] transition-colors"
+              >
+                pzzaworks
+              </a>
             </p>
             <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-[#6a6a65]">
               <a href={siteConfig.links.terms} className="hover:text-[#191918] transition-colors">Terms of Use</a>
