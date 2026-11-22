@@ -6,7 +6,6 @@ import { source } from '@/lib/source';
 const STATIC_ROUTES: ReadonlyArray<{ path: string; changeFrequency: 'daily' | 'monthly' | 'yearly'; priority: number }> = [
   { path: '/', changeFrequency: 'monthly', priority: 1 },
   { path: '/agents', changeFrequency: 'daily', priority: 0.8 },
-  { path: '/brand', changeFrequency: 'yearly', priority: 0.3 },
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

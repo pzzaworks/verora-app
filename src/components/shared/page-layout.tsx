@@ -314,11 +314,6 @@ export function PageLayout({ children }: { children: React.ReactNode }) {
                 pzzaworks
               </a>
             </p>
-            <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-[#6a6a65]">
-              <a href={siteConfig.links.terms} className="hover:text-[#191918] transition-colors">Terms of Use</a>
-              <a href={siteConfig.links.privacy} className="hover:text-[#191918] transition-colors">Privacy Policy</a>
-              <Link href="/brand" className="hover:text-[#191918] transition-colors">Brand</Link>
-            </div>
           </div>
         </div>
       </footer>
