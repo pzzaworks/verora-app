@@ -256,33 +256,49 @@ export function PageLayout({ children }: { children: React.ReactNode }) {
             aria-expanded={menuOpen}
             className="lg:hidden p-2 text-[#191918]"
           >
-            {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {/* Both icons stay mounted so the hamburger and close icons crossfade with a rotation */}
+            <span className="relative block w-5 h-5" aria-hidden="true">
+              <Menu
+                className={cn(
+                  'absolute inset-0 w-5 h-5 transition-[opacity,rotate,scale] duration-200 ease-out motion-reduce:transition-none',
+                  menuOpen ? 'opacity-0 -rotate-90 scale-50' : 'opacity-100 rotate-0 scale-100',
+                )}
+              />
+              <X
+                className={cn(
+                  'absolute inset-0 w-5 h-5 transition-[opacity,rotate,scale] duration-200 ease-out motion-reduce:transition-none',
+                  menuOpen ? 'opacity-100 rotate-0 scale-100' : 'opacity-0 rotate-90 scale-50',
+                )}
+              />
+            </span>
           </button>
         </div>
       </nav>
 
-      {/* Mobile Menu */}
-      {menuOpen && (
-        <div
-          className="fixed inset-0 z-40 bg-[#fffef2] pt-[60px] lg:hidden"
-          onClick={() => setMobileDropdownOpen(false)}
-        >
-          <div className="flex flex-col items-center justify-center h-full gap-6 -mt-16">
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={isActive(item.href) ? 'page' : undefined}
-                onClick={() => setMenuOpen(false)}
-                className="text-[#191918] text-lg tracking-wide"
-              >
-                {item.label}
-              </Link>
-            ))}
-            {renderMobileWallet()}
-          </div>
+      {/* Mobile Menu: kept mounted so the close transition can play; inert while hidden */}
+      <div
+        className={cn(
+          'fixed inset-0 z-40 bg-[#fffef2] pt-[60px] lg:hidden transition-[opacity,translate,visibility] duration-200 ease-out motion-reduce:transition-none',
+          menuOpen ? 'visible opacity-100 translate-y-0' : 'invisible pointer-events-none opacity-0 -translate-y-2',
+        )}
+        inert={!menuOpen}
+        onClick={() => setMobileDropdownOpen(false)}
+      >
+        <div className="flex flex-col items-center justify-center h-full gap-6 -mt-16">
+          {navItems.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+              onClick={() => setMenuOpen(false)}
+              className="text-[#191918] text-lg tracking-wide"
+            >
+              {item.label}
+            </Link>
+          ))}
+          {renderMobileWallet()}
         </div>
-      )}
+      </div>
 
       {/* Main Content */}
       <main className="pt-[60px]">{children}</main>
