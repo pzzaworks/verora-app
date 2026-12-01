@@ -26,7 +26,7 @@ export function buildDocMetadata(page: PageData): Metadata {
       images: [siteConfig.ogImage],
     },
     twitter: {
-      card: 'summary',
+      card: 'summary_large_image',
       images: [siteConfig.ogImage.url],
       title: ogTitle,
       description,

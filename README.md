@@ -56,6 +56,7 @@ All values are public and inlined at build time, so the Docker image takes them 
 | `NEXT_PUBLIC_API_URL` | Yes | Verora API base URL, for example `https://api.veroraprotocol.com`. |
 | `NEXT_PUBLIC_RPC_URL` | No | Comma-separated RPC endpoints, used one at a time and failed over in order when the active one stops answering; defaults to the chain's public RPC. |
 | `NEXT_PUBLIC_SITE_URL` | No | Public origin for canonical URLs, the sitemap, and social cards. Defaults to `https://veroraprotocol.com`. |
+| `NEXT_PUBLIC_RYBBIT_SITE_ID` | No | Rybbit analytics site id. The tracker loads through the same-origin proxy at `/api/rybbit` in production builds only; no analytics load while it is unset. |
 | `NEXT_PUBLIC_AGENT_REGISTRY_ADDRESS` | Yes | `AgentRegistry` address from the deployment manifest. |
 | `NEXT_PUBLIC_QUERY_CONSUMER_ADDRESS` | Yes | `QueryConsumer` address. |
 | `NEXT_PUBLIC_STAKING_POOL_ADDRESS` | Yes | `StakingPool` address. |

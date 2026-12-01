@@ -37,8 +37,8 @@ function dismiss(): void {
 }
 
 /**
- * One-time notice about browser storage. The app sets no cookies and runs no analytics, so there is
- * nothing to consent to; it only explains the local storage the app needs to work.
+ * One-time notice about browser storage. The app sets no cookies, and its optional analytics are
+ * cookieless, so there is nothing to consent to; it only explains the local storage the app needs.
  */
 export function CookieBanner() {
   // Treated as dismissed during SSR so the banner never flashes before hydration
@@ -52,7 +52,10 @@ export function CookieBanner() {
           <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-6">
             <div className="flex-1">
               <p className="text-sm text-[#76766f] leading-relaxed">
-                Verora uses no cookies and no analytics. Your browser&apos;s local storage keeps your wallet connection and
+                {siteConfig.rybbitSiteId
+                  ? 'Verora uses no cookies, only cookieless, self-hosted analytics.'
+                  : 'Verora uses no cookies and no analytics.'}{' '}
+                Your browser&apos;s local storage keeps your wallet connection and
                 display preferences on this device so the app works between visits.{' '}
                 <a href={siteConfig.links.privacy} className="text-[#191918] underline hover:no-underline">
                   Learn more
