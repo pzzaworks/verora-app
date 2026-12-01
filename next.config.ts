@@ -1,6 +1,8 @@
 import type { NextConfig } from 'next';
+import { siteConfig } from './src/config/site';
 
 const isDev = process.env.NODE_ENV !== 'production';
+const siteHost = new URL(siteConfig.url).host;
 
 function origin(url: string | undefined): string {
   if (!url) return '';
@@ -62,6 +64,17 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // The site lives on the bare domain; www requests that reach the app move there permanently
+      ...(siteHost.startsWith('www.')
+        ? []
+        : [
+            {
+              source: '/:path*',
+              has: [{ type: 'host' as const, value: `www\\.${siteHost.replaceAll('.', '\\.')}` }],
+              destination: `${siteConfig.url}/:path*`,
+              permanent: true,
+            },
+          ]),
       { source: '/legal/terms', destination: 'https://pzza.works/terms-conditions', permanent: true },
       { source: '/legal/:page(privacy|cookies)', destination: 'https://pzza.works/privacy-policy', permanent: true },
     ];

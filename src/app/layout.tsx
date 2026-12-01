@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Syne, Playfair_Display } from 'next/font/google';
+import Script from 'next/script';
 import { RootProvider } from 'pzzadocs/ui';
 
 import './globals.css';
@@ -7,6 +8,8 @@ import 'pzzadocs/styles.css';
 import { Providers } from './providers';
 import { siteConfig } from '@/config/site';
 import config from '@/docs.config';
+import { buildPageMetadata } from '@/lib/page-metadata';
+import { serializeJsonLd, siteJsonLd } from '@/lib/structured-data';
 
 const syne = Syne({
   variable: '--font-sans',
@@ -29,18 +32,11 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
-  openGraph: {
-    type: 'website',
-    siteName: siteConfig.name,
-    title: siteConfig.title,
-    description: siteConfig.description,
-    images: [siteConfig.ogImage],
-  },
+  // The home page is a client component, so its canonical lives here; every other route sets its own
+  ...buildPageMetadata('/'),
+  // Title, description, and image are filled in from each page's own metadata
   twitter: {
-    card: 'summary',
-    title: siteConfig.title,
-    description: siteConfig.description,
-    images: [siteConfig.ogImage.url],
+    card: 'summary_large_image',
   },
   authors: [{ name: "Berke (pzzaworks)", url: "https://pzza.works" }],
   creator: "Berke (pzzaworks)",
@@ -55,6 +51,18 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${syne.variable} ${playfair.variable} font-sans antialiased`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(siteJsonLd) }}
+        />
+        {/* Rybbit loads through the same-origin proxy in app/api/rybbit, so the CSP stays 'self' */}
+        {siteConfig.rybbitSiteId ? (
+          <Script
+            src="/api/rybbit/script.js"
+            data-site-id={siteConfig.rybbitSiteId}
+            strategy="beforeInteractive"
+          />
+        ) : null}
         <RootProvider theme={config.theme} search={config.search}>
           <Providers>{children}</Providers>
         </RootProvider>
