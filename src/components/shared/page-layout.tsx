@@ -22,6 +22,25 @@ const navItems = [
   { href: '/dashboard', label: 'DASHBOARD' },
 ];
 
+const footerColumns = [
+  {
+    title: 'PROTOCOL',
+    links: [
+      { href: '/agents', label: 'AGENTS', external: false },
+      { href: '/dashboard', label: 'DASHBOARD', external: false },
+    ],
+  },
+  {
+    title: 'RESOURCES',
+    links: [
+      { href: '/docs', label: 'DOCS', external: false },
+      { href: siteConfig.links.github, label: 'GITHUB', external: true },
+    ],
+  },
+];
+
+const footerYear = new Date().getFullYear();
+
 export function PageLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { address, isConnected, chainId } = useAccount();
@@ -304,32 +323,56 @@ export function PageLayout({ children }: { children: React.ReactNode }) {
       <main className="pt-[60px]">{children}</main>
 
       {/* Footer */}
-      <footer className="py-10 bg-[#fffef2]">
+      <footer className="bg-[#fffef2] border-t border-[#f0efe6]">
         <div className="max-w-[1200px] mx-auto px-5 lg:px-10">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-8 border-b border-[#f0efe6]">
-            <div className="flex items-center gap-1.5">
-              <Image src="/logo.svg" alt="" width={96} height={24} unoptimized className="h-6 w-auto" />
-              <span className="text-[#191918] text-sm font-semibold">Verora</span>
-            </div>
-            <div className="flex flex-wrap gap-6 text-sm text-[#6a6a65]">
-              <Link href="/docs" className="hover:text-[#191918] transition-colors">DOCS</Link>
-              <Link href="/agents" className="hover:text-[#191918] transition-colors">AGENTS</Link>
-              <Link href="/dashboard" className="hover:text-[#191918] transition-colors">DASHBOARD</Link>
-              <a href={siteConfig.links.github} className="hover:text-[#191918] transition-colors">GITHUB</a>
-            </div>
-          </div>
-          <div className="pt-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-            <p className="text-sm text-[#6a6a65]">
-              &copy; 2026{' '}
-              <a
-                href="https://pzza.works"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-[#191918] transition-colors"
-              >
-                pzzaworks
+          {/* Studio brand on the left two fifths; the link columns share the rest evenly. */}
+          <div className="grid gap-12 py-16 lg:grid-cols-5">
+            <div className="flex flex-col lg:col-span-2">
+              <a href="https://pzza.works" target="_blank" rel="noreferrer" aria-label="pzza.works" className="flex w-fit">
+                {/* The logo file is white, so it is used as a mask and painted in the site's text color */}
+                <span
+                  aria-hidden="true"
+                  className="block h-14 aspect-[1986/792] bg-[#191918] mask-[url(/pzzaworks-logo.svg)] mask-contain mask-no-repeat mask-center"
+                />
               </a>
-            </p>
+              <p className="mt-4 text-[15px] leading-6 text-[#6a6a65]">The oracle layer for onchain AI.</p>
+              <p className="mt-2 text-[13px] text-[#76766f]">
+                &copy; {footerYear}{' '}
+                <a href="https://pzza.works" target="_blank" rel="noreferrer" className="hover:text-[#191918] transition-colors">
+                  pzza.works
+                </a>
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-x-16 gap-y-10 lg:col-span-3">
+              {footerColumns.map((column) => (
+                <div key={column.title} className="flex flex-col gap-3">
+                  <h3 className="text-sm font-medium tracking-[0.02em] text-[#191918]">{column.title}</h3>
+                  <ul className="flex flex-col gap-2">
+                    {column.links.map((link) => (
+                      <li key={link.label}>
+                        {link.external ? (
+                          <a
+                            href={link.href}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="text-sm tracking-[0.02em] text-[#6a6a65] hover:text-[#191918] transition-colors"
+                          >
+                            {link.label}
+                          </a>
+                        ) : (
+                          <Link
+                            href={link.href}
+                            className="text-sm tracking-[0.02em] text-[#6a6a65] hover:text-[#191918] transition-colors"
+                          >
+                            {link.label}
+                          </Link>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </footer>
