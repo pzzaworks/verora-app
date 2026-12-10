@@ -123,3 +123,22 @@
 :is(.dark, [data-theme='dark']) .docs-logo-dark {
   display: block;
 }
+
+/*
+ * Dark palette: defined for future use and never applied by default. Opt in by
+ * adding class="theme-dark" to a container. It is deliberately not keyed to
+ * prefers-color-scheme or [data-theme='dark'], which the docs already use.
+ * Contrast: ink on ground 17.35:1, on surface 15.34:1; muted on ground 6.68:1,
+ * on surface 5.91:1; ground text on yellow 13.11:1.
+ */
+.theme-dark {
+  --color-ground: #191918;
+  --color-surface: #242422;
+  --color-ink: #fffef2;
+  --color-muted: #a0a098;
+  --color-border: #3a3a36;
+  --color-yellow: #f8dc92;
+  color-scheme: dark;
+  background-color: var(--color-ground);
+  color: var(--color-ink);
+}
