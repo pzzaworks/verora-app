@@ -20,7 +20,7 @@
     "sha256": "c7a0fe9a26893541604e9068c5250e491f861a0100955106a20898f24ee0c819"
   },
   "content/docs/guides/encryption.mdx": {
-    "modified": "2026-12-10T18:20:30.122Z",
+    "modified": "2026-12-10T18:55:15.000Z",
     "sha256": "bb2e865ccc57b13108947c7c6b1df96228b56b3d59022962051b9fd01a9bccda"
   },
   "content/docs/guides/local-development.mdx": {
@@ -40,11 +40,11 @@
     "sha256": "efe436e371f72987716dd1397cd51f4a6ad0e801274045ffaf692ac33ad2b15d"
   },
   "content/docs/guides/staking.mdx": {
-    "modified": "2026-12-10T18:20:30.127Z",
+    "modified": "2026-12-10T18:55:15.000Z",
     "sha256": "f5cf4508e19f599a902ad2219b9c5f7132f1e86f1ecbe8b54c4cb82b5cb117e7"
   },
   "content/docs/index.mdx": {
-    "modified": "2026-12-10T18:20:30.131Z",
+    "modified": "2026-12-10T18:55:15.000Z",
     "sha256": "ab1f2117d2376809149bb50be90268552706f6821afb71bfe26e58a727aa0cab"
   },
   "content/docs/meta.json": {
@@ -124,7 +124,7 @@
     "sha256": "89f2c2c05b64c7c5390ca1b276f7d414ee3bda17a6079fe636a38f4b3c774339"
   },
   "src/app/page.tsx": {
-    "modified": "2026-12-10T18:19:55.577Z",
+    "modified": "2026-12-10T18:55:15.000Z",
     "sha256": "a4c784f9cbd53cd6a3d83b91640204ebde30b6d0f99472ede1819771a5be9f75"
   }
 }
