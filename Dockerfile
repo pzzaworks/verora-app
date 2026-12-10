@@ -6,8 +6,8 @@ RUN corepack enable
 WORKDIR /app
 
 FROM base AS build
-# The docs read each page's "Last updated" date from git history while they are prerendered,
-# so the build stage needs git and the repository's .git directory (see .dockerignore).
+# `pnpm build` first refreshes the content-date manifest (scripts/sitemap-lastmod.mjs) from git history
+# when the clone has it, so the build stage gets git and .git; without history it keeps the committed dates.
 RUN apk add --no-cache git
 ARG NEXT_PUBLIC_CHAIN
 ARG NEXT_PUBLIC_RPC_URL
@@ -30,6 +30,8 @@ ENV NODE_ENV=production HOSTNAME=0.0.0.0 PORT=4101
 COPY --from=build --chown=node:node /app/.next/standalone ./
 COPY --from=build --chown=node:node /app/.next/static ./.next/static
 COPY --from=build --chown=node:node /app/public ./public
+# IndexNow submitter, run as the post-deployment command inside this container: node scripts/indexnow.mjs
+COPY --from=build --chown=node:node /app/scripts/indexnow.mjs ./scripts/indexnow.mjs
 USER node
 EXPOSE 4101
 CMD ["node", "server.js"]
