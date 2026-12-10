@@ -13,12 +13,10 @@
  *
  * Typography:
  * - Headers: Syne (geometric display)
- * - Accent: Playfair Display Italic
  */
 
 @theme inline {
   --font-sans: var(--font-sans);
-  --font-serif: var(--font-serif);
 
   /* Relace-style colors */
   --color-cream: #fffef2;

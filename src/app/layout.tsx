@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Syne, Playfair_Display } from 'next/font/google';
+import { Syne } from 'next/font/google';
 import Script from 'next/script';
 import { RootProvider } from 'pzzadocs/ui';
 
@@ -15,13 +15,6 @@ const syne = Syne({
   variable: '--font-sans',
   subsets: ['latin'],
   weight: ['400', '500', '600', '700', '800'],
-});
-
-const playfair = Playfair_Display({
-  variable: '--font-serif',
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  style: ['normal', 'italic'],
 });
 
 export const metadata: Metadata = {
@@ -50,7 +43,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${syne.variable} ${playfair.variable} font-sans antialiased`}>
+      <body className={`${syne.variable} font-sans antialiased`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(siteJsonLd) }}
