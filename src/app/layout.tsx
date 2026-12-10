@@ -19,6 +19,8 @@ const syne = Syne({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
+  // Bing Webmaster Tools ownership (same account token as code.pzza.works).
+  verification: { other: { "msvalidate.01": "363B0DFA9ECF2792593F83F47BF93145" } },
   title: {
     default: siteConfig.title,
     template: `%s | ${siteConfig.name}`,
@@ -31,9 +33,10 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
   },
-  authors: [{ name: "Berke (pzzaworks)", url: "https://pzza.works" }],
-  creator: "Berke (pzzaworks)",
-  publisher: "Berke (pzzaworks)",
+  // Same names as the shared Person and Organization nodes in the structured data
+  authors: [{ name: 'Berke Kiran', url: 'https://berkekiran.com/' }],
+  creator: 'Berke Kiran',
+  publisher: 'pzzaworks',
 };
 
 export default function RootLayout({

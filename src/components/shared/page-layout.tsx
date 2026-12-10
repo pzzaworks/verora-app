@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAccount, useConnect, useDisconnect, useSwitchChain } from 'wagmi';
 import { siteConfig } from '@/config/site';
-import { targetChain } from '@/config/wagmi';
+import { targetChain } from '@/config/chain';
 import { useIsClient } from '@/hooks/use-is-client';
 import { Menu, X, ChevronDown, Copy, Check, LogOut, AlertTriangle } from 'lucide-react';
 import { useState, useRef, useEffect } from 'react';
@@ -338,8 +338,12 @@ export function PageLayout({ children }: { children: React.ReactNode }) {
               <p className="mt-4 text-[15px] leading-6 text-[#6a6a65]">The oracle layer for onchain AI.</p>
               <p className="mt-2 text-[13px] text-[#76766f]">
                 &copy; {footerYear}{' '}
-                <a href="https://pzza.works" target="_blank" rel="noreferrer" className="hover:text-[#191918] transition-colors">
+                <a href={siteConfig.links.studio} target="_blank" rel="noreferrer" className="hover:text-[#191918] transition-colors">
                   pzza.works
+                </a>
+                {' · Built by '}
+                <a href={siteConfig.links.maker} target="_blank" rel="noreferrer" className="hover:text-[#191918] transition-colors">
+                  {siteConfig.makerName}
                 </a>
               </p>
             </div>

@@ -11,7 +11,7 @@ import { PageLayout } from '@/components/shared/page-layout';
 import { Button } from '@/components/ui/button';
 import { Wallet, Check, Camera, X, Link as LinkIcon } from 'lucide-react';
 import { AGENT_REGISTRY_ABI, CONTRACT_ADDRESSES } from '@/config/contracts';
-import { targetChain } from '@/config/wagmi';
+import { targetChain } from '@/config/chain';
 import { generateAgentKeyPair } from '@/lib/encryption';
 import { useApiSession } from '@/hooks/use-session';
 import { useIsWrongNetwork } from '@/hooks/use-network';

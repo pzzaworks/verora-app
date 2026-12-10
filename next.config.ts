@@ -59,6 +59,8 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     '/docs/[[...slug]]': ['./content/docs/**/*'],
     '/llms.mdx/[[...slug]]': ['./content/docs/**/*'],
+    '/llms.txt': ['./content/docs/**/*'],
+    '/llms-full.txt': ['./content/docs/**/*'],
     '/api/search': ['./content/docs/**/*'],
     '/sitemap.xml': ['./content/docs/**/*'],
   },

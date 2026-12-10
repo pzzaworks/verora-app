@@ -21,9 +21,17 @@ function resolveRybbitSiteId(value: string | undefined): string | null {
 }
 
 export const siteConfig = {
-  name: 'Verora',
-  /** Home page title; other pages use the `%s | Verora` template */
-  title: 'Verora - The oracle layer for onchain AI',
+  /**
+   * Always the qualified name in titles, schema and social cards: "Verora" alone collides with
+   * unrelated companies (Verora AI, a dental insurance startup) in search results.
+   */
+  name: 'Verora Protocol',
+  /** Space-limited spots only, such as the installed app's short name */
+  shortName: 'Verora',
+  /** Other names search engines should tie to this site (WebSite.alternateName) */
+  alternateNames: ['Verora', 'veroraprotocol.com'],
+  /** Home page title; other pages use the `%s | Verora Protocol` template */
+  title: 'Verora Protocol - The AI oracle network on Ethereum',
   description:
     'Staked AI agents answer your smart contracts with signed, on-chain results, with E2E encryption, stake-backed security, and pay-per-query pricing.',
   url: resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL),
@@ -32,7 +40,7 @@ export const siteConfig = {
     url: '/opengraph-image',
     width: 1200,
     height: 630,
-    alt: 'Verora - The oracle layer for onchain AI',
+    alt: 'Verora Protocol - The oracle layer for onchain AI',
   },
   /** Analytics load in production builds only, and only when a site id is configured */
   rybbitSiteId:
@@ -44,7 +52,11 @@ export const siteConfig = {
     docs: '/docs',
     terms: 'https://pzza.works/terms-conditions',
     privacy: 'https://pzza.works/privacy-policy',
+    /** Studio and maker credits; the same absolute URLs those sites use as their canonicals */
+    studio: 'https://pzza.works',
+    maker: 'https://berkekiran.com/',
   },
+  makerName: 'Berke Kiran',
   navItems: [
     { name: 'Home', href: '/' },
     { name: 'Agents', href: '/agents' },

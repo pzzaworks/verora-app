@@ -3,7 +3,7 @@
 import { useCallback, useState } from 'react';
 import { useAccount, useSignMessage } from 'wagmi';
 import { createSiweMessage } from 'viem/siwe';
-import { targetChain } from '@/config/wagmi';
+import { targetChain } from '@/config/chain';
 import { api } from '@/lib/api';
 
 interface Session {

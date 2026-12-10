@@ -1,0 +1,130 @@
+{
+  "content/docs/architecture.mdx": {
+    "modified": "2026-10-12T18:25:00.000Z",
+    "sha256": "154a21623f6f2d52c6fdc94115f65ddd1ec23580a0b06f5887f969b7d27ea5ee"
+  },
+  "content/docs/concepts.mdx": {
+    "modified": "2026-10-12T18:25:00.000Z",
+    "sha256": "c84b5dfdebc2cdd42470ab69f4587c84f509ea5d15825a44ebfb7ded9d179873"
+  },
+  "content/docs/faq.mdx": {
+    "modified": "2026-10-12T18:25:00.000Z",
+    "sha256": "2cc6cb261526d92bca96b580727aef31280a0cd01643e5346d766ad14377f89e"
+  },
+  "content/docs/guides/consumer-contract.mdx": {
+    "modified": "2026-10-12T18:25:00.000Z",
+    "sha256": "c24d064f700cf4562b955fb1bc4f80d88ec9848c85f08456733d8ba3a3dd01b1"
+  },
+  "content/docs/guides/deploying-contracts.mdx": {
+    "modified": "2026-10-12T18:25:00.000Z",
+    "sha256": "c7a0fe9a26893541604e9068c5250e491f861a0100955106a20898f24ee0c819"
+  },
+  "content/docs/guides/encryption.mdx": {
+    "modified": "2026-12-10T18:20:30.122Z",
+    "sha256": "bb2e865ccc57b13108947c7c6b1df96228b56b3d59022962051b9fd01a9bccda"
+  },
+  "content/docs/guides/local-development.mdx": {
+    "modified": "2026-10-12T18:25:00.000Z",
+    "sha256": "197836127e71ca03788c6333de893e9f20be4bc150273cf1f5a324884891eb6c"
+  },
+  "content/docs/guides/meta.json": {
+    "modified": "2026-10-12T18:25:00.000Z",
+    "sha256": "a830f21b14bc084c61cd4bc20e5f5afc17c59574c3f164e2bc1289073ff134e5"
+  },
+  "content/docs/guides/running-an-agent.mdx": {
+    "modified": "2026-11-19T19:03:19.000Z",
+    "sha256": "254af5134b81571564e000a6a4e5255f491ca60aebec6e472a538d892449ab81"
+  },
+  "content/docs/guides/sdk.mdx": {
+    "modified": "2026-11-19T19:03:19.000Z",
+    "sha256": "efe436e371f72987716dd1397cd51f4a6ad0e801274045ffaf692ac33ad2b15d"
+  },
+  "content/docs/guides/staking.mdx": {
+    "modified": "2026-12-10T18:20:30.127Z",
+    "sha256": "f5cf4508e19f599a902ad2219b9c5f7132f1e86f1ecbe8b54c4cb82b5cb117e7"
+  },
+  "content/docs/index.mdx": {
+    "modified": "2026-12-10T18:20:30.131Z",
+    "sha256": "ab1f2117d2376809149bb50be90268552706f6821afb71bfe26e58a727aa0cab"
+  },
+  "content/docs/meta.json": {
+    "modified": "2026-10-12T18:25:00.000Z",
+    "sha256": "2be9b7cf27de083acf61133940605cd2f40fbc953c6663db46929b813a3c20bc"
+  },
+  "content/docs/quickstart.mdx": {
+    "modified": "2026-10-13T17:08:31.000Z",
+    "sha256": "6d27b75e049e94b3d03e5e9ccf1dbd7c77ed7ca18ef78c03ab6a539f07827df3"
+  },
+  "content/docs/reference/agent-protocol.mdx": {
+    "modified": "2026-10-12T18:25:00.000Z",
+    "sha256": "8a46a54cb21ac9ab73b0e593faa72fadab86ed5a7ec8d3563d377f48a0c16592"
+  },
+  "content/docs/reference/configuration.mdx": {
+    "modified": "2026-10-13T18:46:54.000Z",
+    "sha256": "2574c1d3e1b21f9a93b83dad862f21bbf8b166f1135f92c7b6e043785bb599dc"
+  },
+  "content/docs/reference/contracts/agent-registry.mdx": {
+    "modified": "2026-10-12T18:25:00.000Z",
+    "sha256": "00305a1520df2fd5fe3e07285b3f108c063c203d267f47a942e933b45666b88e"
+  },
+  "content/docs/reference/contracts/meta.json": {
+    "modified": "2026-10-12T18:25:00.000Z",
+    "sha256": "760b1d394156ca0f88262a922912376e8c2c06678fa4fdf816e84c354fc9a7e3"
+  },
+  "content/docs/reference/contracts/payment-router.mdx": {
+    "modified": "2026-10-12T18:25:00.000Z",
+    "sha256": "5fbb2fc68bde7c50ef0c4b20256bfc1b0c5efae533f5b39f6c94ca2f49978e26"
+  },
+  "content/docs/reference/contracts/query-consumer.mdx": {
+    "modified": "2026-10-12T18:25:00.000Z",
+    "sha256": "41c87c71db761e7aa8fc921823edee0c152029e68df07e89b5bc5845d1e6f40e"
+  },
+  "content/docs/reference/contracts/reputation-manager.mdx": {
+    "modified": "2026-10-12T18:25:00.000Z",
+    "sha256": "c8298af833270da10a4658c45f45fbc7de275ac46dfa3a0a80f9b618117c6756"
+  },
+  "content/docs/reference/contracts/staking-pool.mdx": {
+    "modified": "2026-10-12T18:25:00.000Z",
+    "sha256": "6303ad2d23b56242ca0da25dd48590c52289bfc8b4fb71f5e0173151300ede65"
+  },
+  "content/docs/reference/contracts/treasury.mdx": {
+    "modified": "2026-10-12T18:25:00.000Z",
+    "sha256": "1556d4cd2740b68299bb8ce19d4f49e0ff9dabc854c7e725e9281f45d82abc30"
+  },
+  "content/docs/reference/contracts/verora-consumer.mdx": {
+    "modified": "2026-10-12T18:25:00.000Z",
+    "sha256": "70d957cdfbb68f3bc2ef08ef23c33cbdf130d6af60591f53e53dba8d7edba7f5"
+  },
+  "content/docs/reference/deployments.mdx": {
+    "modified": "2026-10-12T18:25:00.000Z",
+    "sha256": "ac62219ee15876bba9d39c0ced33b31181366cd478a498f8429b34596f87046b"
+  },
+  "content/docs/reference/fees.mdx": {
+    "modified": "2026-10-12T18:25:00.000Z",
+    "sha256": "0b8732dfd5ba20676835500c4e1d69b1078a04ce5cf842fa9e061a6a018e0f88"
+  },
+  "content/docs/reference/meta.json": {
+    "modified": "2026-10-12T18:25:00.000Z",
+    "sha256": "983e3234d9c2d64ab2eb8de2ad7a49f62865bbf2a497dfd61df89771a658d4b0"
+  },
+  "content/docs/reference/query-lifecycle.mdx": {
+    "modified": "2026-10-12T18:25:00.000Z",
+    "sha256": "ce14cbf1fe8638abae8ccad5e0e0e8536c89b5ef24aa6294522744d60931a297"
+  },
+  "content/docs/reference/rest-api.mdx": {
+    "modified": "2026-10-12T18:25:00.000Z",
+    "sha256": "ed97e95e81199e6f2c25cfe149a1627057f298f83fb411b6450faaa0135fc980"
+  },
+  "content/docs/reference/sdk.mdx": {
+    "modified": "2026-11-19T19:03:19.000Z",
+    "sha256": "3a97626308e75832a13a152255d9980068dbdd78ac023aca2d096173499f1d49"
+  },
+  "content/docs/security.mdx": {
+    "modified": "2026-11-19T19:03:19.000Z",
+    "sha256": "89f2c2c05b64c7c5390ca1b276f7d414ee3bda17a6079fe636a38f4b3c774339"
+  },
+  "src/app/page.tsx": {
+    "modified": "2026-12-10T18:19:55.577Z",
+    "sha256": "a4c784f9cbd53cd6a3d83b91640204ebde30b6d0f99472ede1819771a5be9f75"
+  }
+}

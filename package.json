@@ -12,9 +12,11 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/sitemap-lastmod.mjs && next build",
     "start": "next start",
     "lint": "eslint",
+    "lastmod": "node scripts/sitemap-lastmod.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:headed": "playwright test --headed",

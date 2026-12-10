@@ -31,7 +31,9 @@ const config = defineConfig({
   search: { enabled: true },
   // No page uses TeX, so the math pipeline (and its stylesheet) stays off.
   math: { enabled: false },
-  lastModified: 'git',
+  // Page dates come from the committed lastmod manifest (src/lib/lastmod.ts) instead, which stays right
+  // when the build host has no git history; skipping the per-page git lookups also speeds up the build.
+  lastModified: false,
 });
 
 export default config;

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { targetChain } from '@/config/wagmi';
+import { targetChain } from '@/config/chain';
 import { cn, shortHex } from '@/lib/utils';
 
 /*

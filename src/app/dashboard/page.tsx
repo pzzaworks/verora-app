@@ -12,7 +12,7 @@ import { PageLayout } from '@/components/shared/page-layout';
 import { AgentLogo } from '@/components/ui/agent-logo';
 import { Button } from '@/components/ui/button';
 import { STAKING_ABI, PAYMENT_ROUTER_ABI, QUERY_CONSUMER_ABI, CONTRACT_ADDRESSES } from '@/config/contracts';
-import { targetChain } from '@/config/wagmi';
+import { targetChain } from '@/config/chain';
 import { Wallet, ChevronRight } from 'lucide-react';
 import { useFeeSplit, usePendingFees, useUserAllPositions } from '@/hooks/use-staking';
 import { usePendingRefund, useUserQueries, QueryStatus, type QueryInfo } from '@/hooks/use-queries';

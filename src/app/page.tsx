@@ -76,6 +76,8 @@ export default function HomePage() {
               src="/images/hero-bg.png"
               alt="Verora Network"
               fill
+              // The hero image is the page's LCP element: preload it instead of the default lazy loading
+              preload
               sizes="(min-width: 1200px) 1200px, 100vw"
               className="object-cover"
             />

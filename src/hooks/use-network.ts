@@ -1,7 +1,7 @@
 'use client';
 
 import { useAccount } from 'wagmi';
-import { targetChain } from '@/config/wagmi';
+import { targetChain } from '@/config/chain';
 import { useIsClient } from './use-is-client';
 
 /** True when a wallet is connected to a chain other than the one this deployment targets */

@@ -1,0 +1,31 @@
+import { http } from 'viem';
+import { foundry, sepolia } from 'viem/chains';
+import { failover } from '@/lib/failover-transport';
+
+/**
+ * Target network and RPC transport, free of wagmi and React so server components can read the chain
+ * with the same endpoints the browser uses.
+ */
+
+/** Networks the app can target: a local Anvil node for development and Ethereum Sepolia (Etherscan explorer) */
+const CHAINS = { foundry, sepolia } as const;
+type ChainKey = keyof typeof CHAINS;
+
+function resolveChain(value: string | undefined) {
+  if (value && value in CHAINS) return CHAINS[value as ChainKey];
+  throw new Error(`NEXT_PUBLIC_CHAIN must be one of: ${Object.keys(CHAINS).join(', ')}`);
+}
+
+/** The single network this deployment of the app targets */
+export const targetChain = resolveChain(process.env.NEXT_PUBLIC_CHAIN);
+
+/**
+ * Optional comma-separated RPC endpoints, used one at a time and failed over in order when the active one
+ * stops answering; without any, the chain's default public RPC is used
+ */
+const rpcUrls = (process.env.NEXT_PUBLIC_RPC_URL ?? '')
+  .split(',')
+  .map((url) => url.trim())
+  .filter(Boolean);
+
+export const rpcTransport = rpcUrls.length > 0 ? failover(rpcUrls, { timeout: 10_000 }) : http();

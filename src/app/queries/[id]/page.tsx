@@ -23,7 +23,7 @@ import {
   type StatusTone,
 } from '@/components/ui/data-display';
 import { CONTRACT_ADDRESSES, QUERY_CONSUMER_ABI } from '@/config/contracts';
-import { targetChain } from '@/config/wagmi';
+import { targetChain } from '@/config/chain';
 import { useAllAgents, type AgentMetadata } from '@/hooks/use-agents';
 import { useIsClient } from '@/hooks/use-is-client';
 import { useIsWrongNetwork } from '@/hooks/use-network';

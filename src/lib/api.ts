@@ -125,16 +125,16 @@ export async function apiRequest<T>(path: string, init: RequestInit = {}): Promi
 }
 
 export const api = {
-  listAgents: (params: { limit?: number; page?: number; status?: string; owner?: Address } = {}) => {
+  listAgents: (params: { limit?: number; page?: number; status?: string; owner?: Address } = {}, init?: RequestInit) => {
     const search = new URLSearchParams();
     for (const [key, value] of Object.entries(params)) if (value !== undefined) search.set(key, String(value));
-    return apiRequest<Paginated<ApiAgent>>(`/agents?${search.toString()}`);
+    return apiRequest<Paginated<ApiAgent>>(`/agents?${search.toString()}`, init);
   },
-  getAgent: (agentId: Hex) => apiRequest<ApiAgent>(`/agents/${agentId}`),
+  getAgent: (agentId: Hex, init?: RequestInit) => apiRequest<ApiAgent>(`/agents/${agentId}`, init),
   getAgentStaking: (agentId: Hex) => apiRequest<AgentStakingStats>(`/staking/agents/${agentId}`),
   getPositions: (address: Address) => apiRequest<StakePositionView[]>(`/staking/positions/${address.toLowerCase()}`),
   getNetworkStats: () => apiRequest<NetworkStats>('/queries/stats'),
-  getQuery: (queryId: Hex) => apiRequest<ApiQueryDetail>(`/queries/${queryId.toLowerCase()}`),
+  getQuery: (queryId: Hex, init?: RequestInit) => apiRequest<ApiQueryDetail>(`/queries/${queryId.toLowerCase()}`, init),
   /** Indexed queries, newest first, optionally filtered by requester, assigned agent or status */
   listQueries: (params: { requester?: Address; agentId?: Hex; status?: ApiQuery['status']; page?: number; limit?: number } = {}) => {
     const search = new URLSearchParams();

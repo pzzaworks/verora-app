@@ -130,9 +130,10 @@ test.describe('Agent Detail - Not Found', () => {
     expect(url).toContain('/agents/0x');
   });
 
-  test('should show browse agents button on error', async ({ page }) => {
-    await page.goto('/agents/0xinvalid');
-    await page.waitForLoadState('networkidle');
-    await expect(page.getByRole('button', { name: /browse agents/i })).toBeVisible();
+  test('should answer a malformed agent ID with a real 404 and a way back', async ({ page }) => {
+    const response = await page.goto('/agents/0xinvalid');
+    expect(response?.status()).toBe(404);
+    await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible();
+    await expect(page.getByRole('link', { name: /browse agents/i })).toBeVisible();
   });
 });

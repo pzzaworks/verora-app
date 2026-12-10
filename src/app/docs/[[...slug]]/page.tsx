@@ -3,7 +3,9 @@ import { notFound } from 'next/navigation';
 import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'pzzadocs/ui';
 import config from '@/docs.config';
 import { buildDocMetadata } from '@/lib/doc-metadata';
+import { lastModifiedOfDoc } from '@/lib/lastmod';
 import { source } from '@/lib/source';
+import { buildDocJsonLd, serializeJsonLd } from '@/lib/structured-data';
 
 interface DocsPageProps {
   params: Promise<{ slug?: string[] }>;
@@ -42,11 +44,15 @@ export default async function Page({ params }: DocsPageProps) {
       url={page.url}
       neighbours={neighbours}
       full={page.full}
-      lastModified={page.lastModified}
+      lastModified={lastModifiedOfDoc(page)}
       editUrl={config.editUrl?.(page)}
       markdownUrl={config.llm.enabled ? config.llm.markdownPath(page.url) : undefined}
       siteUrl={config.siteUrl}
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildDocJsonLd(page)) }}
+      />
       <DocsTitle>{page.title}</DocsTitle>
       <DocsDescription>{page.description}</DocsDescription>
       <DocsBody>{page.content}</DocsBody>

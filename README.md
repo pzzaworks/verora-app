@@ -39,7 +39,9 @@ pnpm dev --port 4101
 The app refuses to start when a contract address is missing or malformed. Contract addresses for each network are listed in the [deployments reference](https://veroraprotocol.com/docs/reference/deployments).
 
 ```bash
-pnpm build       # Production build (standalone output)
+pnpm build       # Production build (standalone output); refreshes the content-date manifest first
+pnpm lastmod     # Refresh src/lib/lastmod-manifest.json (real docs dates for the sitemap); commit the result
+pnpm indexnow    # Submit the sitemap URLs to IndexNow (run after a deploy)
 pnpm start       # Serve the production build
 pnpm typecheck   # Type-check
 pnpm lint        # ESLint

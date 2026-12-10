@@ -1,68 +1,17 @@
 'use client';
 
 import { useQuery } from '@tanstack/react-query';
-import type { Address, Hex } from 'viem';
-import { api, type AgentMetadata, type ApiAgent } from '@/lib/api';
+import type { Hex } from 'viem';
+import { api, type AgentMetadata } from '@/lib/api';
+import { ALL_AGENTS_QUERY_KEY, fetchAllAgents, toAgent, type Agent } from '@/lib/agents';
 
-export type { AgentMetadata };
+export type { Agent, AgentMetadata };
 
-/**
- * Agents come from the Verora API, which indexes the on-chain registry and serves sanitized metadata
- * and health. The browser never fetches agent-controlled URLs directly.
- */
-export interface Agent {
-  agentId: Hex;
-  owner: Address;
-  endpoint: string;
-  capabilities: string[];
-  registeredAt: bigint;
-  metadataURI: string;
-  metadata: AgentMetadata | null;
-  /** 0 - 10000 basis points */
-  reputationScore: bigint;
-  status: ApiAgent['status'];
-  totalStake: bigint;
-  stakerCount: number;
-  totalQueries: number;
-  successfulQueries: number;
-  healthStatus: ApiAgent['healthStatus'];
-  healthCheckedAt: string | null;
-  failedQueries: number;
-}
-
-function toAgent(agent: ApiAgent): Agent {
-  return {
-    agentId: agent.id,
-    owner: agent.owner,
-    endpoint: agent.endpoint,
-    capabilities: agent.capabilities,
-    registeredAt: BigInt(Math.floor(new Date(agent.registeredAt).getTime() / 1000)),
-    metadataURI: agent.metadataUri,
-    metadata: agent.metadata,
-    reputationScore: BigInt(agent.reputation),
-    status: agent.status,
-    totalStake: BigInt(agent.totalStake),
-    stakerCount: agent.stakerCount,
-    totalQueries: agent.totalQueries,
-    successfulQueries: agent.successfulQueries,
-    healthStatus: agent.healthStatus,
-    healthCheckedAt: agent.healthCheckedAt,
-    failedQueries: agent.failedQueries,
-  };
-}
-
-/** Every indexed agent (the API caps pages at 100, so this pages through all of them) */
+/** Every indexed agent; the agents page seeds this cache with a server-side prefetch */
 export function useAllAgents() {
   const query = useQuery({
-    queryKey: ['agents'],
-    queryFn: async () => {
-      const agents: Agent[] = [];
-      for (let page = 1; ; page++) {
-        const result = await api.listAgents({ page, limit: 100 });
-        agents.push(...result.data.map(toAgent));
-        if (agents.length >= result.total || result.data.length === 0) return agents;
-      }
-    },
+    queryKey: ALL_AGENTS_QUERY_KEY,
+    queryFn: () => fetchAllAgents(),
     staleTime: 15_000,
   });
   return { data: query.data ?? [], isLoading: query.isLoading, error: query.error, refetch: query.refetch };

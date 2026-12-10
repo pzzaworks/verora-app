@@ -6,7 +6,7 @@ import { useAccount, usePublicClient, useReadContract, useReadContracts, useSign
 import { BaseError, ContractFunctionRevertedError, parseEventLogs, type Address, type Hex } from 'viem';
 import { api, ApiRequestError, type ApiQuery, type ApiQueryDetail } from '@/lib/api';
 import { CONTRACT_ADDRESSES, QUERY_CONSUMER_ABI } from '@/config/contracts';
-import { targetChain } from '@/config/wagmi';
+import { targetChain } from '@/config/chain';
 import { ENCRYPTION_KEY_MESSAGE, encodeText, encryptQuery, keyPairFromSignature, type EncryptionKeyPair } from '@/lib/encryption';
 
 export const QueryStatus = { Pending: 0, InProgress: 1, Completed: 2, Failed: 3 } as const;

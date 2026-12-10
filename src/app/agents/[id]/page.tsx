@@ -25,7 +25,7 @@ import {
   type StatusTone,
 } from '@/components/ui/data-display';
 import { STAKING_ABI, CONTRACT_ADDRESSES } from '@/config/contracts';
-import { targetChain } from '@/config/wagmi';
+import { targetChain } from '@/config/chain';
 import { useIsWrongNetwork } from '@/hooks/use-network';
 import { useAgent } from '@/hooks/use-agents';
 import { useAgentStakingStats, useFeeSplit, useStakingParams, useUserPosition } from '@/hooks/use-staking';

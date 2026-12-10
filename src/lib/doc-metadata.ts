@@ -9,16 +9,17 @@ import { siteConfig } from '@/config/site';
 export function buildDocMetadata(page: PageData): Metadata {
   const description = page.description ?? '';
   const canonical = `${siteConfig.url}${page.url}`;
-  const ogTitle = `${page.title} | ${siteConfig.name} Documentation`;
+  // Short page labels ("Treasury", "Overview") read as protocol docs in search results with this suffix
+  const fullTitle = `${page.title} | ${siteConfig.name} Documentation`;
 
   return {
-    title: page.title,
+    title: { absolute: fullTitle },
     description,
     alternates: {
       canonical,
     },
     openGraph: {
-      title: ogTitle,
+      title: fullTitle,
       description,
       url: canonical,
       siteName: siteConfig.name,
@@ -28,7 +29,7 @@ export function buildDocMetadata(page: PageData): Metadata {
     twitter: {
       card: 'summary_large_image',
       images: [siteConfig.ogImage.url],
-      title: ogTitle,
+      title: fullTitle,
       description,
     },
   };

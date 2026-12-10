@@ -58,7 +58,7 @@ export function CookieBanner() {
                 Your browser&apos;s local storage keeps your wallet connection and
                 display preferences on this device so the app works between visits.{' '}
                 <a href={siteConfig.links.privacy} className="text-[#191918] underline hover:no-underline">
-                  Learn more
+                  Privacy policy
                 </a>
               </p>
             </div>
