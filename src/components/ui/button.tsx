@@ -17,20 +17,20 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
  * reserved for the single main action on a screen. `link` is the inline text action used in tables.
  */
 const BASE =
-  'inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-transparent font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#191918] disabled:cursor-not-allowed disabled:border-transparent disabled:bg-[#f0efe6] disabled:text-[#a0a098]';
+  'inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-transparent font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark disabled:cursor-not-allowed disabled:border-transparent disabled:bg-light-btn disabled:text-muted-light';
 
 function variantClass(variant: ButtonVariant): string {
   switch (variant) {
     case 'primary':
-      return 'bg-[#f8dc92] text-[#191918] hover:bg-[#e5c97f]';
+      return 'bg-yellow text-dark hover:bg-yellow-hover';
     case 'secondary':
-      return 'border-[#e5e4db] bg-white text-[#191918] hover:border-[#c8c8c0] hover:bg-[#fafaf8]';
+      return 'border-border bg-white text-dark hover:border-logo-gray hover:bg-off-white';
     case 'tonal':
-      return 'bg-[#f0efe6] text-[#191918] hover:bg-[#e5e4db]';
+      return 'bg-light-btn text-dark hover:bg-light-btn-hover';
     case 'ghost':
-      return 'bg-transparent text-[#6a6a65] hover:bg-[#f0efe6] hover:text-[#191918]';
+      return 'bg-transparent text-muted-dark hover:bg-light-btn hover:text-dark';
     case 'danger':
-      return 'border-[#e8c4bb] bg-transparent text-[#9a2f1a] hover:bg-[#fbe7e2]';
+      return 'border-[#e8c4bb] bg-transparent text-danger hover:bg-danger-soft';
     case 'link':
       return '';
   }
@@ -48,7 +48,7 @@ function sizeClass(size: ButtonSize, icon: boolean): string {
 }
 
 const LINK =
-  'inline-flex cursor-pointer items-center gap-1.5 bg-transparent p-0 text-[13px] text-[#6a6a65] underline decoration-[#c8c8c0] underline-offset-[3px] transition-colors hover:text-[#191918] hover:decoration-[#191918] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#191918] disabled:cursor-not-allowed disabled:opacity-50';
+  'inline-flex cursor-pointer items-center gap-1.5 bg-transparent p-0 text-[13px] text-muted-dark underline decoration-logo-gray underline-offset-[3px] transition-colors hover:text-dark hover:decoration-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark disabled:cursor-not-allowed disabled:opacity-50';
 
 /** Class string for anything that should look like a button, e.g. a Next `Link` */
 export function buttonClass({

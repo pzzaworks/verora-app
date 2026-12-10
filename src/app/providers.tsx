@@ -35,24 +35,24 @@ export function Providers({ children }: ProvidersProps) {
           toastOptions={{
             duration: 4000,
             style: {
-              background: '#fffef2',
-              color: '#191918',
+              background: 'var(--color-cream)',
+              color: 'var(--color-dark)',
               fontSize: '14px',
               borderRadius: '12px',
               padding: '12px 16px',
-              border: '1px solid #e5e4db',
+              border: '1px solid var(--color-border)',
               boxShadow: '0 4px 12px rgba(0, 0, 0, 0.08)',
             },
             success: {
               iconTheme: {
                 primary: '#16a34a',
-                secondary: '#fffef2',
+                secondary: 'var(--color-cream)',
               },
             },
             error: {
               iconTheme: {
                 primary: '#ef4444',
-                secondary: '#fffef2',
+                secondary: 'var(--color-cream)',
               },
             },
           }}

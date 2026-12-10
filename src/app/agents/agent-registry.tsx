@@ -105,7 +105,7 @@ function SortHeader({
       <button
         type="button"
         onClick={() => onSort(column)}
-        className="cursor-pointer uppercase tracking-[inherit] hover:text-[#191918]"
+        className="cursor-pointer uppercase tracking-[inherit] hover:text-dark"
       >
         {label}
         {active && <span aria-hidden> {sortDir < 0 ? '↓' : '↑'}</span>}
@@ -175,23 +175,23 @@ export function AgentRegistry() {
           {/* Header */}
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-2">
             <div>
-              <h1 className="text-2xl font-bold tracking-[-0.03em] text-[#191918] leading-tight mb-1">
+              <h1 className="text-2xl font-bold tracking-[-0.03em] text-dark leading-tight mb-1">
                 Agent Registry
               </h1>
-              <p className="text-sm text-[#76766f] max-w-xl">
+              <p className="text-sm text-muted max-w-xl">
                 AI agents registered on-chain. Each one is backed by stake and scored by its query history.
               </p>
             </div>
             <div className="flex w-full flex-col gap-2 sm:flex-row sm:items-center md:w-auto">
               <div className="relative w-full sm:min-w-0 sm:flex-1 md:w-72 md:flex-none" role="search">
-                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#a0a098]" aria-hidden />
+                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-light" aria-hidden />
                 <input
                   type="search"
                   aria-label="Search agents by name, description or capability"
                   placeholder="Search agents or capabilities..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-10 pr-9 py-2.5 bg-white border border-[#e5e4db] rounded-xl text-sm text-[#191918] placeholder:text-[#a0a098] focus:outline-none focus:border-[#c8c8c0] focus:ring-1 focus:ring-[#e5e4db] transition-all [&::-webkit-search-cancel-button]:hidden"
+                  className="w-full pl-10 pr-9 py-2.5 bg-white border border-border rounded-xl text-sm text-dark placeholder:text-muted-light focus:outline-none focus:border-logo-gray focus:ring-1 focus:ring-border transition-all [&::-webkit-search-cancel-button]:hidden"
                 />
                 {searchQuery && (
                   <Button
@@ -214,7 +214,7 @@ export function AgentRegistry() {
           </div>
 
           {/* Stats line */}
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-[#6a6a65] mb-8" aria-live="polite">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-dark mb-8" aria-live="polite">
             {searchQuery ? (
               <span>{filteredAgents.length} result{filteredAgents.length !== 1 ? 's' : ''} found</span>
             ) : (
@@ -238,10 +238,10 @@ export function AgentRegistry() {
           {isLoading && (
             <div className="flex flex-col items-center justify-center py-24 gap-4" role="status">
               <div className="relative">
-                <div className="w-12 h-12 rounded-full border-2 border-[#f0efe6]" />
-                <Loader2 className="w-5 h-5 animate-spin text-[#c8c8c0] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
+                <div className="w-12 h-12 rounded-full border-2 border-light-btn" />
+                <Loader2 className="w-5 h-5 animate-spin text-logo-gray absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
               </div>
-              <p className="text-sm text-[#6a6a65]">Loading agents from the network...</p>
+              <p className="text-sm text-muted-dark">Loading agents from the network...</p>
             </div>
           )}
 
@@ -251,8 +251,8 @@ export function AgentRegistry() {
               <div className="w-12 h-12 rounded-full bg-red-50 flex items-center justify-center mx-auto mb-4">
                 <Activity className="w-5 h-5 text-red-400" />
               </div>
-              <p className="text-sm text-[#191918] font-medium mb-1">Could not load agents</p>
-              <p className="text-sm text-[#6a6a65] mb-5">{errorMessage}</p>
+              <p className="text-sm text-dark font-medium mb-1">Could not load agents</p>
+              <p className="text-sm text-muted-dark mb-5">{errorMessage}</p>
               <Button variant="tonal" onClick={() => void refetch()}>
                 Try again
               </Button>
@@ -262,11 +262,11 @@ export function AgentRegistry() {
           {/* Empty - no agents */}
           {!isLoading && !errorMessage && agents.length === 0 && (
             <div className="flex flex-col items-center justify-center py-24">
-              <div className="w-14 h-14 rounded-2xl bg-[#f0efe6] flex items-center justify-center mb-4 rotate-6">
-                <Shield className="w-6 h-6 text-[#76766f] -rotate-6" />
+              <div className="w-14 h-14 rounded-2xl bg-light-btn flex items-center justify-center mb-4 rotate-6">
+                <Shield className="w-6 h-6 text-muted -rotate-6" />
               </div>
-              <p className="text-sm text-[#191918] font-semibold mb-1">No agents registered yet</p>
-              <p className="text-sm text-[#6a6a65] mb-6">Be the first to deploy an agent on the network.</p>
+              <p className="text-sm text-dark font-semibold mb-1">No agents registered yet</p>
+              <p className="text-sm text-muted-dark mb-6">Be the first to deploy an agent on the network.</p>
               <Button onClick={() => router.push('/agents/register')}>
                 Register agent
               </Button>
@@ -276,11 +276,11 @@ export function AgentRegistry() {
           {/* Empty - search no results */}
           {!isLoading && !errorMessage && agents.length > 0 && filteredAgents.length === 0 && (
             <div className="flex flex-col items-center justify-center py-24">
-              <div className="w-14 h-14 rounded-2xl bg-[#f0efe6] flex items-center justify-center mb-4 -rotate-3">
-                <Search className="w-6 h-6 text-[#76766f] rotate-3" />
+              <div className="w-14 h-14 rounded-2xl bg-light-btn flex items-center justify-center mb-4 -rotate-3">
+                <Search className="w-6 h-6 text-muted rotate-3" />
               </div>
-              <p className="text-sm text-[#191918] font-semibold mb-1">No agents match your search</p>
-              <p className="text-sm text-[#6a6a65] mb-5">Try a different name or capability, or clear your search.</p>
+              <p className="text-sm text-dark font-semibold mb-1">No agents match your search</p>
+              <p className="text-sm text-muted-dark mb-5">Try a different name or capability, or clear your search.</p>
               <Button variant="tonal" onClick={() => setSearchQuery('')}>
                 Clear search
               </Button>
@@ -296,7 +296,7 @@ export function AgentRegistry() {
                 onChange={setStatusFilter}
                 label="Filter by status"
                 trailing={
-                  <span className="text-[13px] text-[#76766f]">
+                  <span className="text-[13px] text-muted">
                     Sorted by {sortLabel(sortKey)}, {sortDir < 0 ? 'high to low' : 'low to high'}
                   </span>
                 }
@@ -329,13 +329,13 @@ export function AgentRegistry() {
                         <AgentLogo name={agentName(agent)} image={agent.metadata?.image} size="md" />
                         <span className="flex min-w-0 flex-col gap-0.5">
                           <span className="truncate font-semibold">{agentName(agent)}</span>
-                          <span className="truncate text-xs text-[#76766f]">
+                          <span className="truncate text-xs text-muted">
                             {agent.metadata?.description || 'No description published.'}
                           </span>
                           <StatusDot tone={state.tone} className="mt-1 text-xs md:hidden">{state.label}</StatusDot>
                         </span>
                       </span>
-                      <span role="cell" title={capabilities || undefined} className="hidden min-w-0 truncate font-mono text-xs text-[#6a6a65] lg:block">
+                      <span role="cell" title={capabilities || undefined} className="hidden min-w-0 truncate font-mono text-xs text-muted-dark lg:block">
                         {capabilities || '-'}
                       </span>
                       <span role="cell" className="hidden md:block">
@@ -346,7 +346,7 @@ export function AgentRegistry() {
                         className={cn(
                           monoNumber,
                           'hidden text-right sm:block',
-                          rate === null ? 'text-[#a0a098]' : rate < 0.5 && 'text-[#9a2f1a]',
+                          rate === null ? 'text-muted-light' : rate < 0.5 && 'text-danger',
                         )}
                       >
                         {rate === null ? '-' : `${Math.round(rate * 100)}%`}
@@ -357,19 +357,19 @@ export function AgentRegistry() {
                       <span role="cell" className={cn(monoNumber, 'text-right')}>
                         {agent.totalStake === 0n ? '-' : `${formatEthAmount(agent.totalStake)} ETH`}
                       </span>
-                      <ChevronRight className="size-3.5 text-[#a0a098]" aria-hidden />
+                      <ChevronRight className="size-3.5 text-muted-light" aria-hidden />
                     </Link>
                   );
                 })}
 
                 {visibleAgents.length === 0 && (
-                  <p className="border-b border-[#efeee5] px-3 py-10 text-center text-sm text-[#6a6a65]">
+                  <p className="border-b border-divider px-3 py-10 text-center text-sm text-muted-dark">
                     {statusFilter === 'online' ? 'No agents are online right now.' : 'No unreachable agents.'}
                   </p>
                 )}
               </div>
 
-              <p className="mt-4 text-[13px] text-[#76766f]" aria-live="polite">
+              <p className="mt-4 text-[13px] text-muted" aria-live="polite">
                 Showing {visibleAgents.length} of {totalAgents} agents
               </p>
             </>

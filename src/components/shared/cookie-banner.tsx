@@ -48,16 +48,16 @@ export function CookieBanner() {
   return (
     <div className="fixed bottom-0 left-0 right-0 z-50 p-4 md:p-6">
       <div className="max-w-[1200px] mx-auto">
-        <div role="region" aria-label="Storage notice" className="bg-[#fffef2] border border-[#e5e4db] rounded-xl p-5 md:p-6">
+        <div role="region" aria-label="Storage notice" className="bg-cream border border-border rounded-xl p-5 md:p-6">
           <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-6">
             <div className="flex-1">
-              <p className="text-sm text-[#76766f] leading-relaxed">
+              <p className="text-sm text-muted leading-relaxed">
                 {siteConfig.rybbitSiteId
                   ? 'Verora uses no cookies, only cookieless, self-hosted analytics.'
                   : 'Verora uses no cookies and no analytics.'}{' '}
                 Your browser&apos;s local storage keeps your wallet connection and
                 display preferences on this device so the app works between visits.{' '}
-                <a href={siteConfig.links.privacy} className="text-[#191918] underline hover:no-underline">
+                <a href={siteConfig.links.privacy} className="text-dark underline hover:no-underline">
                   Privacy policy
                 </a>
               </p>

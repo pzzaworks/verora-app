@@ -14,8 +14,8 @@ export default function NotFound() {
   return (
     <PageLayout>
       <div className="px-5 py-16 text-center" role="alert">
-        <h1 className="mb-1 text-base font-semibold text-[#191918]">Page not found</h1>
-        <p className="mx-auto mb-1 max-w-md text-sm text-[#76766f]">
+        <h1 className="mb-1 text-base font-semibold text-dark">Page not found</h1>
+        <p className="mx-auto mb-1 max-w-md text-sm text-muted">
           This link does not point to a page, agent or query on Verora Protocol. Check the address, or start from one of these.
         </p>
         <div className="mt-4 flex flex-wrap justify-center gap-3">

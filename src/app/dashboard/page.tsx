@@ -73,13 +73,13 @@ function plaintextPrompt(q: QueryInfo): string | null {
 const queryCols = 'grid-cols-[minmax(0,1fr)_auto_auto_14px] md:grid-cols-[120px_minmax(0,1fr)_150px_100px_110px_20px] lg:grid-cols-[120px_minmax(0,1.4fr)_minmax(0,1fr)_90px_150px_100px_110px_20px]';
 const stakeCols = 'grid-cols-[minmax(0,1fr)_auto_auto] md:grid-cols-[minmax(0,1fr)_140px_160px_140px_96px]';
 
-const textLink = 'font-semibold underline decoration-[#c8c8c0] underline-offset-[3px] hover:decoration-[#191918]';
+const textLink = 'font-semibold underline decoration-logo-gray underline-offset-[3px] hover:decoration-dark';
 
 /** Single-line message shown in place of an empty or failed table */
 function TableMessage({ children, action }: { children: ReactNode; action?: ReactNode }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-[#e5e4db] px-3 py-4 text-sm">
-      <span className="text-[#6a6a65]">{children}</span>
+    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-border px-3 py-4 text-sm">
+      <span className="text-muted-dark">{children}</span>
       {action}
     </div>
   );
@@ -216,12 +216,12 @@ export default function DashboardPage() {
     <>
       <div className="mb-2 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="mb-1 text-2xl font-bold leading-tight tracking-[-0.03em] text-[#191918]">Dashboard</h1>
-          <p className="max-w-xl text-sm text-[#76766f]">Your stakes, rewards and queries on Verora, read from the chain.</p>
+          <h1 className="mb-1 text-2xl font-bold leading-tight tracking-[-0.03em] text-dark">Dashboard</h1>
+          <p className="max-w-xl text-sm text-muted">Your stakes, rewards and queries on Verora, read from the chain.</p>
         </div>
         {mounted && address && <HashLink value={address} explorer="address" />}
       </div>
-      <p className="mb-8 text-sm text-[#6a6a65]">{networkName}, chain {targetChain.id}</p>
+      <p className="mb-8 text-sm text-muted-dark">{networkName}, chain {targetChain.id}</p>
     </>
   );
 
@@ -231,11 +231,11 @@ export default function DashboardPage() {
         <div className="pt-6 pb-24 md:pt-8">
           <div className="max-w-[1200px] mx-auto px-5 lg:px-10">
             {header}
-            <div className="bg-white border border-[#e5e4db] rounded-xl py-16 px-5 text-center">
-              <Wallet className="w-6 h-6 text-[#c8c8c0] mx-auto mb-3" strokeWidth={1.5} aria-hidden />
-              <h2 className="text-base font-semibold text-[#191918] mb-1">Connect your wallet</h2>
-              <p className="text-sm text-[#76766f] mb-1">Manage your staking positions and queries.</p>
-              <p className="text-sm text-[#76766f] mb-5">Use a browser wallet on {targetChain.name}.</p>
+            <div className="bg-white border border-border rounded-xl py-16 px-5 text-center">
+              <Wallet className="w-6 h-6 text-logo-gray mx-auto mb-3" strokeWidth={1.5} aria-hidden />
+              <h2 className="text-base font-semibold text-dark mb-1">Connect your wallet</h2>
+              <p className="text-sm text-muted mb-1">Manage your staking positions and queries.</p>
+              <p className="text-sm text-muted mb-5">Use a browser wallet on {targetChain.name}.</p>
               <Button onClick={handleConnect}>Connect wallet</Button>
             </div>
           </div>
@@ -244,7 +244,7 @@ export default function DashboardPage() {
     );
   }
 
-  const loadingValue = <span className="text-[#a0a098]">...</span>;
+  const loadingValue = <span className="text-muted-light">...</span>;
 
   return (
     <PageLayout>
@@ -352,33 +352,33 @@ export default function DashboardPage() {
                           href={`/queries/${q.queryId}`}
                           role="row"
                           aria-label={`Query ${shortHex(q.queryId)}, ${status.label}`}
-                          className={cn(tableBodyRow, queryCols, 'focus-visible:bg-[#f6f5e9] focus-visible:outline-none')}
+                          className={cn(tableBodyRow, queryCols, 'focus-visible:bg-cream-hover focus-visible:outline-none')}
                         >
-                          <span role="cell" title={q.queryId} className="font-mono text-[13px] underline decoration-[#c8c8c0] underline-offset-[3px]">
+                          <span role="cell" title={q.queryId} className="font-mono text-[13px] underline decoration-logo-gray underline-offset-[3px]">
                             {shortHex(q.queryId)}
                           </span>
-                          <span role="cell" className={cn('hidden min-w-0 truncate md:block', prompt === null && 'text-[#76766f]')} title={prompt ?? undefined}>
+                          <span role="cell" className={cn('hidden min-w-0 truncate md:block', prompt === null && 'text-muted')} title={prompt ?? undefined}>
                             {prompt ?? 'Encrypted prompt'}
                           </span>
-                          <span role="cell" className="hidden min-w-0 truncate text-[13px] text-[#6a6a65] lg:block" title={agents}>{agents}</span>
-                          <span role="cell" className="hidden text-[13px] text-[#6a6a65] lg:block">{q.queryType === 'encrypted' ? 'Encrypted' : 'Plaintext'}</span>
+                          <span role="cell" className="hidden min-w-0 truncate text-[13px] text-muted-dark lg:block" title={agents}>{agents}</span>
+                          <span role="cell" className="hidden text-[13px] text-muted-dark lg:block">{q.queryType === 'encrypted' ? 'Encrypted' : 'Plaintext'}</span>
                           <span role="cell" className="min-w-0">
                             <StatusDot tone={status.tone}>
                               <span title={isOpenQuery(q) && q.deadline > 0n ? `Deadline ${formatRelativeTime(q.deadline)}` : undefined}>{status.label}</span>
                             </StatusDot>
                           </span>
                           <span role="cell" className={cn(monoNumber, 'text-right')}>{formatEthAmount(q.payment)} ETH</span>
-                          <span role="cell" className="hidden text-right text-[13px] text-[#6a6a65] md:block">
+                          <span role="cell" className="hidden text-right text-[13px] text-muted-dark md:block">
                             <time dateTime={new Date(Number(q.createdAt) * 1000).toISOString()} title={formatDateTime(q.createdAt)}>
                               {formatShortDateTime(q.createdAt)}
                             </time>
                           </span>
-                          <ChevronRight className="size-3.5 text-[#a0a098]" aria-hidden />
+                          <ChevronRight className="size-3.5 text-muted-light" aria-hidden />
                         </Link>
                       );
                     })}
                   </div>
-                  <p className="mt-4 text-[13px] text-[#76766f]">
+                  <p className="mt-4 text-[13px] text-muted">
                     {queries.length > QUERY_PREVIEW_COUNT ? (
                       <>
                         {showAllQueries ? `Showing all ${queries.length} queries` : `Showing latest ${QUERY_PREVIEW_COUNT} of ${queries.length} queries`}
@@ -423,17 +423,17 @@ export default function DashboardPage() {
                       <div key={pos.agentId} role="row" className={cn(tableBodyRow, stakeCols, 'py-2.5')}>
                         <span role="cell" className="flex min-w-0 items-center gap-2.5">
                           <AgentLogo name={name} image={agentImage(pos.agentId)} size="sm" />
-                          <Link href={`/agents/${pos.agentId}`} className="min-w-0 truncate font-semibold text-[#191918] hover:underline">{name}</Link>
+                          <Link href={`/agents/${pos.agentId}`} className="min-w-0 truncate font-semibold text-dark hover:underline">{name}</Link>
                         </span>
                         <span role="cell" className={cn(monoNumber, 'text-right')}>{formatEthAmount(pos.amount)} ETH</span>
                         <span role="cell" className={cn(monoNumber, 'hidden text-right md:block')}>{formatEthAmount(pos.pendingRewards)} ETH</span>
                         <span role="cell" className="hidden text-right md:block">
                           {pos.unbondingAmount === 0n && !unlocked ? (
-                            <span className="text-[13px] text-[#a0a098]">-</span>
+                            <span className="text-[13px] text-muted-light">-</span>
                           ) : (
                             <>
                               <span className={monoNumber}>{formatEthAmount(pos.unbondingAmount)} ETH</span>
-                              <span className="block text-xs text-[#76766f]">
+                              <span className="block text-xs text-muted">
                                 {unlocked
                                   ? `${formatEthAmount(pos.withdrawableAmount)} ready`
                                   : pos.nextUnlockTime > 0n
@@ -467,12 +467,12 @@ export default function DashboardPage() {
                                 : `Unstake from ${name}`}
                               title={confirming ? 'Unstaked ETH unbonds before it can be withdrawn and stays slashable until then' : undefined}
                               variant="link"
-                              className={cn('py-1.5', confirming && 'font-semibold text-[#9a2f1a] decoration-[#9a2f1a] hover:text-[#9a2f1a] hover:decoration-[#9a2f1a]')}
+                              className={cn('py-1.5', confirming && 'font-semibold text-danger decoration-danger hover:text-danger hover:decoration-danger')}
                             >
                               {busyKey === `unstake-${pos.agentId}` ? 'Unstaking...' : confirming ? 'Confirm' : 'Unstake'}
                             </Button>
                           )}
-                          {pos.amount === 0n && !unlocked && <span className="text-[13px] text-[#a0a098]">-</span>}
+                          {pos.amount === 0n && !unlocked && <span className="text-[13px] text-muted-light">-</span>}
                         </span>
                       </div>
                     );
@@ -492,12 +492,12 @@ export default function DashboardPage() {
           <div className="mt-14 grid grid-cols-1 gap-12 md:grid-cols-2">
             <section aria-labelledby="your-agents-heading">
               <SectionLabel id="your-agents-heading">Your agents</SectionLabel>
-              <div className="border-t border-[#e5e4db] text-sm">
+              <div className="border-t border-border text-sm">
                 {agentsLoading ? (
-                  <p className="border-b border-[#e5e4db] py-3 text-[#6a6a65]">Loading agents...</p>
+                  <p className="border-b border-border py-3 text-muted-dark">Loading agents...</p>
                 ) : ownedAgents.length === 0 ? (
-                  <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-[#e5e4db] py-3">
-                    <span className="text-[#6a6a65]">This wallet doesn&apos;t own an agent yet.</span>
+                  <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-border py-3">
+                    <span className="text-muted-dark">This wallet doesn&apos;t own an agent yet.</span>
                     <Link href="/agents/register" className={textLink}>Register an agent</Link>
                   </div>
                 ) : (
@@ -505,23 +505,23 @@ export default function DashboardPage() {
                     <Link
                       key={agent.agentId}
                       href={`/agents/${agent.agentId}`}
-                      className="flex items-center justify-between gap-4 border-b border-[#efeee5] py-2.5 transition-colors hover:bg-[#f6f5e9]"
+                      className="flex items-center justify-between gap-4 border-b border-divider py-2.5 transition-colors hover:bg-cream-hover"
                     >
                       <span className="flex min-w-0 items-center gap-2.5">
                         <AgentLogo name={agentName(agent.agentId)} image={agent.metadata?.image} size="sm" />
                         <span className="min-w-0 truncate font-semibold">{agentName(agent.agentId)}</span>
                       </span>
                       <span className="flex shrink-0 items-center gap-3">
-                        <span className={cn(monoNumber, 'text-[#6a6a65]')}>{formatEthAmount(agent.totalStake)} ETH staked</span>
-                        <ChevronRight className="size-3.5 text-[#a0a098]" aria-hidden />
+                        <span className={cn(monoNumber, 'text-muted-dark')}>{formatEthAmount(agent.totalStake)} ETH staked</span>
+                        <ChevronRight className="size-3.5 text-muted-light" aria-hidden />
                       </span>
                     </Link>
                   ))
                 )}
                 {hasFees && (
-                  <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-[#efeee5] py-2.5">
-                    <span className="text-[#6a6a65]">
-                      Agent fees to withdraw <span className={cn(monoNumber, 'ml-1.5 text-[#191918]')}>{formatEthAmount(pendingFees)} ETH</span>
+                  <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-divider py-2.5">
+                    <span className="text-muted-dark">
+                      Agent fees to withdraw <span className={cn(monoNumber, 'ml-1.5 text-dark')}>{formatEthAmount(pendingFees)} ETH</span>
                     </span>
                     <Button variant="link" onClick={() => void handleWithdrawFees()} disabled={wrongNetwork || !!busyKey} className="py-1.5">
                       {busyKey === 'fees' ? 'Withdrawing...' : 'Withdraw'}
@@ -538,7 +538,7 @@ export default function DashboardPage() {
                   { label: 'Their stakers', bps: feeSplit?.stakerFee },
                   { label: 'Protocol treasury', bps: feeSplit?.platformFee },
                 ].map(row => (
-                  <div key={row.label} className="flex justify-between gap-3 border-b border-[#efeee5] py-2.5">
+                  <div key={row.label} className="flex justify-between gap-3 border-b border-divider py-2.5">
                     <dt>{row.label}</dt>
                     <dd className="m-0 font-mono text-[13px]">{row.bps === undefined ? '-' : bpsToPercent(row.bps)}</dd>
                   </div>

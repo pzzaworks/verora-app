@@ -115,7 +115,7 @@ function statusTone(status: QueryStatus): StatusTone {
 }
 
 /** Placeholder dash for empty table cells */
-const Dash = () => <span className="text-[13px] text-[#a0a098]">-</span>;
+const Dash = () => <span className="text-[13px] text-muted-light">-</span>;
 
 // Column layouts for the agents table: Agent, Status, Answer on phones; Paid joins at md; all six at lg
 const AGENT_COLS = 'grid-cols-[minmax(0,1fr)_132px] sm:grid-cols-[minmax(0,1fr)_96px_132px] md:grid-cols-[minmax(0,1fr)_130px_120px_180px] lg:grid-cols-[minmax(0,1fr)_130px_180px_160px_120px_180px]';
@@ -217,8 +217,8 @@ export default function QueryDetailPage() {
     return (
       <PageLayout>
         <div className="py-16 flex flex-col items-center gap-3" role="status">
-          <Loader2 className="w-6 h-6 animate-spin text-[#76766f]" aria-hidden />
-          <p className="text-sm text-[#6a6a65]">Loading query...</p>
+          <Loader2 className="w-6 h-6 animate-spin text-muted" aria-hidden />
+          <p className="text-sm text-muted-dark">Loading query...</p>
         </div>
       </PageLayout>
     );
@@ -232,15 +232,15 @@ export default function QueryDetailPage() {
           {failed ? (
             <AlertCircle className="w-7 h-7 text-red-500 mx-auto mb-4" strokeWidth={1.5} aria-hidden />
           ) : (
-            <MessageSquare className="w-7 h-7 text-[#76766f] mx-auto mb-4" strokeWidth={1.5} aria-hidden />
+            <MessageSquare className="w-7 h-7 text-muted mx-auto mb-4" strokeWidth={1.5} aria-hidden />
           )}
-          <h1 className="text-base font-semibold text-[#191918] mb-1">{failed ? 'Could not load this query' : 'Query not found'}</h1>
-          <p className="text-sm text-[#76766f] max-w-md mx-auto mb-1">
+          <h1 className="text-base font-semibold text-dark mb-1">{failed ? 'Could not load this query' : 'Query not found'}</h1>
+          <p className="text-sm text-muted max-w-md mx-auto mb-1">
             {failed
               ? 'The query could not be read from the API or the chain. Try again in a moment.'
               : 'This link does not point to a query on this network. Check the query ID, or find your queries on the dashboard.'}
           </p>
-          {failed && error instanceof Error && <p className="text-xs text-[#6a6a65] max-w-md mx-auto mb-5">{errorText(error)}</p>}
+          {failed && error instanceof Error && <p className="text-xs text-muted-dark max-w-md mx-auto mb-5">{errorText(error)}</p>}
           <Button variant="tonal" onClick={() => router.push('/dashboard')} className="mt-4">
             Go to dashboard
           </Button>
@@ -321,14 +321,14 @@ export default function QueryDetailPage() {
       <div className="pt-8 pb-24">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-5 lg:px-10">
 
-          <nav aria-label="Breadcrumb" className="mb-3 text-[13px] text-[#76766f]">
-            <Link href="/dashboard" className="text-[#6a6a65] hover:text-[#191918]">Dashboard</Link>
+          <nav aria-label="Breadcrumb" className="mb-3 text-[13px] text-muted">
+            <Link href="/dashboard" className="text-muted-dark hover:text-dark">Dashboard</Link>
             <span aria-hidden="true" className="mx-1.5">/</span>
             <span aria-current="page">Query {shortId}</span>
           </nav>
 
           <div className="mb-8">
-            <h1 className="mb-1 flex flex-wrap items-center gap-3 text-2xl font-bold leading-[1.25] tracking-[-0.03em] text-[#191918]">
+            <h1 className="mb-1 flex flex-wrap items-center gap-3 text-2xl font-bold leading-[1.25] tracking-[-0.03em] text-dark">
               Query
               <span className="font-mono text-xl font-medium tracking-normal" title={query.queryId}>{shortId}</span>
               <Button
@@ -340,25 +340,25 @@ export default function QueryDetailPage() {
                 title="Copy full ID"
               >
                 {copied ? (
-                  <Check className="size-3.5 text-[#3d8b3e]" strokeWidth={2} aria-hidden />
+                  <Check className="size-3.5 text-success" strokeWidth={2} aria-hidden />
                 ) : (
-                  <Copy className="size-3.5 text-[#6a6a65]" strokeWidth={2} aria-hidden />
+                  <Copy className="size-3.5 text-muted-dark" strokeWidth={2} aria-hidden />
                 )}
               </Button>
             </h1>
-            <p className="m-0 flex flex-wrap items-center gap-2 text-sm leading-5 text-[#6a6a65]">
-              <StatusDot tone={statusTone(query.status)} className="text-sm text-[#6a6a65]">{queryStatusLabel(query.status)}</StatusDot>
+            <p className="m-0 flex flex-wrap items-center gap-2 text-sm leading-5 text-muted-dark">
+              <StatusDot tone={statusTone(query.status)} className="text-sm text-muted-dark">{queryStatusLabel(query.status)}</StatusDot>
               <span aria-hidden="true">·</span>
               {encrypted ? 'Encrypted' : 'Plaintext'}
               <span aria-hidden="true">·</span>
               {responseCount} of {agentCount} agent{agentCount === 1 ? '' : 's'} answered
             </p>
             {query.source === 'chain' && (
-              <p className="mt-2 text-[13px] text-[#76766f]">Read directly from the chain while the indexer catches up. Delivery details appear once it is indexed.</p>
+              <p className="mt-2 text-[13px] text-muted">Read directly from the chain while the indexer catches up. Delivery details appear once it is indexed.</p>
             )}
             {isRequester && !!pendingRefund && pendingRefund > 0n && (
-              <div role="status" className="mt-4 flex flex-col gap-3 border-y border-[#e5e4db] py-3 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-sm text-[#191918]">
+              <div role="status" className="mt-4 flex flex-col gap-3 border-y border-border py-3 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-sm text-dark">
                   You have <span className={cn(monoNumber, 'font-semibold')}>{formatEth(pendingRefund)} ETH</span> in query refunds that could not be sent to your wallet automatically.
                 </p>
                 <Button
@@ -389,7 +389,7 @@ export default function QueryDetailPage() {
                 </KeyValueRow>
                 <KeyValueRow label="Prompt">
                   {encrypted ? (
-                    <span className="text-[#6a6a65]">Sealed to each agent&apos;s key, not readable here</span>
+                    <span className="text-muted-dark">Sealed to each agent&apos;s key, not readable here</span>
                   ) : (
                     <span className="whitespace-pre-wrap">{decodeText(query.queryData)}</span>
                   )}
@@ -412,13 +412,13 @@ export default function QueryDetailPage() {
                       </Muted>
                     </>
                   ) : settled ? (
-                    <span className="text-[#6a6a65]">{cancelled ? 'Cancelled, payment refunded' : query.status === QueryStatus.Failed ? 'Refunded' : 'Settled'}</span>
+                    <span className="text-muted-dark">{cancelled ? 'Cancelled, payment refunded' : query.status === QueryStatus.Failed ? 'Refunded' : 'Settled'}</span>
                   ) : (
-                    <span className="text-[#6a6a65]">{deadlinePassed ? 'Deadline passed, waiting for settlement' : 'Not yet'}</span>
+                    <span className="text-muted-dark">{deadlinePassed ? 'Deadline passed, waiting for settlement' : 'Not yet'}</span>
                   )}
                 </KeyValueRow>
                 <KeyValueRow label="Deadline">
-                  <time dateTime={isoTime(query.deadline)} title={formatDateTime(query.deadline)} className="text-[#6a6a65]">{formatStamp(query.deadline)}</time>
+                  <time dateTime={isoTime(query.deadline)} title={formatDateTime(query.deadline)} className="text-muted-dark">{formatStamp(query.deadline)}</time>
                   {open && mounted && <Muted>{formatRelativeTime(query.deadline)}</Muted>}
                 </KeyValueRow>
               </KeyValueList>
@@ -446,7 +446,7 @@ export default function QueryDetailPage() {
                       <Muted>agent / stakers / protocol</Muted>
                     </span>
                   ) : (
-                    <span className="text-[#76766f]">{feeSplitError ? 'Could not read the fee split' : 'Loading...'}</span>
+                    <span className="text-muted">{feeSplitError ? 'Could not read the fee split' : 'Loading...'}</span>
                   )}
                 </KeyValueRow>
               </KeyValueList>
@@ -455,7 +455,7 @@ export default function QueryDetailPage() {
             <section aria-labelledby="agents-heading" className="min-w-0 md:col-span-2">
               <SectionLabel id="agents-heading">Assigned agents</SectionLabel>
               {agentCount === 0 ? (
-                <p className="border-t border-[#e5e4db] py-3 text-sm text-[#76766f]">No agents were assigned to this query.</p>
+                <p className="border-t border-border py-3 text-sm text-muted">No agents were assigned to this query.</p>
               ) : (
                 <div role="table" aria-label="Assigned agents">
                   <div role="row" className={cn(tableHeadRow, AGENT_COLS)}>
@@ -490,7 +490,7 @@ export default function QueryDetailPage() {
                           <span role="cell" className="flex min-w-0 items-center gap-2.5">
                             <AgentLogo name={agentName(agentId)} image={agentImage(agentId)} size="sm" />
                             <span className="flex min-w-0 flex-col items-start gap-0.5">
-                              <Link href={`/agents/${agentId}`} className="min-w-0 max-w-full truncate font-semibold text-[#191918] hover:underline" title={agentId}>
+                              <Link href={`/agents/${agentId}`} className="min-w-0 max-w-full truncate font-semibold text-dark hover:underline" title={agentId}>
                                 {agentName(agentId)}
                               </Link>
                               {/* Phones have no room for the status column, so the status sits under the name */}
@@ -500,10 +500,10 @@ export default function QueryDetailPage() {
                           <span role="cell" className="hidden sm:block">
                             {status}
                           </span>
-                          <span role="cell" className="hidden min-w-0 truncate text-[13px] text-[#6a6a65] lg:block" title={dispatch?.lastError ?? undefined}>
+                          <span role="cell" className="hidden min-w-0 truncate text-[13px] text-muted-dark lg:block" title={dispatch?.lastError ?? undefined}>
                             {dispatch ? deliveryText(dispatch) : <Dash />}
                           </span>
-                          <span role="cell" className="hidden text-[13px] text-[#6a6a65] lg:block">
+                          <span role="cell" className="hidden text-[13px] text-muted-dark lg:block">
                             {reputation ?? <Dash />}
                           </span>
                           <span role="cell" className={cn(monoNumber, 'hidden text-right md:block')}>
@@ -532,13 +532,13 @@ export default function QueryDetailPage() {
                                 {unlocking ? 'Unlocking...' : 'Unlock to decrypt'}
                               </Button>
                             ) : (
-                              <span className="text-[13px] text-[#76766f]">Encrypted</span>
+                              <span className="text-[13px] text-muted">Encrypted</span>
                             )}
                           </span>
                         </div>
                         {readable && isExpanded && (
-                          <div role="row" id={answerId} className="border-b border-[#efeee5] px-3 pb-4">
-                            <div role="cell" className="whitespace-pre-wrap break-words border-l-2 border-[#e5e4db] pl-3 text-sm text-[#191918]">
+                          <div role="row" id={answerId} className="border-b border-divider px-3 pb-4">
+                            <div role="cell" className="whitespace-pre-wrap break-words border-l-2 border-border pl-3 text-sm text-dark">
                               {readAnswer(response.responseData, encrypted, keyPair, {
                                 chainId: targetChain.id,
                                 queryConsumer: CONTRACT_ADDRESSES.queryConsumer,
@@ -553,17 +553,17 @@ export default function QueryDetailPage() {
                   })}
                 </div>
               )}
-              {agentsNote && <p className="mt-3 text-[13px] text-[#76766f]">{agentsNote}</p>}
+              {agentsNote && <p className="mt-3 text-[13px] text-muted">{agentsNote}</p>}
             </section>
 
             <section aria-labelledby="payout-heading" className="min-w-0 md:col-span-2">
               <SectionLabel id="payout-heading">Payout</SectionLabel>
               {open ? (
-                <p className="border-t border-[#e5e4db] py-3 text-sm text-[#6a6a65]">
+                <p className="border-t border-border py-3 text-sm text-muted-dark">
                   <span className={monoNumber}>{formatEth(query.payment)} ETH</span> is held in escrow until the query settles. It is split between the agents that answer before the deadline, and refunded in full if none do.
                 </p>
               ) : query.status === QueryStatus.Failed ? (
-                <p className="border-t border-[#e5e4db] py-3 text-sm text-[#6a6a65]">
+                <p className="border-t border-border py-3 text-sm text-muted-dark">
                   {cancelled
                     ? 'The requester cancelled the query before any agent answered.'
                     : query.cancelled === false
@@ -595,10 +595,10 @@ export default function QueryDetailPage() {
                       <span role="cell" className={cn(monoNumber, 'text-right')}>{formatEth(paidOut)} ETH</span>
                     </div>
                   </div>
-                  {redistributionNote && <p className="mt-3 text-[13px] text-[#76766f]">{redistributionNote}</p>}
+                  {redistributionNote && <p className="mt-3 text-[13px] text-muted">{redistributionNote}</p>}
                 </>
               ) : (
-                <p className="border-t border-[#e5e4db] py-3 text-sm text-[#76766f]">
+                <p className="border-t border-border py-3 text-sm text-muted">
                   {feeSplitError ? 'Could not read the fee split to break down the payout.' : 'Loading payout...'}
                 </p>
               )}

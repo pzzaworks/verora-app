@@ -5,7 +5,7 @@
  * ==============================
  * Color Palette:
  * - Cream Background: #fffef2
- * - Amber/Gold Accent: #fcaa2d
+ * - Primary Yellow: #f8dc92
  * - Dark Text: #191918
  * - Muted Gray: #76766f
  * - Border Gray: #e8e7df
@@ -20,14 +20,23 @@
 
   /* Relace-style colors */
   --color-cream: #fffef2;
-  --color-amber: #fcaa2d;
-  --color-amber-hover: #e99a20;
+  --color-yellow: #f8dc92;
+  --color-yellow-hover: #e5c97f;
   --color-dark: #191918;
   --color-muted: #76766f;
+  --color-muted-dark: #6a6a65;
+  --color-muted-light: #a0a098;
+  --color-placeholder: #d1d0c8;
   --color-border: #e8e7df;
+  --color-divider: #efeee5;
   --color-light-btn: #f0efe6;
   --color-light-btn-hover: #e5e4db;
   --color-logo-gray: #c8c8c0;
+  --color-off-white: #fafaf8;
+  --color-cream-hover: #f6f5e9;
+  --color-success: #3d8b3e;
+  --color-danger: #9a2f1a;
+  --color-danger-soft: #fbe7e2;
 }
 
 @layer base {
@@ -54,7 +63,7 @@
 }
 
 ::selection {
-  background: rgba(252, 170, 45, 0.3);
+  background: var(--color-yellow);
 }
 
 /* Strikethrough effect - Relace style */
@@ -74,15 +83,6 @@
 }
 
 /* Button styles */
-.btn-primary {
-  @apply inline-flex items-center gap-2.5 px-5 py-3 rounded-lg font-medium text-[13px] tracking-[0.01em] transition-colors;
-  background: var(--color-amber);
-  color: var(--color-dark);
-}
-.btn-primary:hover {
-  background: var(--color-amber-hover);
-}
-
 .btn-secondary {
   @apply inline-flex items-center gap-2.5 px-5 py-3 rounded-lg font-medium text-[13px] tracking-[0.01em] transition-colors;
   background: var(--color-light-btn);

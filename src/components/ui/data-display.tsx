@@ -13,7 +13,7 @@ export const monoNumber = 'font-mono text-[13px] tabular-nums';
 /** Small uppercase heading that sits above a table or key-value list */
 export function SectionLabel({ id, children, className }: { id?: string; children: ReactNode; className?: string }) {
   return (
-    <h2 id={id} className={cn('mb-2 text-xs font-normal uppercase tracking-[0.06em] text-[#76766f]', className)}>
+    <h2 id={id} className={cn('mb-2 text-xs font-normal uppercase tracking-[0.06em] text-muted', className)}>
       {children}
     </h2>
   );
@@ -24,20 +24,20 @@ export type StatusTone = 'ok' | 'warn' | 'error' | 'muted';
 function dotTone(tone: StatusTone): string {
   switch (tone) {
     case 'ok':
-      return 'bg-[#3d8b3e]';
+      return 'bg-success';
     case 'warn':
       return 'bg-[#c99a2e]';
     case 'error':
       return 'bg-[#c2412b]';
     case 'muted':
-      return 'bg-[#c8c8c0]';
+      return 'bg-logo-gray';
   }
 }
 
 /** Coloured dot followed by a plain-text label */
 export function StatusDot({ tone, children, className }: { tone: StatusTone; children: ReactNode; className?: string }) {
   return (
-    <span className={cn('inline-flex items-center gap-2 text-[13px]', tone === 'error' && 'text-[#9a2f1a]', className)}>
+    <span className={cn('inline-flex items-center gap-2 text-[13px]', tone === 'error' && 'text-danger', className)}>
       <span aria-hidden="true" className={cn('size-[7px] shrink-0 rounded-full', dotTone(tone))} />
       {children}
     </span>
@@ -65,7 +65,7 @@ export function UnderlineTabs<T extends string>({
   trailing?: ReactNode;
 }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e5e4db]">
+    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border">
       <div role="tablist" aria-label={label} className="flex gap-6">
         {tabs.map((tab) => {
           const selected = tab.value === active;
@@ -79,13 +79,13 @@ export function UnderlineTabs<T extends string>({
               className={cn(
                 '-mb-px cursor-pointer border-b-2 py-3 text-sm transition-colors',
                 selected
-                  ? 'border-[#191918] font-semibold text-[#191918]'
-                  : 'border-transparent text-[#6a6a65] hover:text-[#191918]',
+                  ? 'border-dark font-semibold text-dark'
+                  : 'border-transparent text-muted-dark hover:text-dark',
               )}
             >
               {tab.label}
               {tab.count !== undefined && (
-                <span className="ml-1.5 font-mono text-xs font-normal text-[#76766f]">{tab.count}</span>
+                <span className="ml-1.5 font-mono text-xs font-normal text-muted">{tab.count}</span>
               )}
             </button>
           );
@@ -101,7 +101,7 @@ export function KeyValueList({ children, columns = 1, className }: { children: R
   return (
     <dl
       className={cn(
-        'm-0 grid border-t border-[#e5e4db] text-sm',
+        'm-0 grid border-t border-border text-sm',
         columns === 2 ? 'grid-cols-1 md:grid-cols-2 md:gap-x-12' : 'grid-cols-1',
         className,
       )}
@@ -113,8 +113,8 @@ export function KeyValueList({ children, columns = 1, className }: { children: R
 
 export function KeyValueRow({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="grid grid-cols-[140px_minmax(0,1fr)] items-baseline gap-4 border-b border-[#efeee5] py-[11px] sm:grid-cols-[160px_minmax(0,1fr)]">
-      <dt className="text-[#76766f]">{label}</dt>
+    <div className="grid grid-cols-[140px_minmax(0,1fr)] items-baseline gap-4 border-b border-divider py-[11px] sm:grid-cols-[160px_minmax(0,1fr)]">
+      <dt className="text-muted">{label}</dt>
       <dd className="m-0 min-w-0 break-words">{children}</dd>
     </div>
   );
@@ -122,7 +122,7 @@ export function KeyValueRow({ label, children }: { label: string; children: Reac
 
 /** Secondary text that trails a value, e.g. "8 of 8 answered" */
 export function Muted({ children }: { children: ReactNode }) {
-  return <span className="ml-1.5 text-[#76766f]">{children}</span>;
+  return <span className="ml-1.5 text-muted">{children}</span>;
 }
 
 /** Row of headline numbers separated by vertical hairlines */
@@ -130,7 +130,7 @@ export function StatStrip({ children, className }: { children: ReactNode; classN
   return (
     <dl
       className={cn(
-        'm-0 grid grid-cols-2 gap-x-6 divide-[#e5e4db] border-y border-[#e5e4db] lg:grid-cols-4 lg:gap-x-0 lg:divide-x',
+        'm-0 grid grid-cols-2 gap-x-6 divide-border border-y border-border lg:grid-cols-4 lg:gap-x-0 lg:divide-x',
         className,
       )}
     >
@@ -142,13 +142,13 @@ export function StatStrip({ children, className }: { children: ReactNode; classN
 export function Stat({ label, value, unit, note, action }: { label: string; value: ReactNode; unit?: string; note?: ReactNode; action?: ReactNode }) {
   return (
     <div className="flex flex-col gap-1.5 py-4 lg:px-5 lg:first:pl-0">
-      <dt className="text-xs uppercase tracking-[0.06em] text-[#76766f]">{label}</dt>
+      <dt className="text-xs uppercase tracking-[0.06em] text-muted">{label}</dt>
       <dd className="m-0 flex items-baseline gap-1.5 font-mono text-xl tabular-nums">
         {value}
-        {unit && <span className="text-xs text-[#76766f]">{unit}</span>}
+        {unit && <span className="text-xs text-muted">{unit}</span>}
       </dd>
       {(note || action) && (
-        <dd className="m-0 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#76766f]">
+        <dd className="m-0 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
           {note}
           {action}
         </dd>
@@ -158,7 +158,7 @@ export function Stat({ label, value, unit, note, action }: { label: string; valu
 }
 
 const linkClass =
-  'font-mono text-[13px] text-[#191918] underline decoration-[#c8c8c0] underline-offset-[3px] hover:decoration-[#191918]';
+  'font-mono text-[13px] text-dark underline decoration-logo-gray underline-offset-[3px] hover:decoration-dark';
 
 type ExplorerKind = 'address' | 'tx';
 
@@ -199,6 +199,6 @@ export function HashLink({ value, href, explorer, className }: { value: string; 
 
 /** Classes shared by grid-based table rows so header and body columns line up */
 export const tableHeadRow =
-  'grid gap-4 border-b border-[#e5e4db] px-3 py-3 text-xs uppercase tracking-[0.06em] text-[#76766f]';
+  'grid gap-4 border-b border-border px-3 py-3 text-xs uppercase tracking-[0.06em] text-muted';
 export const tableBodyRow =
-  'grid items-center gap-4 border-b border-[#efeee5] px-3 py-3 text-sm text-[#191918] transition-colors hover:bg-[#f6f5e9]';
+  'grid items-center gap-4 border-b border-divider px-3 py-3 text-sm text-dark transition-colors hover:bg-cream-hover';

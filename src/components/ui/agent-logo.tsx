@@ -59,9 +59,9 @@ export function AgentLogo({ name, image, size = 'md', className }: AgentLogoProp
     <span
       aria-hidden
       className={cn(
-        'relative inline-flex shrink-0 items-center justify-center overflow-hidden bg-[#f0efe6]',
+        'relative inline-flex shrink-0 items-center justify-center overflow-hidden bg-light-btn',
         // Ring drawn on an overlay so it stays visible on top of the image
-        'after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-inset after:ring-[#e5e4db]',
+        'after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-inset after:ring-border',
         box,
         className,
       )}
@@ -77,7 +77,7 @@ export function AgentLogo({ name, image, size = 'md', className }: AgentLogoProp
           className="size-full object-cover"
         />
       ) : (
-        <span className={cn('select-none font-semibold leading-none text-[#6a6a65]', text)}>{monogram(name)}</span>
+        <span className={cn('select-none font-semibold leading-none text-muted-dark', text)}>{monogram(name)}</span>
       )}
     </span>
   );

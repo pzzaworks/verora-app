@@ -14,7 +14,7 @@ import { cn } from '@/lib/utils';
 
 // Header wallet controls sit on the shared 32px button scale
 const networkWarning = 'border-amber-300 bg-amber-100 text-amber-900 hover:border-amber-300 hover:bg-amber-200';
-const walletButton = 'border-[#e5e4db] hover:border-[#c8c8c0] hover:bg-[#f0efe6]';
+const walletButton = 'border-border hover:border-logo-gray hover:bg-light-btn';
 
 const navItems = [
   { href: '/docs', label: 'DOCS' },
@@ -133,28 +133,28 @@ export function PageLayout({ children }: { children: React.ReactNode }) {
           className={buttonClass({ variant: 'tonal', className: walletButton })}
         >
           <span className="font-mono">{address?.slice(0, 6)}...{address?.slice(-4)}</span>
-          <ChevronDown className={`w-3.5 h-3.5 text-[#76766f] transition-transform ${dropdownOpen ? 'rotate-180' : ''}`} />
+          <ChevronDown className={`w-3.5 h-3.5 text-muted transition-transform ${dropdownOpen ? 'rotate-180' : ''}`} />
         </button>
 
         {dropdownOpen && (
-          <div className="absolute right-0 top-full mt-2 w-52 bg-white border border-[#e5e4db] rounded-lg overflow-hidden p-1">
-            <div className="px-2.5 pt-2 pb-2.5 border-b border-[#f0efe6]">
-              <p className="text-[11px] text-[#76766f] uppercase tracking-[0.06em] mb-0.5">Connected</p>
-              <p className="text-xs font-mono text-[#191918] truncate" title={address}>{address}</p>
+          <div className="absolute right-0 top-full mt-2 w-52 bg-white border border-border rounded-lg overflow-hidden p-1">
+            <div className="px-2.5 pt-2 pb-2.5 border-b border-light-btn">
+              <p className="text-[11px] text-muted uppercase tracking-[0.06em] mb-0.5">Connected</p>
+              <p className="text-xs font-mono text-dark truncate" title={address}>{address}</p>
             </div>
             <div className="pt-1">
               <button
                 onClick={handleCopyAddress}
-                className="w-full flex items-center gap-2 h-8 px-2.5 rounded-md text-[13px] text-[#191918] hover:bg-[#f6f5e9] transition-colors cursor-pointer"
+                className="w-full flex items-center gap-2 h-8 px-2.5 rounded-md text-[13px] text-dark hover:bg-cream-hover transition-colors cursor-pointer"
               >
-                {copied ? <Check className="size-3.5 text-[#3d8b3e]" /> : <Copy className="size-3.5 text-[#76766f]" />}
+                {copied ? <Check className="size-3.5 text-success" /> : <Copy className="size-3.5 text-muted" />}
                 {copied ? 'Copied!' : 'Copy address'}
               </button>
             </div>
-            <div className="border-t border-[#f0efe6] mt-1 pt-1">
+            <div className="border-t border-light-btn mt-1 pt-1">
               <button
                 onClick={() => { disconnect(); setDropdownOpen(false); }}
-                className="w-full flex items-center gap-2 h-8 px-2.5 rounded-md text-[13px] text-[#9a2f1a] hover:bg-[#fbe7e2] transition-colors cursor-pointer"
+                className="w-full flex items-center gap-2 h-8 px-2.5 rounded-md text-[13px] text-danger hover:bg-danger-soft transition-colors cursor-pointer"
               >
                 <LogOut className="size-3.5" />
                 Disconnect
@@ -202,31 +202,31 @@ export function PageLayout({ children }: { children: React.ReactNode }) {
           className={buttonClass({ variant: 'tonal', className: walletButton })}
         >
           <span className="font-mono">{address?.slice(0, 6)}...{address?.slice(-4)}</span>
-          <ChevronDown className={`w-3.5 h-3.5 text-[#76766f] transition-transform ${mobileDropdownOpen ? 'rotate-180' : ''}`} />
+          <ChevronDown className={`w-3.5 h-3.5 text-muted transition-transform ${mobileDropdownOpen ? 'rotate-180' : ''}`} />
         </button>
 
         {mobileDropdownOpen && (
           <div
-            className="absolute left-1/2 -translate-x-1/2 bottom-full mb-2 w-52 bg-white border border-[#e5e4db] rounded-lg overflow-hidden p-1 z-50"
+            className="absolute left-1/2 -translate-x-1/2 bottom-full mb-2 w-52 bg-white border border-border rounded-lg overflow-hidden p-1 z-50"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-2.5 pt-2 pb-2.5 border-b border-[#f0efe6]">
-              <p className="text-[11px] text-[#76766f] uppercase tracking-[0.06em] mb-0.5">Connected</p>
-              <p className="text-xs font-mono text-[#191918] truncate" title={address}>{address}</p>
+            <div className="px-2.5 pt-2 pb-2.5 border-b border-light-btn">
+              <p className="text-[11px] text-muted uppercase tracking-[0.06em] mb-0.5">Connected</p>
+              <p className="text-xs font-mono text-dark truncate" title={address}>{address}</p>
             </div>
             <div className="pt-1">
               <button
                 onClick={handleCopyAddress}
-                className="w-full flex items-center gap-2 h-8 px-2.5 rounded-md text-[13px] text-[#191918] hover:bg-[#f6f5e9] transition-colors cursor-pointer"
+                className="w-full flex items-center gap-2 h-8 px-2.5 rounded-md text-[13px] text-dark hover:bg-cream-hover transition-colors cursor-pointer"
               >
-                {copied ? <Check className="size-3.5 text-[#3d8b3e]" /> : <Copy className="size-3.5 text-[#76766f]" />}
+                {copied ? <Check className="size-3.5 text-success" /> : <Copy className="size-3.5 text-muted" />}
                 {copied ? 'Copied!' : 'Copy address'}
               </button>
             </div>
-            <div className="border-t border-[#f0efe6] mt-1 pt-1">
+            <div className="border-t border-light-btn mt-1 pt-1">
               <button
                 onClick={() => { disconnect(); setMenuOpen(false); setMobileDropdownOpen(false); }}
-                className="w-full flex items-center gap-2 h-8 px-2.5 rounded-md text-[13px] text-[#9a2f1a] hover:bg-[#fbe7e2] transition-colors cursor-pointer"
+                className="w-full flex items-center gap-2 h-8 px-2.5 rounded-md text-[13px] text-danger hover:bg-danger-soft transition-colors cursor-pointer"
               >
                 <LogOut className="size-3.5" />
                 Disconnect
@@ -239,13 +239,13 @@ export function PageLayout({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#fffef2]">
+    <div className="min-h-screen bg-cream">
       {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-[#fffef2]">
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-cream">
         <div className="max-w-[1200px] mx-auto px-5 lg:px-10 h-[60px] flex items-center justify-between relative">
           <Link href="/" className="flex items-center gap-1.5">
             <Image src="/logo.svg" alt="" width={112} height={28} unoptimized priority className="h-7 w-auto" />
-            <span className="text-[#191918] text-base font-semibold tracking-tight">Verora</span>
+            <span className="text-dark text-base font-semibold tracking-tight">Verora</span>
           </Link>
 
           <div className="hidden lg:flex items-center gap-7 absolute left-1/2 -translate-x-1/2">
@@ -256,8 +256,8 @@ export function PageLayout({ children }: { children: React.ReactNode }) {
                 aria-current={isActive(item.href) ? 'page' : undefined}
                 className={`text-sm tracking-[0.02em] transition-colors py-2 ${
                   isActive(item.href)
-                    ? 'text-[#191918]'
-                    : 'text-[#6a6a65] hover:text-[#191918]'
+                    ? 'text-dark'
+                    : 'text-muted-dark hover:text-dark'
                 }`}
               >
                 {item.label}
@@ -273,7 +273,7 @@ export function PageLayout({ children }: { children: React.ReactNode }) {
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
-            className="lg:hidden p-2 text-[#191918]"
+            className="lg:hidden p-2 text-dark"
           >
             {/* Both icons stay mounted so the hamburger and close icons crossfade with a rotation */}
             <span className="relative block w-5 h-5" aria-hidden="true">
@@ -297,7 +297,7 @@ export function PageLayout({ children }: { children: React.ReactNode }) {
       {/* Mobile Menu: kept mounted so the close transition can play; inert while hidden */}
       <div
         className={cn(
-          'fixed inset-0 z-40 bg-[#fffef2] pt-[60px] lg:hidden transition-[opacity,translate,visibility] duration-200 ease-out motion-reduce:transition-none',
+          'fixed inset-0 z-40 bg-cream pt-[60px] lg:hidden transition-[opacity,translate,visibility] duration-200 ease-out motion-reduce:transition-none',
           menuOpen ? 'visible opacity-100 translate-y-0' : 'invisible pointer-events-none opacity-0 -translate-y-2',
         )}
         inert={!menuOpen}
@@ -310,7 +310,7 @@ export function PageLayout({ children }: { children: React.ReactNode }) {
               href={item.href}
               aria-current={isActive(item.href) ? 'page' : undefined}
               onClick={() => setMenuOpen(false)}
-              className="text-[#191918] text-lg tracking-wide"
+              className="text-dark text-lg tracking-wide"
             >
               {item.label}
             </Link>
@@ -323,7 +323,7 @@ export function PageLayout({ children }: { children: React.ReactNode }) {
       <main className="pt-[60px]">{children}</main>
 
       {/* Footer */}
-      <footer className="bg-[#fffef2] border-t border-[#f0efe6]">
+      <footer className="bg-cream border-t border-light-btn">
         <div className="max-w-[1200px] mx-auto px-5 lg:px-10">
           {/* Studio brand on the left two fifths; the link columns share the rest evenly. */}
           <div className="grid gap-12 py-16 lg:grid-cols-5">
@@ -332,17 +332,17 @@ export function PageLayout({ children }: { children: React.ReactNode }) {
                 {/* The logo file is white, so it is used as a mask and painted in the site's text color */}
                 <span
                   aria-hidden="true"
-                  className="block h-14 aspect-[1986/792] bg-[#191918] mask-[url(/pzzaworks-logo.svg)] mask-contain mask-no-repeat mask-center"
+                  className="block h-14 aspect-[1986/792] bg-dark mask-[url(/pzzaworks-logo.svg)] mask-contain mask-no-repeat mask-center"
                 />
               </a>
-              <p className="mt-4 text-[15px] leading-6 text-[#6a6a65]">The oracle layer for onchain AI.</p>
-              <p className="mt-2 text-[13px] text-[#76766f]">
+              <p className="mt-4 text-[15px] leading-6 text-muted-dark">The oracle layer for onchain AI.</p>
+              <p className="mt-2 text-[13px] text-muted">
                 &copy; {footerYear}{' '}
-                <a href={siteConfig.links.studio} target="_blank" rel="noreferrer" className="hover:text-[#191918] transition-colors">
+                <a href={siteConfig.links.studio} target="_blank" rel="noreferrer" className="hover:text-dark transition-colors">
                   pzza.works
                 </a>
                 {' · Built by '}
-                <a href={siteConfig.links.maker} target="_blank" rel="noreferrer" className="hover:text-[#191918] transition-colors">
+                <a href={siteConfig.links.maker} target="_blank" rel="noreferrer" className="hover:text-dark transition-colors">
                   {siteConfig.makerName}
                 </a>
               </p>
@@ -350,7 +350,7 @@ export function PageLayout({ children }: { children: React.ReactNode }) {
             <div className="grid grid-cols-2 gap-x-16 gap-y-10 lg:col-span-3">
               {footerColumns.map((column) => (
                 <div key={column.title} className="flex flex-col gap-3">
-                  <h3 className="text-sm font-medium tracking-[0.02em] text-[#191918]">{column.title}</h3>
+                  <h3 className="text-sm font-medium tracking-[0.02em] text-dark">{column.title}</h3>
                   <ul className="flex flex-col gap-2">
                     {column.links.map((link) => (
                       <li key={link.label}>
@@ -359,14 +359,14 @@ export function PageLayout({ children }: { children: React.ReactNode }) {
                             href={link.href}
                             target="_blank"
                             rel="noreferrer"
-                            className="text-sm tracking-[0.02em] text-[#6a6a65] hover:text-[#191918] transition-colors"
+                            className="text-sm tracking-[0.02em] text-muted-dark hover:text-dark transition-colors"
                           >
                             {link.label}
                           </a>
                         ) : (
                           <Link
                             href={link.href}
-                            className="text-sm tracking-[0.02em] text-[#6a6a65] hover:text-[#191918] transition-colors"
+                            className="text-sm tracking-[0.02em] text-muted-dark hover:text-dark transition-colors"
                           >
                             {link.label}
                           </Link>
