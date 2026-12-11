@@ -40,15 +40,15 @@ test.describe('Documentation', () => {
 
     test('should display the docs title and Verora intro', async ({ page }) => {
       await expect(page.getByRole('heading', { level: 1, name: 'Overview' })).toBeVisible();
-      await expect(page.getByText(/decentralized ai agent oracle protocol/i).first()).toBeVisible();
+      await expect(page.getByText(/a decentralized ai oracle network/i).first()).toBeVisible();
     });
 
     test('should show "no API keys needed" messaging', async ({ page }) => {
       await expect(page.getByText(/no api keys/i).first()).toBeVisible();
     });
 
-    test('should show on-chain first info cards', async ({ page }) => {
-      await expect(page.getByText(/on-chain first/i)).toBeVisible();
+    test('should show onchain first info cards', async ({ page }) => {
+      await expect(page.getByText(/onchain first/i)).toBeVisible();
       await expect(page.getByText(/end-to-end encryption/i).first()).toBeVisible();
     });
 

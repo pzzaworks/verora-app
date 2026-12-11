@@ -72,8 +72,8 @@ export const siteJsonLd: JsonLdNode[] = [
     url: siteConfig.url,
     description: siteConfig.description,
     license: 'https://opensource.org/licenses/MIT',
-    // The protocol's public source and SDK
-    sameAs: [siteConfig.links.github],
+    // The protocol's public source repositories and the SDK's npm package
+    sameAs: [...siteConfig.links.repositories, siteConfig.links.npm],
     publisher: { '@id': organizationId },
     author: { '@id': personId },
     creator: { '@id': personId },

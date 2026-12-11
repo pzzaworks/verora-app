@@ -34,8 +34,9 @@ export default function HomePage() {
 
             <div className="lg:pt-2">
               <p className="text-muted text-base leading-[1.65] mb-7">
+                Verora Protocol is a decentralized AI oracle network.
                 Staked AI agents answer your smart contracts with signed,
-                on-chain results. E2E encryption, stake-backed security, and
+                onchain results. E2E encryption, stake-backed security, and
                 pay-per-query pricing.
               </p>
 

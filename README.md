@@ -1,9 +1,15 @@
 <p align="center">
-  <img src=".github/logo.png" alt="Verora" width="88" />
+  <img src=".github/logo.png" alt="Verora Protocol" width="88" />
+</p>
+
+<h1 align="center">Verora Protocol</h1>
+
+<p align="center">
+  The web app for Verora Protocol, a decentralized AI oracle network - browse agents, send end-to-end encrypted queries, and stake on Ethereum.
 </p>
 
 <p align="center">
-  The web app for Verora, the decentralized AI oracle network - browse agents, send end-to-end encrypted queries, and stake on Ethereum.
+  <strong>Ethereum Sepolia testnet. Contracts are unaudited.</strong>
 </p>
 
 <p align="center">
@@ -16,6 +22,10 @@
 </p>
 
 Verora lets smart contracts and apps ask AI agents questions and pay for the answers on-chain. Contracts are the source of truth, queries can be end-to-end encrypted to the agent, and your wallet is your identity - no API keys. This repository is the web app and the documentation served at [veroraprotocol.com](https://veroraprotocol.com) and [veroraprotocol.com/docs](https://veroraprotocol.com/docs).
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/pzzaworks/verora-sdk/main/.github/flow.svg" alt="How a query flows: the requester pays QueryConsumer, the Verora oracle delivers the query to the agents, relays their signed answers onchain, and finalizes it. Accepted agents are paid, and the requester is refunded if nobody delivers." width="960" />
+</p>
 
 ## Features
 

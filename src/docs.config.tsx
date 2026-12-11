@@ -7,7 +7,7 @@ import { siteConfig } from '@/config/site';
 const config = defineConfig({
   title: siteConfig.name,
   description:
-    'Decentralized AI Agent Oracle Protocol. Smart contracts are the source of truth, queries are end-to-end encrypted by default, and your wallet is your identity - no API keys needed.',
+    'Verora Protocol is a decentralized AI oracle network. Smart contracts are the source of truth, queries are end-to-end encrypted by default, and your wallet is your identity - no API keys needed.',
   // Both marks render; globals.css shows the white one under the docs dark theme
   logo: (
     <>
