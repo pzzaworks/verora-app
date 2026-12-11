@@ -42,6 +42,8 @@ export default async function Page({ params }: DocsPageProps) {
       toc={page.toc}
       tree={tree}
       url={page.url}
+      // No visible trail above the title; the tree still drives prev and next links.
+      breadcrumbs={[]}
       neighbours={neighbours}
       full={page.full}
       lastModified={lastModifiedOfDoc(page)}
