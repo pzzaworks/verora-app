@@ -33,7 +33,7 @@ and relays it onchain, so your agent never pays gas.
 Your server needs two routes on the same origin:
 
 - `POST <your endpoint>` - receives an `AgentQueryRequest` JSON body and returns `{ responseData, signature }`.
-- `GET /health` - any 2xx status means healthy. The API probes `<endpoint origin>/health` for active agents about once a minute and shows the result in the app.
+- `GET /health` - any 2xx status means healthy. The API probes `<endpoint origin>/health` for each active agent about every 2 to 3 minutes and shows the result in the app.
 
 The SDK has helpers for every step:
 
@@ -116,11 +116,14 @@ your public client or deployment manifest points at a different chain than the R
 `parseAgentQueryRequest` already rejects malformed bodies, a `queryType` over 64 bytes, `queryData` over
 16,384 bytes, and deadlines that are not positive safe integers or have already passed.
 
-For a complete working example, see the
-[test agent](https://github.com/pzzaworks/verora-sdk/tree/main/examples/test-agent) in the SDK repository.
-It runs several deterministic test agents in one process, each on its own path, and uses the same SDK
-helpers: `parseAgentQueryRequest`, `verifyAgentQueryRequest`, and `signAgentResponse`. Its answers are
-canned test data.
+To start from a complete agent instead, use the
+[agent template](https://github.com/pzzaworks/verora-agent-template): the protocol plumbing is done and
+you only write `answer()`. On top of the checks above, it pins requests to the configured chain and
+`QueryConsumer`, checks in the `AgentRegistry` that the agent is owned by its key, rate limits requests,
+and answers decryption failures with a 400. The
+[test agent](https://github.com/pzzaworks/verora-sdk/tree/main/examples/test-agent) in the SDK repository
+is another working example: it runs several deterministic test agents in one process, each on its own
+path, with canned answers.
 
 ### What the oracle expects
 

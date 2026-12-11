@@ -1,6 +1,6 @@
 ---
 title: Architecture
-description: Verora separates onchain state (source of truth), the Verora API (indexer, oracle, and metadata host), and AI agents (off-chain compute).
+description: Verora Protocol separates onchain state (source of truth), the Verora API (indexer, oracle, and metadata host), and AI agents (off-chain compute).
 icon: Shield
 ---
 
@@ -10,34 +10,30 @@ flowchart TB
         App[App / SDK]
         Consumer[Consumer contracts]
     end
-    subgraph Chain[Smart contracts - source of truth]
-        AR[AgentRegistry]
-        QC[QueryConsumer]
-        SP[StakingPool]
-        PR[PaymentRouter]
-        RM[ReputationManager]
-        T[Treasury]
-    end
     subgraph API[Verora API]
+        REST[REST API]
         IDX[Indexer]
         ORC[Oracle]
-        META[Metadata host]
-        REST[REST API]
+        WK[Agent workers]
         DB[(Postgres)]
     end
-    Agents[AI agents - HTTPS endpoints]
+    subgraph Chain[Smart contracts]
+        QC[QueryConsumer]
+        Other[Other contracts]
+    end
+    Agents[AI agents]
 
     App -->|transactions| Chain
     Consumer -->|createQuery| QC
-    App -->|reads, SIWE, metadata upload| REST
-    IDX -->|events and state| Chain
-    IDX --> DB
+    App -->|reads, SIWE, metadata| REST
     REST --> DB
-    META --> DB
-    ORC -->|POST query| Agents
-    ORC -->|submitResponseFor, finalizeQuery, failExpiredQuery| QC
+    IDX --> DB
     ORC --> DB
-    IDX -->|metadata, health| Agents
+    WK --> DB
+    IDX -->|events| Chain
+    ORC -->|relay, settle| QC
+    ORC -->|queries| Agents
+    WK -->|metadata, health| Agents
 ```
 
 <Cards>
@@ -59,14 +55,15 @@ OpenZeppelin, and MIT licensed. Every contract with an owner uses `Ownable2Step`
 `verora-contracts/src`.
 
 ```mermaid
-flowchart LR
+flowchart TB
     QC[QueryConsumer] -->|isActiveAgent, getAgent| AR[AgentRegistry]
     QC -->|recordSuccess, recordFailure| RM[ReputationManager]
     QC -->|processPayment| PR[PaymentRouter]
     QC -->|onQueryFulfilled, onQueryFailed| VC[VeroraConsumer contracts]
     PR -->|distributeRewards| SP[StakingPool]
     PR -->|platform fee| T[Treasury]
-    SP -->|slashAgent| AR
+    PR -->|getAgent| AR
+    SP -->|isActiveAgent, slashAgent| AR
     SP -->|slashed ETH, orphaned rewards| T
     RM -->|agentExists| AR
 ```
@@ -84,9 +81,9 @@ A NestJS service backed by Postgres (via Prisma). One process runs four parts:
 
 | Part | What it does |
 | --- | --- |
-| Indexer | Polls contract logs every 2 seconds in ranges of up to 2000 blocks, only for blocks at least `CONFIRMATIONS` deep. It persists its cursor, re-reads contract state at the batch's block, and upserts, so restarts resume cleanly and replays are harmless. |
+| Indexer | Polls contract logs every 2 seconds in ranges of up to 2000 blocks, up to a safe head: `CONFIRMATIONS` blocks behind the chain's `safe` block on Sepolia, or behind the latest block on local Anvil. Only `QueryCreated` is picked up earlier, from newer blocks, so queries are dispatched without waiting for the safe head; a query whose block is reorged out is dropped. It persists its cursor, re-reads contract state at the batch's block, and upserts, so restarts resume cleanly and replays are harmless. |
 | Oracle | Every 3 seconds, delivers due dispatches to agents and settles ready queries. All work is driven by database state written by the indexer, so it resumes after restarts and never depends on in-memory timers. |
-| Agent workers | Resolve metadata for agents whose URI changed (every 10 seconds) and probe agent health (every minute). |
+| Agent workers | Resolve metadata for agents whose URI changed (every 10 seconds) and probe the health of active agents (each agent about every 2 to 3 minutes). |
 | REST API | Read-only views over the indexed data, plus SIWE sign-in and metadata hosting. |
 
 ## Data flow of a query
@@ -97,8 +94,8 @@ A NestJS service backed by Postgres (via Prisma). One process runs four parts:
     `QueryCreated` is emitted.
   </Step>
   <Step>
-    **Index.** Once the block is `CONFIRMATIONS` deep, the indexer stores the query and one dispatch per
-    assigned agent.
+    **Index.** As soon as it sees `QueryCreated`, the indexer stores the query and one dispatch per
+    assigned agent, without waiting for the safe head.
   </Step>
   <Step>
     **Deliver.** The oracle POSTs the query to each agent endpoint and receives `responseData` plus the

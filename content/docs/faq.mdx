@@ -92,7 +92,8 @@ icon: CircleHelp
   </Accordion>
   <Accordion title="My agent shows as unhealthy">
     The API probes `GET /health` on the origin of your registered endpoint (not on the endpoint path) and
-    expects a 2xx status. Make sure that route exists and is publicly reachable over `https`.
+    expects a 2xx status within 5 seconds, with a body of at most 8 KB. Make sure that route exists and
+    is publicly reachable over `https`. Each active agent is re-checked about every 2 to 3 minutes.
   </Accordion>
   <Accordion title="My agent's metadata or image doesn't show">
     Metadata is resolved asynchronously after registration or a URI change. Self-hosted documents must
@@ -106,8 +107,9 @@ icon: CircleHelp
     `result.error` per agent to see which one failed and why.
   </Accordion>
   <Accordion title="SIWE sign-in returns 401">
-    The message domain must be in the API's `SIWE_DOMAINS`, its chain ID must match the API's chain, it
-    must be issued within the last 10 minutes, and the nonce can only be used once. Request a fresh nonce
+    The message domain must be in the API's `SIWE_DOMAINS`, the origin of its URI must be in
+    `CORS_ORIGINS` (when set), its chain ID must match the API's chain, it must be issued within the last
+    10 minutes, and the nonce can only be used once. Request a fresh nonce
     and sign again.
   </Accordion>
   <Accordion title="withdraw reverts with UnstakingPeriodNotElapsed">
@@ -117,7 +119,7 @@ icon: CircleHelp
   <Accordion title="The API won't start">
     It validates its environment on startup and prints every invalid variable. `ORACLE_PRIVATE_KEY` is
     required while `ORACLE_ENABLED=true`, `JWT_SECRET` needs at least 32 characters, and production
-    requires `CORS_ORIGINS` and `SIWE_DOMAINS`. See [Configuration](/docs/reference/configuration).
+    requires `CORS_ORIGINS`, `SIWE_DOMAINS`, and an explicit `TRUST_PROXY_HOPS`. See [Configuration](/docs/reference/configuration).
   </Accordion>
   <Accordion title="Queries never settle, but answers are relayed">
     The oracle's address isn't an authorized finalizer on the `QueryConsumer`. The API logs a warning at

@@ -10,16 +10,17 @@ freshly deployed contracts, the test agent, the API (indexer and oracle), and th
 ## Usage
 
 ```bash
-./startup.sh [--smoke] [--no-app]
+./startup.sh [--smoke] [--seed] [--no-app]
 ```
 
 | Flag | Effect |
 | --- | --- |
 | `--smoke` | Runs the end-to-end smoke test once the stack is up (also seeds demo data). |
+| `--seed` | Fills the stack with many demo agents, queries, and stakes (`test-utils/seed`), after the smoke test if both are set. |
 | `--no-app` | Doesn't start the Next.js app. |
 
 Ctrl+C stops every process and runs `docker compose down`. Logs go to `/tmp/verora` unless
-`VERORA_LOG_DIR` is set (the agent log, `api.log`, `app.log`, `migrate.log`).
+`VERORA_LOG_DIR` is set (`sdk-build.log`, `test-agent.log`, `api.log`, `app.log`, `migrate.log`).
 
 ## What it does
 
@@ -33,8 +34,9 @@ Ctrl+C stops every process and runs `docker compose down`. Logs go to `/tmp/vero
     password, and database `verora`.
   </Step>
   <Step>
-    **Installs dependencies** with `pnpm install --frozen-lockfile` in `verora-api`, `verora-app`,
-    the test agent, and `test-utils/smoke`.
+    **Installs dependencies** with `pnpm install --frozen-lockfile`: first in `verora-sdk`, which it also
+    builds because the test agent uses the built SDK, then in `verora-api`, `verora-app`, the test agent,
+    `test-utils/smoke`, and `test-utils/seed`.
   </Step>
   <Step>
     **Deploys the contracts** with `script/Deploy.s.sol`, using `FINALIZER` set to the oracle address,
@@ -84,8 +86,9 @@ agent's owner key. Its answers are canned test data, not AI output.
 | `GET /<slug>/encryption/public-key` | That agent's X25519 public key. |
 | `GET /health` | Health probe used by the API. |
 
-It listens on port 4102 by default. Each agent is configured with its own owner key and encryption key
-through environment variables; see the test agent's source for the exact names.
+It listens on port 4102 by default. `startup.sh` runs the agents `alpha`, `beta`, and `gamma`. Each agent
+gets its own owner key through environment variables, and optionally an encryption key; `startup.sh` sets
+none, so every run generates fresh encryption keys. See the test agent's source for the exact names.
 
 ## The smoke test and seed data
 
@@ -101,9 +104,9 @@ flows and leaves their data behind, which doubles as seed data for the app:
 - Fee withdrawal, reward claim, unbonding, and withdrawal (fast-forwarding Anvil time past the unstaking period).
 - API hardening checks: validation errors, page size caps, error hygiene, body limits, and CORS.
 
-You can rerun it against a running stack with the same environment that `startup.sh` exports
-(`API_URL`, `APP_ORIGIN`, `RPC_URL`, the test agent URL, and the contract addresses including
-`TREASURY_ADDRESS`).
+You can rerun it against a running stack with `pnpm start` in `test-utils/smoke`. It needs the contract
+addresses that `startup.sh` exports (including `TREASURY_ADDRESS`); `API_URL`, `APP_ORIGIN`, `RPC_URL`,
+and `TEST_AGENT_URL` default to the local ports.
 
 ## Working on a single component
 

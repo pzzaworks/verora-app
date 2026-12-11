@@ -4,7 +4,7 @@ description: Query escrow and lifecycle. Creation, signed responses, settlement,
 ---
 
 `QueryConsumer` holds query payments in escrow until a query is finalized, expired, or cancelled.
-Inherits `Ownable2Step`, `Pausable`, `ReentrancyGuard`, and `EIP712("Verora QueryConsumer", "1")`.
+Inherits `Ownable2Step`, `Pausable`, and `ReentrancyGuard`, and verifies response signatures in its own EIP-712 domain `("Verora QueryConsumer", "1")`, exposed through ERC-5267 `eip712Domain()`.
 
 ```solidity
 constructor(
@@ -121,7 +121,7 @@ settlement stands.
 ### Response signatures
 
 ```solidity
-digest = _hashTypedDataV4(keccak256(abi.encode(
+digest = MessageHashUtils.toTypedDataHash(_domainSeparatorV4(), keccak256(abi.encode(
     RESPONSE_TYPEHASH,
     queryId,
     agentId,
@@ -146,6 +146,7 @@ The domain is `{ name: "Verora QueryConsumer", version: "1", chainId, verifyingC
 | `getPendingQueryCount(bytes32 agentId)` | Number of open queries assigned to the agent. |
 | `getPendingRefund(address requester)` | Credited refund amount. |
 | `responseDigest(bytes32 queryId, bytes32 agentId, bytes responseData)` | EIP-712 digest to sign. Reverts with `QueryNotFound`. |
+| `eip712Domain()` | The ERC-5267 description of the signing domain. |
 | `minQueryDuration()` | Shortest allowed query window, in seconds. |
 | `callbackGasLimit()`, `minPaymentPerAgent()` | Current settings. |
 | `authorizedFinalizers(address)` | Whether an address may finalize. |

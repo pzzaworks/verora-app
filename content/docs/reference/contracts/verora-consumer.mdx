@@ -42,6 +42,6 @@ constructor(address queryConsumer_)
 - `_requestQuery` forwards the **whole** `msg.value` of the current call, so call it from a `payable` function and don't spend part of `msg.value` elsewhere in the same call.
 - `onQueryFulfilled` receives an empty `result` for `encrypted` queries and for queries closed by permissionless expiry after the finalizer grace period.
 - `onQueryFailed` runs when a query expires without any answer or the finalizer rejects every response. The refund is sent before the callback, so you can account for it inside `_onQueryFailed`. Cancelling with `_cancelRequest` refunds without a callback.
-- The callback runs with a gas cap (500,000 by default). If it reverts, the query still settles and the callback is not retried.
-- Refunds are pushed with a 30,000 gas cap, which the empty `receive()` easily fits. If you override `receive()` with heavier logic and the push fails, the refund is credited instead: claim it by calling `queryConsumer.withdrawRefund()` from your contract.
+- The callback runs with a gas cap (500,000 by default). If it reverts, the query still settles and the callback is not retried. The revert also undoes clearing the pending flag, so that request ID stays in `_pendingRequests`.
+- Refunds are pushed with a 30,000 gas cap, which the empty `receive()` easily fits (it is not `virtual`, so it can't be overridden). If a push still fails, the refund is credited instead: claim it by calling `queryConsumer.withdrawRefund()` from your contract.
 - ETH accumulates in your contract from refunds. Add a withdrawal function, as the `VeroraAISentiment` example does with `withdraw(address payable recipient, uint256 amount)`.

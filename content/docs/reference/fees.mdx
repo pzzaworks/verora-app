@@ -4,7 +4,7 @@ description: Where every wei of a query payment goes, the minimums and bounds th
 icon: Wallet
 ---
 
-Verora has no protocol token. Queries are paid in native ETH, agents and stakers are paid in ETH, and the
+Verora Protocol has no token. Queries are paid in native ETH, agents and stakers are paid in ETH, and the
 platform fee goes to the `Treasury`. Gas for relaying answers and settling queries is paid by the oracle.
 
 ## Who pays what
@@ -44,7 +44,9 @@ A query pays 0.01 ETH to two agents and both answer, with the default split:
 | Stakers of that agent (10%) | 0.0005 ETH | 0.0005 ETH |
 | Treasury (10%) | 0.0005 ETH | 0.0005 ETH |
 
-If only Agent A answers, it receives the whole 0.01 ETH share and Agent B gets a recorded failure.
+If only Agent A answers, its share is the whole 0.01 ETH and Agent B gets nothing. Agent B also gets a
+recorded failure if the query settles after its deadline; if the oracle settles early because B's
+delivery already failed, B stays neutral.
 
 ## Minimums and bounds
 

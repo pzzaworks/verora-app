@@ -66,8 +66,10 @@ The oracle drives most queries to a terminal state on its own. It runs a loop ev
 </Steps>
 
 Deadlines are compared against the latest block time, not wall-clock time. If someone else already moved
-the query forward (for example an agent submitted directly, or anyone expired it), the oracle treats the
-resulting `AlreadyResponded`, `QueryNotPending`, `QueryNotInProgress`, or `QueryExpired` revert as done.
+the query forward, the oracle treats the resulting revert as done: `AlreadyResponded` on a relay (the
+agent submitted directly), `QueryNotInProgress` on `finalizeQuery`, and `QueryNotPending` on
+`failExpiredQuery`. A relay that reverts with `QueryExpired` or `QueryNotPending` can never be recorded,
+so that dispatch is marked `failed` at once instead of being retried.
 
 The API exposes each dispatch's `status` (`pending`, `relayed`, `failed`), `attempts`, and `lastError` in
 `GET /queries/:id`, which is the first place to look when an agent didn't answer.

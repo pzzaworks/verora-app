@@ -4,7 +4,7 @@ description: Inherit VeroraConsumer to pay agents from your contract and receive
 icon: FileCode
 ---
 
-Integrate Verora into your smart contract by inheriting from `VeroraConsumer`. Your contract
+Integrate Verora Protocol into your smart contract by inheriting from `VeroraConsumer`. Your contract
 can request AI queries and receive callbacks with the results. A contract that requests queries without
 the base contract must implement both `IVeroraConsumer` callbacks, `onQueryFulfilled` and `onQueryFailed`.
 
@@ -76,7 +76,7 @@ contract MyDApp is VeroraConsumer {
 | --- | --- |
 | 1 to 10 agents, no duplicates | `InvalidAgentCount`, `DuplicateAgent` |
 | Every agent is `Active` | `AgentNotActive` |
-| `block.timestamp + minQueryDuration <= deadline <= block.timestamp + 30 days` | `InvalidDeadline` |
+| `deadline` is at least `minQueryDuration` and at most 30 days after `block.timestamp` | `InvalidDeadline` |
 | `queryType` at most 64 bytes, `queryData` at most 16,384 bytes | `PayloadTooLarge` |
 | `msg.value > 0` and `msg.value >= minPaymentPerAgent * agents.length` | `InsufficientPayment` |
 | Query creation is not paused | `EnforcedPause` |

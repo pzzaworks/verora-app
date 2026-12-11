@@ -17,7 +17,7 @@ When `SWAGGER_ENABLED=true`, interactive OpenAPI docs are served at `/api/docs`.
 | --- | --- |
 | Format | JSON in and out. Amounts in wei are decimal strings, timestamps are ISO 8601 strings unless noted. |
 | IDs | Agent and query IDs are `0x`-prefixed 32-byte hex, addresses `0x`-prefixed 20-byte hex. They are normalized to lowercase. Malformed IDs return 400. |
-| Pagination | `page` (1 to 10,000, default 1) and `limit` (1 to 100, default 20). Responses are `{ data, page, limit, total }`. |
+| Pagination | `page` (1 to 1,000, default 1) and `limit` (1 to 100, default 20). Responses are `{ data, page, limit, total }`. |
 | Validation | Unknown query or body fields are rejected with 400. |
 | Authentication | Only `POST /metadata` requires a session: `Authorization: Bearer <token>`. |
 | Rate limits | 120 requests per minute per client by default, stricter where noted. `/` and `/health` are not limited. |
@@ -38,13 +38,14 @@ When `SWAGGER_ENABLED=true`, interactive OpenAPI docs are served at `/api/docs`.
   "checks": {
     "database": true,
     "rpc": true,
-    "indexer": { "lastIndexedBlock": "1234", "safeHead": "1234", "lagBlocks": 0, "lastError": null }
+    "indexer": { "enabled": true, "lastIndexedBlock": "1234", "safeHead": "1234", "lagBlocks": 0, "lastErrorKind": null }
   }
 }
 ```
 
-`status` is `unhealthy` if the database or RPC is down, `degraded` if the indexer is more than 100 blocks
-behind, hasn't reported yet, or its last run failed, and `healthy` otherwise.
+`status` is `unhealthy` if the database or RPC is down, `degraded` if the indexer is enabled and is more
+than 100 blocks behind, hasn't reported yet, or its last run failed, and `healthy` otherwise.
+`lastErrorKind` is the class name of the last indexing error, not its message.
 
 ## Authentication
 
@@ -56,7 +57,8 @@ verified through the chain client, which also supports smart contract wallets (E
 | `GET` | `/auth/nonce` | 20 per minute | Returns `{ "nonce": string }`, valid for 10 minutes. |
 | `POST` | `/auth/verify` | 10 per minute | Body `{ "message": string, "signature": "0x..." }`. Returns `{ "token", "address", "expiresIn" }`. |
 
-The message is rejected (401) unless its domain is in `SIWE_DOMAINS` (when configured), its chain ID
+The message is rejected (401) unless its domain is in `SIWE_DOMAINS` (when configured), the origin of its
+URI is in `CORS_ORIGINS` (when configured), its chain ID
 matches the API's chain, it was issued within the last 10 minutes, it isn't expired or not yet valid,
 the nonce is unused, and the signature is valid. Sessions last one hour (`expiresIn: 3600`).
 
@@ -83,6 +85,10 @@ Image types are detected from the file's magic bytes, not the data URL's declare
 formats are rejected. Documents and images are content-addressed by SHA-256, so uploading the same
 content twice returns the same URI. The returned `uri` is `<PUBLIC_BASE_URL>/metadata/<id>`, and images
 are referenced as `<PUBLIC_BASE_URL>/assets/<id>`.
+
+Each wallet can store at most 50 documents and 10 MB of images; an upload over that quota returns 403.
+Content someone already stored doesn't count. Documents and images that no agent references are removed
+once they are more than 24 hours old, which frees the quota.
 
 ## Agents
 
@@ -214,4 +220,4 @@ Every error has the same shape:
 
 `message` is a string, or an array of validation messages. Only messages written for clients are
 exposed; anything unexpected is logged server-side and returned as a generic 500. Common statuses: 400
-(validation), 401 (auth), 404 (not found), 413 (body too large), 429 (rate limited), 503 (unhealthy).
+(validation), 401 (auth), 403 (metadata quota), 404 (not found), 413 (body too large), 429 (rate limited), 503 (unhealthy).

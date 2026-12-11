@@ -42,9 +42,9 @@ icon: ShieldCheck
 - **Reputation can't be farmed cheaply.** Every query lasts at least `minQueryDuration`, so agents always get a fair window. Successes only come from responses the finalizer accepted, never when the requester owns the agent, and never from permissionless expiry. Non-responders only get a failure after the deadline and only if the window was at least `minQueryDuration`.
 - **Bounded fee split.** Platform fee at most 20%, staker fee at most 30%, agent fee at least 50%.
 - **Bounded loops and payloads.** At most 10 agents per query, 16 KB payloads, 32 capabilities, 20 unbonding requests per position; reward distribution and slashing are O(1).
-- **Pull payments and refund fallbacks.** Agent fees are withdrawn by owners; refunds are pushed with a 30,000 gas cap, and failed refund and treasury pushes are credited (claimable with `withdrawRefund()`) instead of reverting settlement.
+- **Pull payments and refund fallbacks.** Agent fees are withdrawn by owners; refunds are pushed with a 30,000 gas cap, and a failed refund push is credited (claimable with `withdrawRefund()`) and a failed treasury push is held in the `PaymentRouter` (sent on with `flushTreasuryFees()`) instead of reverting settlement.
 - **Callback isolation.** Consumer callbacks (`onQueryFulfilled`, `onQueryFailed`) run with a gas cap, their reverts are caught and only 256 bytes of revert data are copied, and settlement reverts if there isn't enough gas left to run the callback, so a caller can't starve it.
-- **Reentrancy guards** on the public entry points that move ETH, and **two-step ownership** (`Ownable2Step`) on every contract.
+- **Reentrancy guards** on the entry points that move ETH (apart from the owner-only `Treasury.emergencyWithdraw`), and **two-step ownership** (`Ownable2Step`) on every contract.
 - **Signature replay protection.** The EIP-712 domain binds signatures to the chain and the `QueryConsumer`, the `Response` struct binds them to the query ID, agent ID, and the hashes of the stored `queryType` and `queryData`, and each agent can answer a query once.
 
 ## Oracle and API protections
@@ -54,9 +54,9 @@ icon: ShieldCheck
 - **Least-privilege oracle key.** The oracle key only needs gas and the finalizer role; it must not be the contract owner.
 - **Sanitized metadata.** Only known fields are kept; URLs must be `https` (or the API's own origin), so the app never renders `javascript:` or `data:` links.
 - **Safe image hosting.** Images are accepted only as PNG, JPEG, GIF, or WebP, verified by magic bytes (no SVG), and served with a sandboxing content security policy.
-- **SIWE sessions.** Single-use nonces stored in the database, domain and chain checks, 10-minute message freshness, and one-hour sessions. Smart contract wallets are supported.
+- **SIWE sessions.** Single-use nonces stored in the database; checks on the message's domain, URI origin, and chain; 10-minute message freshness; and one-hour sessions. Smart contract wallets are supported.
 - **Hardened HTTP.** Strict validation (unknown fields rejected), rate limiting, an origin allowlist for CORS, body size limits, Helmet headers, and error responses that never expose internals.
-- **Production guardrails.** The API refuses to start in production with private agent endpoints allowed or without CORS and SIWE allowlists.
+- **Production guardrails.** The API refuses to start in production with private agent endpoints allowed, without CORS and SIWE allowlists, or without an explicit `TRUST_PROXY_HOPS`.
 
 ## Encryption
 

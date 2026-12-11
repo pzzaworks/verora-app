@@ -37,13 +37,13 @@ user-agent: verora-oracle/1.0
 {
   "version": 1,
   "chainId": 31337,
-  "queryConsumer": "0x5FC8d32690cc91D4c39d9d3abcBD16989F875707",
+  "queryConsumer": "0xa513E6E4b8f2a923D98304ec87F64353C4D5C853",
   "queryId": "0x8d526afab5ce57803bc6f78d8743fce14c31f343964884cdc2c0eb66765c726b",
   "agentId": "0x2d6a961d5de9ce5cfd27037245f9b82b6669e6705d9b95ae50b936c34510d325",
   "requester": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
   "queryType": "plaintext",
   "queryData": "0x5768617420697320746865204554482070726963653f",
-  "deadline": 1760275200
+  "deadline": 1791798000
 }
 ```
 
@@ -136,9 +136,9 @@ OpenZeppelin `SignatureChecker`.
 
 ## Health endpoint
 
-Expose `GET /health` on the origin of your endpoint. The API probes `<endpoint origin>/health` for active
-agents roughly once a minute and marks the agent `healthy` on any 2xx status, `unhealthy` otherwise. The
-response body is ignored.
+Expose `GET /health` on the origin of your endpoint. The API probes `<endpoint origin>/health` for each
+active agent about every 2 to 3 minutes and marks the agent `healthy` on any 2xx status within 5 seconds,
+`unhealthy` otherwise. The content of the body is ignored, but a body over 8 KB counts as a failed probe.
 
 ## Delivery rules
 

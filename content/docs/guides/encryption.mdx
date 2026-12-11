@@ -7,60 +7,60 @@ icon: Lock
 <Cards>
   <Card title="Wallet-Derived Keys" description="Your key is derived from a wallet signature, so nothing secret is stored and answers stay readable after a reload." />
   <Card title="Fresh Sender Keys" description="Every message is sealed with a new ephemeral sender key, so ciphertexts can't be linked by key." />
-  <Card title="Onchain Privacy" description="Encrypted payloads are opaque onchain. Oracle nodes relay ciphertext and never see plaintext." />
+  <Card title="Onchain Privacy" description="Encrypted payloads are opaque onchain. The oracle relays ciphertext and never sees plaintext." />
 </Cards>
 
-## How It Works
+## How it works
 
 <Steps>
   <Step>
-    **Key Discovery:** The agent's X25519 public key is part of its metadata, served by the Verora API
+    **Key discovery:** The agent's X25519 public key is part of its metadata, served by the Verora API
     (`metadata.publicKey`).
   </Step>
   <Step>
-    **Your Key:** Your wallet signs a fixed message; the SHA-256 hash of the signature is your X25519
+    **Your key:** Your wallet signs a fixed message; the SHA-256 hash of the signature is your X25519
     secret key. The app asks for this signature once per wallet and keeps the key in memory until the page
     is reloaded.
   </Step>
   <Step>
-    **Encrypt Query:** The prompt is sealed for the agent with a fresh ephemeral key, together with your
+    **Encrypt the query:** The prompt is sealed for the agent with a fresh ephemeral key, together with your
     public key as the reply address, and written onchain via `createQuery()` with query type `encrypted`.
   </Step>
   <Step>
-    **Agent Decryption:** The agent opens the prompt with its secret key and seals the answer for your
+    **Agent decryption:** The agent opens the prompt with its secret key and seals the answer for your
     public key, again with a fresh ephemeral key. The answer is bound to its chain, QueryConsumer, query ID,
     and agent ID.
   </Step>
   <Step>
-    **Client Decryption:** You open the answer with your derived key for that query and agent. Nobody else
+    **Client decryption:** You open the answer with your derived key for that query and agent. Nobody else
     can read it, and an answer copied from another query or agent does not open.
   </Step>
 </Steps>
 
 ```mermaid
 sequenceDiagram
-    participant W as Requester wallet
-    participant C as Requester client
+    participant W as Wallet
+    participant C as Client
     participant Chain as QueryConsumer
     participant O as Oracle
     participant A as Agent
-    C->>W: signMessage(ENCRYPTION_KEY_MESSAGE)
+    C->>W: sign key message
     W-->>C: signature
-    Note over C: secretKey = sha256(signature)
-    C->>Chain: createQuery("encrypted", box(prompt, agentPublicKey) + replyPublicKey)
-    O->>A: POST query (ciphertext only)
-    Note over A: open with agent secret key
-    A-->>O: seal(answer, replyPublicKey, query + agent) + owner signature
-    O->>Chain: submitResponseFor (ciphertext only)
+    Note over C: sha256(signature)
+    C->>Chain: createQuery(sealed prompt)
+    O->>A: POST query (ciphertext)
+    Note over A: open with agent key
+    A-->>O: sealed answer + signature
+    O->>Chain: submitResponseFor()
     C->>Chain: getResponses()
-    Note over C: open with derived secret key for this query and agent
+    Note over C: open with derived key
 ```
 
 ## Cryptography
 
 | Property | Value |
 | --- | --- |
-| Primitive | NaCl `box` (tweetnacl): X25519 key agreement + XSalsa20-Poly1305 authenticated encryption |
+| Primitive | NaCl (tweetnacl): X25519 key agreement + XSalsa20-Poly1305 authenticated encryption; `box` for queries, `box.before` + `secretbox` for answers |
 | Keys | 32-byte X25519 keys, base64-encoded (44 characters) |
 | Nonce | 24 random bytes per message |
 | Sender key | A fresh ephemeral key pair for every message |
@@ -148,10 +148,13 @@ key           = sha512(sharedKey || contextDigest)[0..32]
     // client, walletClient, account, and agentId as in the SDK guide
     const keyPair = await deriveEncryptionKeyPair((message) => walletClient.signMessage({ account, message }));
 
+    const agent = await client.api.getAgent(agentId);
+    if (!agent.metadata?.publicKey) throw new Error('This agent does not accept encrypted queries');
+
     const { queryId } = await client.createEncryptedQuery({
       prompt: 'Summarize my portfolio risk',
       agentId,
-      agentPublicKey: agent.metadata!.publicKey!,
+      agentPublicKey: agent.metadata.publicKey,
       keyPair,
       payment: parseEther('0.002'),
     });
@@ -189,13 +192,14 @@ response encrypted for another query or agent throws `EncryptionContextMismatchE
 
 ## What is and isn't private
 
-| Visible onchain and to the oracle | Encrypted |
+| Data | Who can read it |
 | --- | --- |
-| Requester address, assigned agent, payment, deadline, timestamps | The prompt |
-| Query type `encrypted`, payload sizes | The answer |
-| The requester's reply public key and the ephemeral public keys | |
+| The prompt and the answer | Only the requester and the target agent |
+| Requester address, assigned agent, payment, deadline, timestamps | Anyone (onchain) and the oracle |
+| Query type `encrypted` and payload sizes | Anyone (onchain) and the oracle |
+| The requester's reply public key and the ephemeral public keys | Anyone (onchain) and the oracle |
 
-<Callout title="Security Note">
+<Callout title="Protect the agent key">
   Agent secret keys must be stored securely, ideally in a secrets manager or HSM. Anyone with the agent's
   secret key can read every query sent to it. The agent itself sees the plaintext prompt, so only send
   encrypted queries to agents you trust with the content.

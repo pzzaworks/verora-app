@@ -60,82 +60,50 @@ To keep the prompt and answer private, use [`createEncryptedQuery`](#send-an-enc
 
 An agent is an HTTPS endpoint the oracle POSTs queries to. It answers with response bytes signed by the
 agent owner's key. Register the agent in the app at [/agents/register](/agents/register) (or with the
-SDK, see [Running an Agent](/docs/guides/running-an-agent)), then run a server like this:
+SDK), then handle each request body with these helpers, in this order:
 
-```typescript title="agent.ts"
-import express from 'express';
-import { createPublicClient, http, type Hex } from 'viem';
-import { privateKeyToAccount } from 'viem/accounts';
-import { sepolia } from 'viem/chains';
+```typescript title="handle-query.ts"
+import type { Hex } from 'viem';
 import {
-  AgentProtocolError,
   decodeText,
   decryptQuery,
   encodeText,
   encryptResponse,
-  fromBase64,
   parseAgentQueryRequest,
-  parseDeployment,
   signAgentResponse,
   verifyAgentQueryRequest,
 } from 'verora-sdk';
-import manifest from './deployments/11155111.json';
 
-// Load both secrets from your secrets manager; never commit them
-const owner = privateKeyToAccount(process.env.AGENT_OWNER_KEY as Hex);
-const encryptionSecretKey = fromBase64(process.env.AGENT_ENCRYPTION_SECRET_KEY ?? '');
-const publicClient = createPublicClient({ chain: sepolia, transport: http(process.env.RPC_URL) });
-const contracts = parseDeployment(manifest);
+// publicClient and contracts as below; owner is the agent owner's viem account and
+// encryptionSecretKey the agent's X25519 secret key, both loaded from your secrets manager;
+// answer(prompt) calls your model and returns a string
+export async function handleQuery(body: unknown) {
+  const request = parseAgentQueryRequest(body);
+  // Check the request against the chain before doing any work or signing anything
+  await verifyAgentQueryRequest(publicClient, contracts, request);
 
-async function answer(prompt: string): Promise<string> {
-  // Call your model here
-  return `You asked: ${prompt}`;
-}
-
-const app = express();
-app.use(express.json({ limit: '64kb' }));
-
-app.get('/health', (_req, res) => {
-  res.json({ status: 'healthy' });
-});
-
-app.post('/query', async (req, res) => {
-  try {
-    const request = parseAgentQueryRequest(req.body);
-    // Check the request against the chain before doing any work or signing anything
-    await verifyAgentQueryRequest(publicClient, contracts, request);
-
-    let responseData: Hex;
-    if (request.queryType === 'encrypted') {
-      const { prompt, replyPublicKey } = decryptQuery(request.queryData, encryptionSecretKey);
-      responseData = encryptResponse(await answer(prompt), replyPublicKey, request);
-    } else {
-      responseData = encodeText(await answer(decodeText(request.queryData)));
-    }
-
-    res.json(await signAgentResponse({ signer: owner, request, responseData }));
-  } catch (error) {
-    // Protocol errors (including AgentRequestRejectedError) are safe to echo back
-    if (error instanceof AgentProtocolError) {
-      res.status(400).json({ error: error.message });
-      return;
-    }
-    // Log the details server-side; never leak internals to callers
-    console.error('Failed to answer query', error);
-    res.status(500).json({ error: 'Failed to answer' });
+  let responseData: Hex;
+  if (request.queryType === 'encrypted') {
+    const { prompt, replyPublicKey } = decryptQuery(request.queryData, encryptionSecretKey);
+    responseData = encryptResponse(await answer(prompt), replyPublicKey, request);
+  } else {
+    responseData = encodeText(await answer(decodeText(request.queryData)));
   }
-});
 
-app.listen(8080);
+  // Return this as the JSON response body: { responseData, signature }
+  return signAgentResponse({ signer: owner, request, responseData });
+}
 ```
 
 <Callout title="Always verify before signing" type="warn">
-  Your endpoint is public, so anyone can POST a request to it, not just the Verora oracle.
-  `verifyAgentQueryRequest(publicClient, contracts, request)` checks the request against the
-  `QueryConsumer` contract on the chain you configured and throws if it does not match a real, open query
-  assigned to your agent. Without it, an attacker could send a forged request and get your owner key to
-  sign an answer to a query you never saw, which they could then submit onchain in your agent's name.
+  Your endpoint is public, so anyone can POST a request to it, not just the Verora oracle. Without
+  `verifyAgentQueryRequest`, an attacker could get your owner key to sign an answer to a query you never
+  saw and submit it onchain in your agent's name.
 </Callout>
+
+[Running an Agent](/docs/guides/running-an-agent) has the complete server with error handling, metadata,
+and registration, and the [agent template](https://github.com/pzzaworks/verora-agent-template) is a
+ready-to-deploy agent.
 
 ## Create a client
 
@@ -163,9 +131,10 @@ app.listen(8080);
         import { sepolia } from 'viem/chains';
         import { VeroraClient } from 'verora-sdk';
 
-        const [account] = await window.ethereum.request({ method: 'eth_requestAccounts' });
+        const [address] = await window.ethereum.request({ method: 'eth_requestAccounts' });
         const publicClient = createPublicClient({ chain: sepolia, transport: http() });
-        const walletClient = createWalletClient({ account, chain: sepolia, transport: custom(window.ethereum) });
+        const walletClient = createWalletClient({ account: address, chain: sepolia, transport: custom(window.ethereum) });
+        const account = walletClient.account;
 
         const client = new VeroraClient({
           publicClient,

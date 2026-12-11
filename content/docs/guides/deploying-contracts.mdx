@@ -32,18 +32,25 @@ export FINALIZER=0x...               # oracle signer address (needs gas only)
 export OWNER=0x...                   # optional: multisig that becomes owner (must acceptOwnership)
 
 forge script script/Deploy.s.sol:Deploy \
-  --rpc-url sepolia --account verora-deployer --broadcast --verify
+  --rpc-url sepolia --account verora-deployer --sender <deployer-address> \
+  --broadcast --verify --skip-simulation --slow --gas-estimate-multiplier 110
 ```
 
 `foundry.toml` defines the `sepolia` RPC alias (from `SEPOLIA_RPC_URL`) and Etherscan verification for
 chain 11155111 (from `ETHERSCAN_API_KEY`).
+
+The last three flags matter on Sepolia: `--skip-simulation` takes every gas limit from the node's
+`eth_estimateGas` (local simulation misprices contract creation), `--slow` waits for each transaction
+before estimating the next, and the 110% multiplier keeps the largest deployment (`QueryConsumer`) under
+the per-transaction gas cap.
 
 ## What the script does
 
 <Steps>
   <Step>
     **Deploys** in dependency order: `Treasury`, `AgentRegistry`, `StakingPool`, `ReputationManager`,
-    `PaymentRouter`, `QueryConsumer`. The deployer is the initial owner of each.
+    `PaymentRouter`, `QueryConsumer`. The deployer is the initial owner of each. `QueryConsumer` links the
+    `QueryBook` and `QuerySettlement` libraries, which forge deploys first (and verifies with `--verify`).
   </Step>
   <Step>
     **Wires permissions:**
@@ -58,8 +65,8 @@ chain 11155111 (from `ETHERSCAN_API_KEY`).
     so `OWNER` must call `acceptOwnership()` on each of the six contracts before it controls them.
   </Step>
   <Step>
-    **Writes the manifest** `deployments/<chainId>.json` with `chainId`, `startBlock`, `owner`,
-    `finalizer`, and the six contract addresses, and logs the addresses.
+    **Writes the manifest** `deployments/<chainId>.json` with `version`, `chainId`, `startBlock`,
+    `deployer`, `owner`, `finalizer`, and the six contract addresses, and logs the addresses.
   </Step>
 </Steps>
 

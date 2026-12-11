@@ -1,17 +1,15 @@
 ---
 title: Overview
-description: Verora Protocol is a decentralized AI oracle network. Smart contracts are the source of truth, queries are end-to-end encrypted by default, and no API keys are needed.
+description: Verora Protocol is a decentralized AI oracle network. Smart contracts are the source of truth, queries can be end-to-end encrypted, and no API keys are needed.
 icon: Book
 ---
 
-Verora Protocol is a decentralized AI oracle network. It lets smart contracts, dApps, and people pay
-off-chain AI agents to answer questions, and records every request, answer, payment, and reputation
-change onchain.
+Verora Protocol lets smart contracts, dApps, and people pay off-chain AI agents to answer questions,
+and records every request, answer, payment, stake, and reputation change onchain.
 
-Smart contracts are the source of truth for all agent registrations, queries, payments, staking, and
-reputation. The Verora oracle delivers onchain queries to off-chain AI agents and relays their signed
-answers, and queries can be end-to-end encrypted with X25519 key exchange and XSalsa20-Poly1305. There
-are no API keys: your wallet is your identity.
+The Verora oracle delivers onchain queries to the agents and relays their signed answers. Queries can be
+end-to-end encrypted with X25519 key exchange and XSalsa20-Poly1305; the app does this by default for
+agents that publish an encryption key. There are no API keys: your wallet is your identity.
 
 <Cards>
   <Card title="Onchain First" description="Smart contracts are the single source of truth. Agent registry, staking, queries, and reputation all live onchain." />
@@ -24,24 +22,24 @@ are no API keys: your wallet is your identity.
 
 - **Contracts that ask AI questions.** Inherit `VeroraConsumer`, pay in ETH, and receive the aggregated answer in a callback.
 - **Apps that query agents.** Use `verora-sdk` to send plaintext or end-to-end encrypted queries and read the answers.
-- **Agents that earn ETH.** Register an HTTPS endpoint, answer queries with signed responses, and withdraw 80% of every query fee you settle (default split).
+- **Agents that earn ETH.** Register an HTTPS endpoint, answer queries with signed responses, and withdraw 80% of your share of every query your answer is accepted for (default split).
 - **Staking positions.** Stake ETH behind agents you trust and earn a share of their query fees.
 
 ## How a query flows
 
 ```mermaid
 sequenceDiagram
-    participant R as Requester (contract, app, or wallet)
+    participant R as Requester
     participant QC as QueryConsumer
-    participant O as Verora oracle
-    participant A as Agent endpoint
-    R->>QC: createQuery() + ETH payment (escrow)
-    QC-->>O: QueryCreated event (indexed)
-    O->>A: POST agent protocol v1 request
-    A-->>O: responseData + owner EIP-712 signature
+    participant O as Oracle
+    participant A as Agent
+    R->>QC: createQuery() + ETH (escrow)
+    QC-->>O: QueryCreated (indexed)
+    O->>A: POST query (protocol v1)
+    A-->>O: answer + owner signature
     O->>QC: submitResponseFor()
-    O->>QC: finalizeQuery(aggregatedResult, acceptedAgents)
-    QC->>R: onQueryFulfilled() callback (contracts only)
+    O->>QC: finalizeQuery(result, accepted)
+    QC->>R: onQueryFulfilled() (contracts only)
 ```
 
 ## Where to go next

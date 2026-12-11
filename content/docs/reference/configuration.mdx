@@ -22,28 +22,30 @@ malformed. Copy `verora-api/.env.example` to `.env` to start.
 | `REPUTATION_MANAGER_ADDRESS` | Yes | - | From the deployment manifest. |
 | `PAYMENT_ROUTER_ADDRESS` | Yes | - | From the deployment manifest. |
 | `START_BLOCK` | No | `0` | Deployment block (`startBlock` in the manifest). The indexer starts here on an empty database. |
-| `CONFIRMATIONS` | No | `3` | Blocks to wait before indexing, to stay clear of reorgs (0 to 256). 0 is fine on local Anvil. |
+| `CONFIRMATIONS` | No | `3` | Extra blocks to stay behind the head before indexing, as a reorg margin (0 to 256). The head is the `safe` block on Sepolia and the latest block on local Anvil, where 0 is fine. |
+| `INDEXER_ENABLED` | No | `true` | Runs the chain indexer. Exactly one instance per database should index. |
+| `WORKERS_ENABLED` | No | `true` | Runs the background workers (agent metadata and health, metadata cleanup). One instance per database. |
 | `ORACLE_ENABLED` | No | `true` | Runs the oracle loop. |
 | `ORACLE_PRIVATE_KEY` | When the oracle is enabled | - | Key of the `FINALIZER` address. Only needs gas; never use the contract owner's key. |
 | `JWT_SECRET` | Yes | - | Session signing secret, at least 32 characters (for example `openssl rand -hex 32`). |
 | `PUBLIC_BASE_URL` | Yes | - | Public URL of the API, used to build metadata and asset URLs. |
-| `CORS_ORIGINS` | In production | empty | Comma-separated browser origins allowed by CORS. |
+| `CORS_ORIGINS` | In production | empty | Comma-separated browser origins allowed by CORS. When set, a SIWE message URI must also have one of these origins. |
 | `SIWE_DOMAINS` | In production | empty | Comma-separated `host[:port]` values accepted in SIWE messages. When empty, any domain is accepted. |
 | `SWAGGER_ENABLED` | No | `false` | Serves interactive API docs at `/api/docs`. |
 | `ALLOW_PRIVATE_AGENT_ENDPOINTS` | No | `false` | Development only: lets the oracle and health checks call agents on private or loopback addresses over `http`. Rejected when `NODE_ENV=production`. |
-| `TRUST_PROXY_HOPS` | No | `0` | Number of reverse proxies in front of the API, for correct client IPs in rate limiting (0 to 10). |
+| `TRUST_PROXY_HOPS` | In production | `0` | Number of reverse proxies in front of the API, for correct client IPs in rate limiting (0 to 10). Production requires it to be set explicitly. |
 
 Boolean variables accept `true` or `1`.
 
 <Callout title="Production checks" type="warn">
-  With `NODE_ENV=production` the API also refuses to start when `ALLOW_PRIVATE_AGENT_ENDPOINTS` is true or
-  when `CORS_ORIGINS` or `SIWE_DOMAINS` is empty.
+  With `NODE_ENV=production` the API also refuses to start when `ALLOW_PRIVATE_AGENT_ENDPOINTS` is true,
+  when `CORS_ORIGINS` or `SIWE_DOMAINS` is empty, or when `TRUST_PROXY_HOPS` is not set explicitly.
 </Callout>
 
 ## App
 
-All values are public and inlined at build time. The app refuses to start if a contract address is
-missing or malformed. See `verora-app/.env.example`.
+All values are public and inlined at build time. The app refuses to start if `NEXT_PUBLIC_CHAIN` or a contract address is
+missing or malformed, or if `NEXT_PUBLIC_SITE_URL` is set but is not an absolute URL. See `verora-app/.env.example`.
 
 | Variable | Description |
 | --- | --- |
@@ -51,6 +53,7 @@ missing or malformed. See `verora-app/.env.example`.
 | `NEXT_PUBLIC_RPC_URL` | Comma-separated RPC endpoints, used one at a time and failed over in order when the active one stops answering (no background probing). Defaults to the chain's public RPC. |
 | `NEXT_PUBLIC_API_URL` | Verora API base URL, for example `https://api.veroraprotocol.com`. |
 | `NEXT_PUBLIC_SITE_URL` | Optional public origin of the app, used for canonical URLs, the sitemap, and social cards. Defaults to `https://veroraprotocol.com`. |
+| `NEXT_PUBLIC_RYBBIT_SITE_ID` | Optional analytics site ID (letters, digits, `-`, and `_`). Analytics load only in production builds, through the same-origin proxy at `/api/rybbit`, and stay off while it is empty. |
 | `NEXT_PUBLIC_AGENT_REGISTRY_ADDRESS` | From the deployment manifest. |
 | `NEXT_PUBLIC_QUERY_CONSUMER_ADDRESS` | From the deployment manifest. |
 | `NEXT_PUBLIC_STAKING_POOL_ADDRESS` | From the deployment manifest. |
@@ -76,12 +79,12 @@ Read by `verora-contracts/script/Deploy.s.sol`. The signer always comes from the
 | Variable | Used by | Default | Description |
 | --- | --- | --- | --- |
 | `VERORA_LOG_DIR` | `startup.sh` | `/tmp/verora` | Where service logs are written. |
-| Test agent settings | Test agent | Port `4102` | Listen port, agent slugs, and each agent's owner and encryption keys. See the [test agent](https://github.com/pzzaworks/verora-sdk/tree/main/examples/test-agent) source for the variable names. |
-| `AGENT_REGISTRY_ADDRESS` | Test agent, smoke test | - | `AgentRegistry` address. |
-| `RPC_URL` | Test agent, smoke test, SDK example | `http://localhost:8545` | Chain RPC. |
-| `API_URL` | Smoke test, SDK example | `http://localhost:4100` | Verora API. |
-| `APP_ORIGIN` | Smoke test, SDK example | `http://localhost:4101` | App origin used for SIWE. |
-| Test agent URL | Smoke test | `http://localhost:4102` | Test agent base URL, exported by `startup.sh`. |
+| Test agent settings | Test agent | Port `4102` | Listen port, `CHAIN`, agent slugs, and each agent's owner key and optional encryption key (a fresh one is generated when unset outside production). See the [test agent](https://github.com/pzzaworks/verora-sdk/tree/main/examples/test-agent) source for the variable names. |
+| `AGENT_REGISTRY_ADDRESS`, `QUERY_CONSUMER_ADDRESS` | Test agent, smoke test, seed script | - | Contract addresses, exported by `startup.sh`. The test agent also accepts a `DEPLOYMENT` manifest path instead. |
+| `RPC_URL` | Test agent, smoke test, seed script, SDK example | `http://localhost:8545` | Chain RPC. |
+| `API_URL` | Smoke test, seed script, SDK example | `http://localhost:4100` | Verora API. |
+| `APP_ORIGIN` | Smoke test, seed script, SDK example | `http://localhost:4101` | App origin used for SIWE. |
+| `TEST_AGENT_URL` | Smoke test, seed script | `http://localhost:4102` | Test agent base URL, passed in by `startup.sh`. |
 | `AGENT_ENDPOINT` | SDK example | `http://localhost:4102/alpha/query` | Endpoint registered for the example agent. |
 | `DEPLOYMENT` | SDK example | `../verora-contracts/deployments/31337.json` | Deployment manifest path. |
-| `QUERY_CONSUMER_ADDRESS`, `STAKING_POOL_ADDRESS`, `PAYMENT_ROUTER_ADDRESS`, `TREASURY_ADDRESS` | Smoke test | - | Contract addresses, exported by `startup.sh`. |
+| `STAKING_POOL_ADDRESS`, `PAYMENT_ROUTER_ADDRESS`, `TREASURY_ADDRESS` | Smoke test (and the seed script for `STAKING_POOL_ADDRESS`) | - | Contract addresses, exported by `startup.sh`. |

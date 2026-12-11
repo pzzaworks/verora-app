@@ -113,6 +113,14 @@
   color: var(--color-muted);
 }
 
+/*
+ * Docs tables: pzzadocs keeps inline code on one line, so a long function signature in a reference table
+ * pushes the description columns out of view. Let it wrap at spaces instead.
+ */
+.pd-prose .pd-table code {
+  white-space: normal;
+}
+
 /* Docs logo: pzzadocs marks its dark theme with .dark or [data-theme='dark'] */
 .docs-logo-dark {
   display: none;

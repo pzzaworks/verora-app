@@ -4,7 +4,7 @@ description: ERC-8004-style agent identity registry. Registration, updates, stat
 ---
 
 `AgentRegistry` implements `IAgentRegistry`, which extends the `IERC8004` agent identity interface.
-Inherits `Ownable2Step`, `Pausable`, and `ReentrancyGuard`.
+Inherits `Ownable2Step` and `Pausable`.
 
 ```solidity
 constructor(address initialOwner)
@@ -70,7 +70,7 @@ struct AgentInfo {
 | `getAgentCount()` | Total number of registered agents. |
 | `getAllAgentIds()` | Every agent ID in registration order. |
 | `getAgentIds(uint256 offset, uint256 limit)` | A page of agent IDs in registration order. |
-| `getAgentAtIndex(uint256 index)` | The agent ID at `index`. Reverts with `Index out of bounds`. |
+| `getAgentAtIndex(uint256 index)` | The agent ID at `index`. Reverts with `IndexOutOfBounds`. |
 | `adminSuspended(bytes32 agentId)` | Whether the protocol owner suspended the agent. |
 | `authorizedSlashers(address)` | Whether an address may call `slashAgent`. |
 
@@ -79,7 +79,7 @@ struct AgentInfo {
 | Function | Access | Description |
 | --- | --- | --- |
 | `slashAgent(bytes32 agentId)` | Authorized slasher or owner | Sets `Slashed`. Idempotent. Called by `StakingPool.slash`. Emits `AgentSlashed`. |
-| `adminSuspendAgent(bytes32 agentId, string reason)` | Owner | Suspends the agent so that its owner can't lift it. Emits `AgentSuspended`. |
+| `adminSuspendAgent(bytes32 agentId, string reason)` | Owner | Sets `Suspended` in any status (including `Slashed`) and marks it admin-suspended, so its owner can't lift it. Emits `AgentSuspended`. |
 | `adminReactivateAgent(bytes32 agentId)` | Owner | Reactivates a suspended or slashed agent and clears the admin suspension. Emits `AgentReactivated`. |
 | `setAuthorizedSlasher(address slasher, bool authorized)` | Owner | The deploy script authorizes the `StakingPool`. Emits `SlasherAuthorized`. |
 | `pause()` / `unpause()` | Owner | Pausing blocks new registrations only. |
@@ -106,9 +106,11 @@ event SlasherAuthorized(address indexed slasher, bool authorized);
 | `AgentNotActive(bytes32 agentId)` | Update or suspend on an agent that isn't `Active`. |
 | `AgentAlreadyActive(bytes32 agentId)` | `reactivateAgent` on an active agent. |
 | `AgentIsSlashed(bytes32 agentId)` | `reactivateAgent` on a slashed agent. |
-| `AgentIsAdminSuspended(bytes32 agentId)` | `reactivateAgent` on an agent the owner suspended. |
+| `AgentIsAdminSuspended(bytes32 agentId)` | `reactivateAgent` on an agent the protocol owner suspended. |
 | `InvalidEndpoint()` | Endpoint empty or longer than 512 bytes. |
 | `InvalidCapabilities()` | More than 32 capabilities, or one empty or longer than 64 bytes. |
 | `InvalidAttestation()` | Attestation longer than 4096 bytes. |
 | `InvalidMetadataURI()` | Metadata URI longer than 512 bytes. |
 | `NotAuthorizedSlasher(address caller)` | `slashAgent` from an unauthorized address. |
+| `IndexOutOfBounds(uint256 index, uint256 length)` | `getAgentAtIndex` past the end of the list. |
+| `ZeroAddress()` | `setAuthorizedSlasher` with the zero address. |
