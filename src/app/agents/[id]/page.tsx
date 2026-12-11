@@ -304,7 +304,7 @@ export default function AgentDetailPage() {
   if (isLoading) {
     return (
       <PageLayout>
-        <div className="flex flex-col items-center gap-3 py-16" role="status">
+        <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3 py-24" role="status">
           <Loader2 className="size-6 animate-spin text-muted" aria-hidden />
           <p className="text-sm text-muted-dark">Loading agent...</p>
         </div>
@@ -315,10 +315,13 @@ export default function AgentDetailPage() {
   if (agentError || !agent) {
     return (
       <PageLayout>
-        <div className="px-5 py-16 text-center" role="alert">
-          <h1 className="mb-1 text-base font-semibold text-dark">Agent not found</h1>
+        <div className="flex min-h-[60vh] flex-col items-center justify-center px-5 py-24 text-center sm:py-32" role="alert">
+          {/* A failed request is not proof the agent is missing, so it says so instead. */}
+          <h1 className="mb-1 text-base font-semibold text-dark">{agentError ? 'Could not load this agent' : 'Agent not found'}</h1>
           <p className="mx-auto mb-1 max-w-md text-sm text-muted">
-            This link does not point to a registered agent. Check the agent ID, or find the agent in the registry.
+            {agentError
+              ? 'The agent could not be read from the API. Try again in a moment.'
+              : 'This link does not point to a registered agent. Check the agent ID, or find the agent in the registry.'}
           </p>
           {agentError instanceof Error && <p className="mx-auto mb-5 max-w-md text-xs text-muted-dark">{agentError.message}</p>}
           <Button variant="secondary" onClick={() => router.push('/agents')} className="mt-4">

@@ -216,7 +216,7 @@ export default function QueryDetailPage() {
   if (validId && isLoading) {
     return (
       <PageLayout>
-        <div className="py-16 flex flex-col items-center gap-3" role="status">
+        <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3 py-24" role="status">
           <Loader2 className="w-6 h-6 animate-spin text-muted" aria-hidden />
           <p className="text-sm text-muted-dark">Loading query...</p>
         </div>
@@ -228,7 +228,7 @@ export default function QueryDetailPage() {
     const failed = validId && !notFound && !!error;
     return (
       <PageLayout>
-        <div className="py-16 px-5 text-center" role="alert">
+        <div className="flex min-h-[60vh] flex-col items-center justify-center px-5 py-24 text-center sm:py-32" role="alert">
           {failed ? (
             <AlertCircle className="w-7 h-7 text-red-500 mx-auto mb-4" strokeWidth={1.5} aria-hidden />
           ) : (
