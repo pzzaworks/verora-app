@@ -33,9 +33,9 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
   },
-  // Same names as the shared Person and Organization nodes in the structured data
-  authors: [{ name: 'Berke Kiran', url: 'https://berkekiran.com/' }],
-  creator: 'Berke Kiran',
+  // Same name as the shared Organization node in the structured data
+  authors: [{ name: 'pzzaworks', url: 'https://pzza.works' }],
+  creator: 'pzzaworks',
   publisher: 'pzzaworks',
 };
 

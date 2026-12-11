@@ -341,10 +341,6 @@ export function PageLayout({ children }: { children: React.ReactNode }) {
                 <a href={siteConfig.links.studio} target="_blank" rel="noreferrer" className="hover:text-dark transition-colors">
                   pzza.works
                 </a>
-                {' · Built by '}
-                <a href={siteConfig.links.maker} target="_blank" rel="noreferrer" className="hover:text-dark transition-colors">
-                  {siteConfig.makerName}
-                </a>
               </p>
             </div>
             <div className="grid grid-cols-2 gap-x-16 gap-y-10 lg:col-span-3">

@@ -60,11 +60,9 @@ export const siteConfig = {
     docs: '/docs',
     terms: 'https://pzza.works/terms-conditions',
     privacy: 'https://pzza.works/privacy-policy',
-    /** Studio and maker credits; the same absolute URLs those sites use as their canonicals */
+    /** Studio credit; the same absolute URL the studio site uses as its canonical */
     studio: 'https://pzza.works',
-    maker: 'https://berkekiran.com/',
   },
-  makerName: 'Berke Kiran',
   navItems: [
     { name: 'Home', href: '/' },
     { name: 'Agents', href: '/agents' },

@@ -14,13 +14,11 @@ export interface JsonLdNode {
 }
 
 /**
- * Shared entity ids. The studio (pzzaworks) and the maker (Berke Kiran) are
- * described in full on pzza.works and berkekiran.com; every product site emits
- * the same compact nodes under the same @id so search engines merge them into
- * one entity graph.
+ * Shared entity ids. The studio (pzzaworks) is described in full on pzza.works;
+ * every product site emits the same compact node under the same @id so search
+ * engines merge them into one entity graph.
  */
 const organizationId = 'https://pzza.works/#organization';
-const personId = 'https://berkekiran.com/#person';
 const websiteId = `${siteConfig.url}/#website`;
 const appId = `${siteConfig.url}/#app`;
 
@@ -34,23 +32,13 @@ const organization: JsonLdNode = {
   sameAs: ['https://github.com/pzzaworks', 'https://x.com/pzzaworks'],
 };
 
-const person: JsonLdNode = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  '@id': personId,
-  name: 'Berke Kiran',
-  alternateName: 'Berke Kıran',
-  url: 'https://berkekiran.com/',
-};
-
 /**
- * Site-wide structured data: the publisher and maker, the website, and the web
+ * Site-wide structured data: the publisher, the website, and the web
  * app itself. Every value comes from the site config and README; no ratings or
  * prices are emitted because queries are priced per agent on-chain.
  */
 export const siteJsonLd: JsonLdNode[] = [
   organization,
-  person,
   {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
@@ -75,8 +63,8 @@ export const siteJsonLd: JsonLdNode[] = [
     // The protocol's public source repositories and the SDK's npm package
     sameAs: [...siteConfig.links.repositories, siteConfig.links.npm],
     publisher: { '@id': organizationId },
-    author: { '@id': personId },
-    creator: { '@id': personId },
+    author: { '@id': organizationId },
+    creator: { '@id': organizationId },
     isPartOf: { '@id': websiteId },
   },
 ];
@@ -114,7 +102,7 @@ export function buildDocJsonLd(page: PageData): JsonLdNode[] {
       mainEntityOfPage: url,
       inLanguage: 'en',
       ...(dateModified ? { dateModified: dateModified.toISOString() } : {}),
-      author: { '@id': personId },
+      author: { '@id': organizationId },
       publisher: { '@id': organizationId },
       isPartOf: { '@id': websiteId },
       about: { '@id': appId },
