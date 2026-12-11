@@ -15,7 +15,7 @@ test.describe('Agent Registration - Without Wallet', () => {
   });
 
   test('should show connect to register message', async ({ page }) => {
-    await expect(page.getByText(/connect to register.*on-chain/i)).toBeVisible();
+    await expect(page.getByText(/connect to register.*onchain/i)).toBeVisible();
   });
 
   test('should have connect wallet button', async ({ page }) => {
@@ -40,7 +40,7 @@ test.describe('Agent Registration - Without Wallet', () => {
   });
 
   test('should not show the submit button without wallet', async ({ page }) => {
-    const submitBtn = page.getByRole('button', { name: /register agent on-chain/i });
+    const submitBtn = page.getByRole('button', { name: /register agent onchain/i });
     const isVisible = await submitBtn.isVisible().catch(() => false);
     expect(isVisible).toBe(false);
   });

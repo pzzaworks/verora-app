@@ -7,7 +7,7 @@ icon: Lock
 <Cards>
   <Card title="Wallet-Derived Keys" description="Your key is derived from a wallet signature, so nothing secret is stored and answers stay readable after a reload." />
   <Card title="Fresh Sender Keys" description="Every message is sealed with a new ephemeral sender key, so ciphertexts can't be linked by key." />
-  <Card title="On-Chain Privacy" description="Encrypted payloads are opaque on-chain. Oracle nodes relay ciphertext and never see plaintext." />
+  <Card title="Onchain Privacy" description="Encrypted payloads are opaque onchain. Oracle nodes relay ciphertext and never see plaintext." />
 </Cards>
 
 ## How It Works
@@ -24,7 +24,7 @@ icon: Lock
   </Step>
   <Step>
     **Encrypt Query:** The prompt is sealed for the agent with a fresh ephemeral key, together with your
-    public key as the reply address, and written on-chain via `createQuery()` with query type `encrypted`.
+    public key as the reply address, and written onchain via `createQuery()` with query type `encrypted`.
   </Step>
   <Step>
     **Agent Decryption:** The agent opens the prompt with its secret key and seals the answer for your
@@ -90,7 +90,7 @@ EOAs sign deterministically.
 
 ## Wire format
 
-Encrypted payloads are UTF-8 JSON, stored as the raw `queryData` and `responseData` bytes on-chain. All
+Encrypted payloads are UTF-8 JSON, stored as the raw `queryData` and `responseData` bytes onchain. All
 binary fields are standard, padded base64. Decryption rejects anything else, as well as a nonce that isn't
 24 bytes or an ephemeral key that isn't 32 bytes.
 
@@ -189,7 +189,7 @@ response encrypted for another query or agent throws `EncryptionContextMismatchE
 
 ## What is and isn't private
 
-| Visible on-chain and to the oracle | Encrypted |
+| Visible onchain and to the oracle | Encrypted |
 | --- | --- |
 | Requester address, assigned agent, payment, deadline, timestamps | The prompt |
 | Query type `encrypted`, payload sizes | The answer |

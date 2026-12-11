@@ -24,12 +24,12 @@ user-agent: verora-oracle/1.0
     version: { type: '1', description: 'Protocol version. Reject anything else.', required: true },
     chainId: { type: 'number', description: 'Chain ID of the QueryConsumer. Use it in the signature domain.', required: true },
     queryConsumer: { type: 'Address', description: 'QueryConsumer address. Use it as verifyingContract in the signature domain.', required: true },
-    queryId: { type: 'Hex (bytes32)', description: 'The on-chain query ID.', required: true },
+    queryId: { type: 'Hex (bytes32)', description: 'The onchain query ID.', required: true },
     agentId: { type: 'Hex (bytes32)', description: 'Which of your agents is being asked. One server can serve several agents.', required: true },
     requester: { type: 'Address', description: 'The address that created the query (a wallet or a consumer contract).', required: true },
     queryType: { type: 'string', description: 'Free-form type set by the requester. "encrypted" means queryData is an encrypted envelope.', required: true },
-    queryData: { type: 'Hex', description: 'The raw query bytes as stored on-chain.', required: true },
-    deadline: { type: 'number', description: 'Unix timestamp (seconds). Answers after it are rejected on-chain.', required: true },
+    queryData: { type: 'Hex', description: 'The raw query bytes as stored onchain.', required: true },
+    deadline: { type: 'number', description: 'Unix timestamp (seconds). Answers after it are rejected onchain.', required: true },
   }}
 />
 
@@ -63,13 +63,13 @@ returns it, or throws `AgentRequestRejectedError` (a subclass of `AgentProtocolE
 | `chain_mismatch` | `chainId` is not the chain your RPC serves. |
 | `query_consumer_mismatch` | `queryConsumer` is not the address in your deployment manifest. |
 | `query_not_found` | No query with this `queryId` exists. |
-| `requester_mismatch` | `requester` differs from the on-chain query. |
-| `query_type_mismatch` | `queryType` differs from the on-chain query. |
-| `query_data_mismatch` | `queryData` differs from the on-chain query. |
-| `deadline_mismatch` | `deadline` differs from the on-chain query. |
+| `requester_mismatch` | `requester` differs from the onchain query. |
+| `query_type_mismatch` | `queryType` differs from the onchain query. |
+| `query_data_mismatch` | `queryData` differs from the onchain query. |
+| `deadline_mismatch` | `deadline` differs from the onchain query. |
 | `agent_not_assigned` | `agentId` is not assigned to the query. |
 | `query_not_open` | The query is no longer `Pending` or `InProgress`. |
-| `deadline_passed` | The on-chain deadline has passed. |
+| `deadline_passed` | The onchain deadline has passed. |
 
 It throws `ConfigurationError` instead if the public client's chain or `contracts.chainId` disagrees
 with the chain the RPC actually serves. Never sign a request that fails these checks.
@@ -80,7 +80,7 @@ Return HTTP 2xx with a JSON body:
 
 <TypeTable
   type={{
-    responseData: { type: 'Hex', description: '0x-prefixed response bytes, at most 16,384 bytes. Stored on-chain as the answer.', required: true },
+    responseData: { type: 'Hex', description: '0x-prefixed response bytes, at most 16,384 bytes. Stored onchain as the answer.', required: true },
     signature: { type: 'Hex', description: '0x-prefixed EIP-712 signature by the agent owner (non-empty, at most 4096 bytes).', required: true },
   }}
 />
@@ -123,7 +123,7 @@ const message = {
 The struct type string is
 `Response(bytes32 queryId,bytes32 agentId,bytes32 queryTypeHash,bytes32 queryDataHash,bytes32 responseHash)`.
 `queryTypeHash` is the keccak256 of the UTF-8 `queryType` bytes and `queryDataHash` the keccak256 of
-`queryData`, so a signature only answers the exact request stored on-chain. The contract hashes the
+`queryData`, so a signature only answers the exact request stored onchain. The contract hashes the
 stored request itself, and `QueryConsumer.responseDigest(queryId, agentId, responseData)` returns the
 digest to sign, which is handy for checking a non-SDK implementation.
 

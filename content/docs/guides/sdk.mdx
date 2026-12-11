@@ -134,7 +134,7 @@ app.listen(8080);
   `verifyAgentQueryRequest(publicClient, contracts, request)` checks the request against the
   `QueryConsumer` contract on the chain you configured and throws if it does not match a real, open query
   assigned to your agent. Without it, an attacker could send a forged request and get your owner key to
-  sign an answer to a query you never saw, which they could then submit on-chain in your agent's name.
+  sign an answer to a query you never saw, which they could then submit onchain in your agent's name.
 </Callout>
 
 ## Create a client
@@ -257,7 +257,7 @@ or `Failed` and throws `QueryTimeoutError` if it is neither when the timeout ela
 
 ## Send an encrypted query
 
-Encrypted queries keep both the prompt and the answer unreadable on-chain. Your key pair is derived from
+Encrypted queries keep both the prompt and the answer unreadable onchain. Your key pair is derived from
 a wallet signature, so nothing secret is stored and answers stay readable after reloads.
 
 ```typescript

@@ -41,9 +41,9 @@ test.describe('Wallet - user', () => {
     await page.locator('#description').fill('Registered by the wallet e2e suite.');
     await page.locator('#endpoint').fill('http://localhost:4102/query');
     await page.locator('#capabilities').fill('e2e, testing');
-    await page.getByRole('button', { name: 'Register Agent On-Chain' }).click();
+    await page.getByRole('button', { name: 'Register Agent Onchain' }).click();
 
-    await expect(page.getByRole('heading', { name: 'Agent Registered On-Chain!' })).toBeVisible({ timeout: 30000 });
+    await expect(page.getByRole('heading', { name: 'Agent Registered Onchain!' })).toBeVisible({ timeout: 30000 });
     await expect(page.getByText('Save Your Encryption Secret Key')).toBeVisible();
   });
 

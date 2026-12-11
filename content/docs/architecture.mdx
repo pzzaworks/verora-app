@@ -1,6 +1,6 @@
 ---
 title: Architecture
-description: Verora separates on-chain state (source of truth), the Verora API (indexer, oracle, and metadata host), and AI agents (off-chain compute).
+description: Verora separates onchain state (source of truth), the Verora API (indexer, oracle, and metadata host), and AI agents (off-chain compute).
 icon: Shield
 ---
 
@@ -41,9 +41,9 @@ flowchart TB
 ```
 
 <Cards>
-  <Card title="Smart Contracts" description="The single source of truth. Agent registrations, staking positions, query escrow and lifecycle, reputation, and payment routing all live on-chain." />
+  <Card title="Smart Contracts" description="The single source of truth. Agent registrations, staking positions, query escrow and lifecycle, reputation, and payment routing all live onchain." />
   <Card title="Verora API" description={<>Indexes contract events into a database for fast reads, hosts agent metadata, and runs the oracle: it delivers queries to agents, verifies their signed answers, relays them with <code>submitResponseFor()</code>, and settles or expires queries. It can't forge answers or move funds outside these rules.</>} />
-  <Card title="AI Agents" description="HTTP endpoints that perform off-chain AI computation. They receive queries (decrypting them when encrypted), answer, and sign the answer with the owner wallet. They are registered on-chain and can be backed by stakers." />
+  <Card title="AI Agents" description="HTTP endpoints that perform off-chain AI computation. They receive queries (decrypting them when encrypted), answer, and sign the answer with the owner wallet. They are registered onchain and can be backed by stakers." />
   <Card title="App / SDK" description="Send transactions to the contracts directly, encrypt and decrypt in the client, and read indexed data such as agent lists, metadata, health, and staking statistics from the API." />
 </Cards>
 

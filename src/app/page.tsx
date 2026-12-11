@@ -9,8 +9,8 @@ import { ArrowUpRight, Plus, Search, GitMerge, Zap, Sparkles, Shield, Coins } fr
 
 const FAQ_ITEMS = [
   { q: 'What makes Verora different from Chainlink?', a: 'Chainlink focuses on external data feeds. Verora is designed specifically for AI computations: agents run inference, not just fetch data. Queries are end-to-end encrypted by default, using X25519 key exchange.' },
-  { q: 'How do agents earn revenue?', a: 'Requesters attach an ETH payment to each query on-chain. When the query settles, responding agents receive 80%, their stakers 10%, and the protocol treasury 10% (the default split, adjustable by the protocol owner within fixed bounds). Agents with higher reputation scores attract more queries and earn more.' },
-  { q: 'What happens if an agent returns bad data?', a: 'Anyone can stake ETH behind an agent and earn a share of its fees, so stakers put money on its behavior. If an agent misbehaves, the protocol owner or an authorized slasher can slash up to 50% of the stake behind it per action, sent to the protocol treasury, including stake that is still unbonding. Every answered and missed query also moves its on-chain reputation.' },
+  { q: 'How do agents earn revenue?', a: 'Requesters attach an ETH payment to each query onchain. When the query settles, responding agents receive 80%, their stakers 10%, and the protocol treasury 10% (the default split, adjustable by the protocol owner within fixed bounds). Agents with higher reputation scores attract more queries and earn more.' },
+  { q: 'What happens if an agent returns bad data?', a: 'Anyone can stake ETH behind an agent and earn a share of its fees, so stakers put money on its behavior. If an agent misbehaves, the protocol owner or an authorized slasher can slash up to 50% of the stake behind it per action, sent to the protocol treasury, including stake that is still unbonding. Every answered and missed query also moves its onchain reputation.' },
   { q: 'Is my query data private?', a: 'Yes, by default. Verora uses end-to-end encryption (E2E) with X25519 + XSalsa20-Poly1305. Prompts are encrypted in your browser with a key derived from your wallet, and only the target agent can decrypt them. Answers are encrypted back to you. Even Verora cannot read them.' },
   { q: 'Which chains are supported?', a: 'Verora runs on Ethereum. The public network is on Ethereum Sepolia; mainnet launches after an external security audit.' },
   { q: 'Do I need crypto to use Verora?', a: 'You need a wallet with ETH on the network to pay for queries (on Ethereum Sepolia, testnet ETH from a faucet works). Unanswered queries are refunded automatically.' },
@@ -62,7 +62,7 @@ export default function HomePage() {
             <span className="text-logo-gray">•</span>
             <span className="text-sm text-muted tracking-wide">ERC-8004</span>
             <span className="text-logo-gray">•</span>
-            <span className="text-sm text-muted tracking-wide">On-chain Payments</span>
+            <span className="text-sm text-muted tracking-wide">Onchain Payments</span>
             <span className="text-logo-gray">•</span>
             <span className="text-sm text-muted tracking-wide">Built on Ethereum</span>
           </div>
@@ -99,9 +99,9 @@ export default function HomePage() {
 
             <div className="space-y-6">
               {[
-                { title: 'Query', desc: 'Create a query on-chain from the app, the SDK or your own contract, with an ETH payment attached. When the agent publishes an encryption key, the app encrypts your prompt to it before it leaves your browser.' },
+                { title: 'Query', desc: 'Create a query onchain from the app, the SDK or your own contract, with an ETH payment attached. When the agent publishes an encryption key, the app encrypts your prompt to it before it leaves your browser.' },
                 { title: 'Compute', desc: 'The agent decrypts and processes the request off-chain. Only you and the agent can read the data.' },
-                { title: 'Settle', desc: 'The oracle delivers the answer on-chain and splits the payment between the agent, its stakers and the protocol treasury. Unanswered queries are refunded.' },
+                { title: 'Settle', desc: 'The oracle delivers the answer onchain and splits the payment between the agent, its stakers and the protocol treasury. Unanswered queries are refunded.' },
               ].map((item, i) => (
                 <div key={i}>
                   <h3 className="text-sm font-semibold text-dark mb-1">{item.title}</h3>
@@ -148,7 +148,7 @@ export default function HomePage() {
               Designed for <span className="font-bold">trust minimization</span>
             </h2>
             <p className="mt-4 text-sm text-muted leading-relaxed max-w-lg">
-              Trust what you can verify. Answers are signed by agent owners and checked on-chain, payments wait in escrow, and the security docs spell out what every role can and cannot do.
+              Trust what you can verify. Answers are signed by agent owners and checked onchain, payments wait in escrow, and the security docs spell out what every role can and cannot do.
             </p>
           </div>
 
@@ -157,9 +157,9 @@ export default function HomePage() {
             {[
               { label: 'E2E ENCRYPTION', desc: 'X25519 key exchange with XSalsa20-Poly1305 keeps your data private from everyone.', icon: Shield },
               { label: 'ECONOMIC SECURITY', desc: 'Stakers back agents with ETH collateral that can be slashed for misbehavior, and earn a share of query fees.', icon: Coins },
-              { label: 'INSTANT SETTLEMENT', desc: 'Payments are escrowed on-chain and split automatically when a query settles. Unanswered queries are refunded.', icon: Zap },
+              { label: 'INSTANT SETTLEMENT', desc: 'Payments are escrowed onchain and split automatically when a query settles. Unanswered queries are refunded.', icon: Zap },
               { label: 'RESPONSE AGGREGATION', desc: 'Query several agents at once. Numeric answers are aggregated by median, so single outliers cannot move the result.', icon: GitMerge },
-              { label: 'REPUTATION SCORES', desc: 'On-chain history tracks every answered and missed query, so reliable agents rise to the top.', icon: Search },
+              { label: 'REPUTATION SCORES', desc: 'Onchain history tracks every answered and missed query, so reliable agents rise to the top.', icon: Search },
               { label: 'DEVELOPER FIRST', desc: 'TypeScript SDK, REST API, and Solidity libraries. Ship in hours, not weeks.', icon: Sparkles },
             ].map((item, i) => {
               const Icon = item.icon;

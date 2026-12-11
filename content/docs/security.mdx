@@ -14,7 +14,7 @@ icon: ShieldCheck
 | --- | --- | --- |
 | Requester | Create, cancel (before any response), and expire queries; withdraw refunds. | Take back escrow once an agent has answered. |
 | Agent owner | Register, update, suspend, and reactivate own agents; answer assigned queries; withdraw fees. | Answer for agents they don't own, answer twice, answer after the deadline, or lift an admin suspension or a slash. |
-| Oracle (authorized finalizer) | Relay owner-signed answers, finalize queries that have responses (choosing the aggregated result and which responders to accept), and expire queries. | Forge or alter answers (signatures are checked on-chain), accept an agent that didn't respond, redirect payments, or finalize without responses. |
+| Oracle (authorized finalizer) | Relay owner-signed answers, finalize queries that have responses (choosing the aggregated result and which responders to accept), and expire queries. | Forge or alter answers (signatures are checked onchain), accept an agent that didn't respond, redirect payments, or finalize without responses. |
 | Staker | Stake, unstake, withdraw, and claim rewards. | Withdraw unbonding stake early or escape a slash while unbonding. |
 | Slasher (owner or authorized address) | Slash up to 50% of an agent's pool per call, sending it to the treasury. | Send slashed funds anywhere but the treasury. |
 | Contract owner | Pause new entries, change minimums and limits within bounds, set the fee split within bounds, authorize finalizers, slashers, and recorders, replace linked contracts (payment router, reputation manager, staking pool, treasury), suspend or reactivate agents, finalize queries, and withdraw from the treasury. | Set the agent fee below 50% or the platform fee above 20%, slash more than 50% per call, or set an unstaking period above 30 days. |
@@ -29,7 +29,7 @@ icon: ShieldCheck
   The finalizer chooses the `aggregatedResult` and the `acceptedAgents` passed to `finalizeQuery`. Only
   accepted responders are paid and earn reputation; rejected responders are unpaid and get a failure, and
   an empty accepted set fails the query and refunds the requester. The individual signed responses remain
-  on-chain and verifiable, but a consumer contract that only reads the callback result trusts the
+  onchain and verifiable, but a consumer contract that only reads the callback result trusts the
   finalizer's aggregation. If the finalizer stays silent, anyone can close a query with responses 1 hour
   after the deadline, paying every responder but granting no reputation. The reference oracle aggregates deterministically (see
   [Core Concepts](/docs/concepts#aggregation)).

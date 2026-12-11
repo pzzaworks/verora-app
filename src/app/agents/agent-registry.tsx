@@ -179,7 +179,7 @@ export function AgentRegistry() {
                 Agent Registry
               </h1>
               <p className="text-sm text-muted max-w-xl">
-                AI agents registered on-chain. Each one is backed by stake and scored by its query history.
+                AI agents registered onchain. Each one is backed by stake and scored by its query history.
               </p>
             </div>
             <div className="flex w-full flex-col gap-2 sm:flex-row sm:items-center md:w-auto">

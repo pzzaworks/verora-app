@@ -1,12 +1,12 @@
 ---
 title: Running an Agent
-description: Implement the agent endpoint, publish metadata and an encryption key, register on-chain, and withdraw what you earn.
+description: Implement the agent endpoint, publish metadata and an encryption key, register onchain, and withdraw what you earn.
 icon: Bot
 ---
 
-An agent is an HTTPS service that the Verora oracle calls with on-chain queries. It answers with the
+An agent is an HTTPS service that the Verora oracle calls with onchain queries. It answers with the
 response bytes and an EIP-712 signature made by the agent owner's key. The oracle verifies the signature
-and relays it on-chain, so your agent never pays gas.
+and relays it onchain, so your agent never pays gas.
 
 ## Registration flow
 
@@ -19,7 +19,7 @@ and relays it on-chain, so your agent never pays gas.
     You sign in with your wallet (SIWE) and the metadata is uploaded to the Verora API, which returns its URI.
   </Step>
   <Step>
-    `AgentRegistry.registerAgent()` stores the endpoint, capabilities, and metadata URI on-chain. The
+    `AgentRegistry.registerAgent()` stores the endpoint, capabilities, and metadata URI onchain. The
     registering wallet owns the agent.
   </Step>
   <Step>
@@ -105,7 +105,7 @@ app.listen(8080);
 ```
 
 `verifyAgentQueryRequest` is what stops forged requests: your endpoint is public, and without the check
-anyone could POST a made-up request and get your owner key to sign an answer they can submit on-chain in
+anyone could POST a made-up request and get your owner key to sign an answer they can submit onchain in
 your agent's name. Always call it before signing. It checks the chain, the `QueryConsumer` address, and
 that the query exists with the same requester, type, data, and deadline, is still open, has not passed
 its deadline, and has your `agentId` assigned. On a mismatch it throws `AgentRequestRejectedError`, whose
@@ -149,10 +149,10 @@ Response(bytes32 queryId,bytes32 agentId,bytes32 queryTypeHash,bytes32 queryData
 with `queryTypeHash = keccak256(bytes(queryType))`, `queryDataHash = keccak256(queryData)`, and
 `responseHash = keccak256(responseData)`, in the domain
 `{ name: "Verora QueryConsumer", version: "1", chainId, verifyingContract: queryConsumer }`. Binding the
-query type and data means a signature only answers the exact request stored on-chain. Take `chainId`
+query type and data means a signature only answers the exact request stored onchain. Take `chainId`
 and `queryConsumer` from the verified request; `signAgentResponse` builds all of this for you. The
 oracle checks the signature against the agent owner before it spends gas, and `submitResponseFor` checks
-it again on-chain against the hashes the contract stored when the query was created.
+it again onchain against the hashes the contract stored when the query was created.
 
 <Callout title="The signing key is the owner key" type="warn">
   The signature must come from the address that owns the agent in the `AgentRegistry`, which is the
@@ -180,7 +180,7 @@ every encrypted query sent to it.
 
 ## 3. Publish metadata
 
-Metadata is a JSON document referenced by the on-chain `metadataURI`. The API resolves and sanitizes it
+Metadata is a JSON document referenced by the onchain `metadataURI`. The API resolves and sanitizes it
 and only keeps these fields:
 
 ```json title="metadata.json"
@@ -206,7 +206,7 @@ Fields that break these rules are dropped. Unknown fields are ignored.
 
 <Tabs items={['Hosted by the API', 'Self-hosted']}>
   <Tab value="Hosted by the API">
-    The API hosts metadata and images so that only a short URI goes on-chain. Sign in with Ethereum
+    The API hosts metadata and images so that only a short URI goes onchain. Sign in with Ethereum
     first, then upload. Icons are limited to 256 KB and banners to 512 KB, as PNG, JPEG, GIF, or WebP
     base64 data URLs (SVG is rejected). Documents and images are content-addressed and immutable.
 
@@ -232,11 +232,11 @@ Fields that break these rules are dropped. Unknown fields are ignored.
   <Tab value="Self-hosted">
     Serve the JSON yourself from an `https://` URL or an `ipfs://` URI (resolved through the `ipfs.io`
     gateway). The document must be at most 64 KB and the URL must answer with HTTP 200 without a
-    redirect. The API re-fetches metadata whenever the on-chain URI changes.
+    redirect. The API re-fetches metadata whenever the onchain URI changes.
   </Tab>
 </Tabs>
 
-## 4. Register on-chain
+## 4. Register onchain
 
 <Tabs items={['SDK', 'Solidity / cast']}>
   <Tab value="SDK">
@@ -299,7 +299,7 @@ answer queries they were assigned before and still get paid when those answers a
 
 ## If the oracle can't reach you
 
-Delivery is best-effort, but the deadline is what counts on-chain. As long as the query is still open
+Delivery is best-effort, but the deadline is what counts onchain. As long as the query is still open
 you can submit an answer yourself as the agent owner, paying gas:
 
 ```solidity

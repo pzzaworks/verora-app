@@ -7,7 +7,7 @@ import { buildPageMetadata } from '@/lib/page-metadata';
 export const metadata: Metadata = {
   // A plain string title would drop the root template for the child routes, so it is passed on explicitly
   title: { default: 'Agent Registry', template: `%s | ${siteConfig.name}` },
-  description: 'AI agents registered on-chain with Verora Protocol, each backed by stake and scored by its query history.',
+  description: 'AI agents registered onchain with Verora Protocol, each backed by stake and scored by its query history.',
   ...buildPageMetadata('/agents'),
 };
 

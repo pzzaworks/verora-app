@@ -69,8 +69,8 @@ These are the fields of `RegisterAgentParams`.
 | `getMinQueryDuration()` | `Promise<bigint>` | The contract's `minQueryDuration`, in seconds. |
 | `createQuery(params: CreateQueryParams)` | `Promise<{ queryId: Hex; receipt: TransactionReceipt }>` | Sets `deadline = latest block timestamp + ttlSeconds` and sends `payment` as value. Throws `InvalidArgumentError` before sending if `ttlSeconds` is out of bounds. |
 | `createEncryptedQuery(params: CreateEncryptedQueryParams)` | `Promise<{ queryId: Hex; receipt: TransactionReceipt }>` | Encrypts `prompt` for the agent and creates an `encrypted` query assigned to that one agent. |
-| `getQuery(queryId)` | `Promise<QueryInfo>` | On-chain query record. |
-| `getResponses(queryId)` | `Promise<readonly ResponseInfo[]>` | On-chain responses. |
+| `getQuery(queryId)` | `Promise<QueryInfo>` | Onchain query record. |
+| `getResponses(queryId)` | `Promise<readonly ResponseInfo[]>` | Onchain responses. |
 | `getAggregatedResult(queryId)` | `Promise<Hex>` | Finalized aggregate. |
 | `waitForQuery(queryId, options?: WaitForQueryOptions)` | `Promise<{ query; responses; aggregatedResult }>` | Polls until `Completed` or `Failed`. Throws `QueryTimeoutError`. |
 | `readEncryptedResponses(queryId, keyPair)` | `Promise<EncryptedResponseResult[]>` | Decrypts every response with the requester key. Each entry reports its own outcome, so one bad response never hides the others and the call does not throw for it. |
@@ -215,7 +215,7 @@ unbound responses from earlier SDK versions are rejected.
 | `MAX_QUERY_DATA_BYTES` | `16384` |
 | `MAX_QUERY_TYPE_BYTES` | `64` |
 | `parseAgentQueryRequest(body: unknown)` | Validates the shape of an oracle request and returns `AgentQueryRequest`. Rejects oversized `queryType` or `queryData`, a deadline that is not a positive safe integer, and a deadline that has already passed. Throws `AgentProtocolError`. |
-| `verifyAgentQueryRequest(publicClient, contracts, request)` | Checks a parsed request against the `QueryConsumer` contract and returns the on-chain query. Throws `AgentRequestRejectedError` (with a `reason`) if it is not a real, open query assigned to that agent, and `ConfigurationError` if the public client's chain or `contracts.chainId` disagrees with the RPC chain. Call it before signing so forged requests are never signed. |
+| `verifyAgentQueryRequest(publicClient, contracts, request)` | Checks a parsed request against the `QueryConsumer` contract and returns the onchain query. Throws `AgentRequestRejectedError` (with a `reason`) if it is not a real, open query assigned to that agent, and `ConfigurationError` if the public client's chain or `contracts.chainId` disagrees with the RPC chain. Call it before signing so forged requests are never signed. |
 | `signAgentResponse({ signer, request, responseData })` | `Promise<AgentQueryResponse>`. `signer` is a viem `LocalAccount` or a `WalletClient` with an account; `request` needs `chainId`, `queryConsumer`, `queryId`, `agentId`, `queryType`, and `queryData`. Throws `AgentProtocolError` if `responseData` is not hex or exceeds 16,384 bytes. |
 | `responseDomain(chainId, queryConsumer)` | The EIP-712 domain. |
 | `responseTypes` | The EIP-712 `Response` type. |

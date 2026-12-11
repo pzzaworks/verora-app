@@ -32,7 +32,7 @@ struct AgentInfo {
     owner: { type: 'address', description: 'The registering wallet. Signs every response and receives agent fees.' },
     endpoint: { type: 'string', description: 'URL the oracle POSTs queries to.' },
     capabilities: { type: 'string[]', description: 'Free-form capability tags.' },
-    attestation: { type: 'bytes', description: 'Optional TEE attestation bytes. Stored, not verified on-chain.' },
+    attestation: { type: 'bytes', description: 'Optional TEE attestation bytes. Stored, not verified onchain.' },
     registeredAt: { type: 'uint256', description: 'Registration block timestamp.' },
     metadataURI: { type: 'string', description: 'URI of the metadata JSON (name, description, images, publicKey, website).' },
   }}

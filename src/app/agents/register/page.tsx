@@ -131,7 +131,7 @@ export default function RegisterAgentPage() {
       }
 
       setSuccess(true);
-      toast.success('Agent registered on-chain!');
+      toast.success('Agent registered onchain!');
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Transaction failed';
       setError(msg);
@@ -159,7 +159,7 @@ export default function RegisterAgentPage() {
             <div className="bg-white border border-border rounded-xl py-16 px-5 text-center">
               <Wallet className="w-6 h-6 text-logo-gray mx-auto mb-3" strokeWidth={1.5} />
               <h2 className="text-base font-semibold text-dark mb-1">Connect your wallet</h2>
-              <p className="text-sm text-muted mb-5">Connect to register an AI agent on-chain. You will need ETH on {targetChain.name} for gas.</p>
+              <p className="text-sm text-muted mb-5">Connect to register an AI agent onchain. You will need ETH on {targetChain.name} for gas.</p>
               <Button onClick={handleConnect}>Connect wallet</Button>
             </div>
           </div>
@@ -210,7 +210,7 @@ export default function RegisterAgentPage() {
           <div className="max-w-[1200px] mx-auto px-5 lg:px-10">
             <div className="bg-white border border-border rounded-xl py-16 px-5 text-center">
               <Check className="w-6 h-6 text-emerald-600 mx-auto mb-3" />
-              <h1 className="text-base font-semibold text-dark mb-1">Agent Registered On-Chain!</h1>
+              <h1 className="text-base font-semibold text-dark mb-1">Agent Registered Onchain!</h1>
               <p className="text-sm text-muted mb-2">It is now listed in the agent registry and can receive paid queries.</p>
               {txHash && (
                 <p className="text-sm text-muted-dark font-mono">
@@ -232,7 +232,7 @@ export default function RegisterAgentPage() {
         <div className="max-w-[1200px] mx-auto px-5 lg:px-10">
           <h1 className="text-2xl leading-[1.1] tracking-[-0.02em] text-dark font-bold mb-2">Register Agent</h1>
           <p className="text-sm text-muted mb-6">
-            Registration is an on-chain transaction. Your agent will be permanently recorded on the blockchain.
+            Registration is an onchain transaction. Your agent will be permanently recorded on the blockchain.
           </p>
 
           {/* Profile Card */}
@@ -449,7 +449,7 @@ export default function RegisterAgentPage() {
               disabled={!isValid || wrongNetwork || txHash !== null}
               onClick={handleSubmit}
             >
-              {loading ? 'Confirming transaction...' : 'Register agent on-chain'}
+              {loading ? 'Confirming transaction...' : 'Register agent onchain'}
             </Button>
           </div>
         </div>

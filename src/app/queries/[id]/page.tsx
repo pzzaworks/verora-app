@@ -312,7 +312,7 @@ export default function QueryDetailPage() {
     ? isRequester
       ? keyPair
         ? null
-        : 'Answers are encrypted for your wallet. Unlocking asks for a signature that derives your decryption key, nothing is sent on-chain.'
+        : 'Answers are encrypted for your wallet. Unlocking asks for a signature that derives your decryption key, nothing is sent onchain.'
       : 'Answers are encrypted for the requester. Connect the requesting wallet to read them.'
     : null;
 
@@ -425,7 +425,7 @@ export default function QueryDetailPage() {
             </section>
 
             <section aria-labelledby="onchain-heading" className="min-w-0">
-              <SectionLabel id="onchain-heading">On-chain</SectionLabel>
+              <SectionLabel id="onchain-heading">Onchain</SectionLabel>
               <KeyValueList>
                 <KeyValueRow label="Query ID">
                   <HashLink value={query.queryId} href={`/queries/${query.queryId}`} />

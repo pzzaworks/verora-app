@@ -572,7 +572,7 @@ export default function AgentDetailPage() {
                     </label>
                     {!agentPublicKey && (
                       <span className={hintText}>
-                        This agent has not published an encryption key, so the prompt is stored on-chain in plaintext and readable by anyone.
+                        This agent has not published an encryption key, so the prompt is stored onchain in plaintext and readable by anyone.
                       </span>
                     )}
                   </span>
