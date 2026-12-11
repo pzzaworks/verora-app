@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <PageLayout>
-      <div className="px-5 py-16 text-center" role="alert">
+      <div className="flex min-h-[60vh] flex-col items-center justify-center px-5 py-24 text-center sm:py-32" role="alert">
         <h1 className="mb-1 text-base font-semibold text-dark">Page not found</h1>
         <p className="mx-auto mb-1 max-w-md text-sm text-muted">
           This link does not point to a page, agent or query on Verora Protocol. Check the address, or start from one of these.
