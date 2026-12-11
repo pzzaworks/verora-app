@@ -341,16 +341,6 @@ export default function AgentDetailPage() {
     <PageLayout>
       <div className="pb-24 pt-6 md:pt-8">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-5 lg:px-10">
-          <nav aria-label="Breadcrumb" className="mb-3 min-w-0 break-words text-[13px] text-muted">
-            <Link href="/agents" className="text-muted-dark hover:text-dark">
-              Agent Registry
-            </Link>
-            <span aria-hidden="true" className="mx-1.5">
-              /
-            </span>
-            <span aria-current="page">{agentName}</span>
-          </nav>
-
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div className="flex min-w-0 items-center gap-3">
               <AgentLogo name={agentName} image={metadata?.image} size="lg" />

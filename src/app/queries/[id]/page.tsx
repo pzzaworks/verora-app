@@ -321,12 +321,6 @@ export default function QueryDetailPage() {
       <div className="pt-8 pb-24">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-5 lg:px-10">
 
-          <nav aria-label="Breadcrumb" className="mb-3 text-[13px] text-muted">
-            <Link href="/dashboard" className="text-muted-dark hover:text-dark">Dashboard</Link>
-            <span aria-hidden="true" className="mx-1.5">/</span>
-            <span aria-current="page">Query {shortId}</span>
-          </nav>
-
           <div className="mb-8">
             <h1 className="mb-1 flex flex-wrap items-center gap-3 text-2xl font-bold leading-[1.25] tracking-[-0.03em] text-dark">
               Query
