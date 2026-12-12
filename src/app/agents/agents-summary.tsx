@@ -21,7 +21,7 @@ export function AgentsSummary({ agents }: { agents: Agent[] | undefined }) {
     .slice(0, TOP_AGENT_COUNT);
 
   return (
-    <section aria-labelledby="about-agents" className="mt-12 max-w-2xl border-t border-divider pt-8 text-sm text-muted-dark">
+    <section aria-labelledby="about-agents" className="mt-12 border-t border-divider pt-8 text-sm text-muted-dark">
       <h2 id="about-agents" className="mb-2 text-base font-semibold text-dark">
         About agents
       </h2>
