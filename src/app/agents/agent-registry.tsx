@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useState, useMemo } from 'react';
+import { useState, useMemo, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 import { PageLayout } from '@/components/shared/page-layout';
 import { Button, buttonClass } from '@/components/ui/button';
@@ -16,6 +16,7 @@ import {
   type StatusTone,
 } from '@/components/ui/data-display';
 import { useAllAgents, useNetworkStats, type Agent } from '@/hooks/use-agents';
+import { agentDisplayName } from '@/lib/agents';
 import { cn, formatEthAmount } from '@/lib/utils';
 
 function formatCount(num: number): string {
@@ -63,14 +64,10 @@ function successRate(agent: Agent): number | null {
   return agent.totalQueries > 0 ? agent.successfulQueries / agent.totalQueries : null;
 }
 
-function agentName(agent: Agent): string {
-  return agent.metadata?.name || `Agent ${agent.agentId.slice(0, 8)}...`;
-}
-
 function compareAgents(a: Agent, b: Agent, key: SortKey): number {
   switch (key) {
     case 'name':
-      return agentName(a).localeCompare(agentName(b), 'en', { sensitivity: 'base' });
+      return agentDisplayName(a).localeCompare(agentDisplayName(b), 'en', { sensitivity: 'base' });
     case 'success':
       return (successRate(a) ?? -1) - (successRate(b) ?? -1);
     case 'answered':
@@ -114,8 +111,11 @@ function SortHeader({
   );
 }
 
-/** The agent registry table with search, status tabs and sorting; its data comes from the agents query cache */
-export function AgentRegistry() {
+/**
+ * The agent registry table with search, status tabs and sorting; its data comes from the agents query cache.
+ * `summary` is server-rendered prose placed under the table.
+ */
+export function AgentRegistry({ summary }: { summary?: ReactNode }) {
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
@@ -326,9 +326,9 @@ export function AgentRegistry() {
                       className={cn(tableBodyRow, gridCols)}
                     >
                       <span role="cell" className="flex min-w-0 items-center gap-3">
-                        <AgentLogo name={agentName(agent)} image={agent.metadata?.image} size="md" />
+                        <AgentLogo name={agentDisplayName(agent)} image={agent.metadata?.image} size="md" />
                         <span className="flex min-w-0 flex-col gap-0.5">
-                          <span className="truncate font-semibold">{agentName(agent)}</span>
+                          <span className="truncate font-semibold">{agentDisplayName(agent)}</span>
                           <span className="truncate text-xs text-muted">
                             {agent.metadata?.description || 'No description published.'}
                           </span>
@@ -375,6 +375,7 @@ export function AgentRegistry() {
             </>
           )}
 
+          {summary}
         </div>
       </div>
     </PageLayout>

@@ -26,6 +26,11 @@ export interface Agent {
   failedQueries: number;
 }
 
+/** Name shown in agent lists: the published metadata name, or a shortened ID when there is none */
+export function agentDisplayName(agent: Agent): string {
+  return agent.metadata?.name || `Agent ${agent.agentId.slice(0, 8)}...`;
+}
+
 /** Query cache key of the full agents list, shared by the client hook and the server prefetch */
 export const ALL_AGENTS_QUERY_KEY = ['agents'] as const;
 

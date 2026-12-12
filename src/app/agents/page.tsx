@@ -1,6 +1,7 @@
 import { HydrationBoundary, QueryClient, dehydrate } from '@tanstack/react-query';
-import { ALL_AGENTS_QUERY_KEY, fetchAllAgents } from '@/lib/agents';
+import { ALL_AGENTS_QUERY_KEY, fetchAllAgents, type Agent } from '@/lib/agents';
 import { AgentRegistry } from './agent-registry';
+import { AgentsSummary } from './agents-summary';
 
 // Regenerated at most once a minute, so the server-rendered list stays close to the live registry
 export const revalidate = 60;
@@ -20,10 +21,12 @@ export default async function AgentsPage() {
     queryKey: ALL_AGENTS_QUERY_KEY,
     queryFn: () => fetchAllAgents({ signal: AbortSignal.timeout(PREFETCH_TIMEOUT_MS) }),
   });
+  // The summary reads the same prefetched list; it is undefined when the API did not answer in time
+  const agents = queryClient.getQueryData<Agent[]>(ALL_AGENTS_QUERY_KEY);
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
-      <AgentRegistry />
+      <AgentRegistry summary={<AgentsSummary agents={agents} />} />
     </HydrationBoundary>
   );
 }
