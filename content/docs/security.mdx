@@ -80,3 +80,16 @@ so an agent cannot replay a ciphertext from another query as its own answer.
   <Step>Agent operators: keep the owner key and the X25519 secret key in a secrets manager or HSM.</Step>
   <Step>Agent operators: run every request through `verifyAgentQueryRequest` before signing, and return generic errors for internal failures.</Step>
 </Steps>
+
+## Reporting a vulnerability
+
+Please don't post vulnerability details in a public issue or discussion. Report them privately through
+GitHub private vulnerability reporting in the repository of the affected component:
+
+| Component | Report privately |
+| --- | --- |
+| Contracts | [verora-contracts](https://github.com/pzzaworks/verora-contracts/security/advisories/new) |
+| API, indexer, and oracle | [verora-api](https://github.com/pzzaworks/verora-api/security/advisories/new) |
+| SDK and test agent | [verora-sdk](https://github.com/pzzaworks/verora-sdk/security/advisories/new) |
+| App and docs | [verora-app](https://github.com/pzzaworks/verora-app/security/advisories/new) |
+| Agent template | [verora-agent-template](https://github.com/pzzaworks/verora-agent-template/security/advisories/new) |
