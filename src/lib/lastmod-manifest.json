@@ -1,71 +1,71 @@
 {
   "content/docs/architecture.mdx": {
-    "modified": "2026-10-12T18:25:00.000Z",
-    "sha256": "154a21623f6f2d52c6fdc94115f65ddd1ec23580a0b06f5887f969b7d27ea5ee"
+    "modified": "2026-12-11T20:21:36.000Z",
+    "sha256": "012f5892cafc4a9a340c5cd44773be879e50a091241d4fd60fca2003833159ef"
   },
   "content/docs/concepts.mdx": {
-    "modified": "2026-10-12T18:25:00.000Z",
-    "sha256": "c84b5dfdebc2cdd42470ab69f4587c84f509ea5d15825a44ebfb7ded9d179873"
+    "modified": "2026-12-11T20:21:36.000Z",
+    "sha256": "987997991a4ba40faa0eb34d44182ea2d784f93b9033b924106bde5d9dfaeba9"
   },
   "content/docs/faq.mdx": {
-    "modified": "2026-10-12T18:25:00.000Z",
-    "sha256": "2cc6cb261526d92bca96b580727aef31280a0cd01643e5346d766ad14377f89e"
+    "modified": "2026-12-11T20:21:36.000Z",
+    "sha256": "dc4337e886b428729b3cfb6686eb6a914ab1a3cfe25ef6dd17fe30dd6a58e176"
   },
   "content/docs/guides/consumer-contract.mdx": {
-    "modified": "2026-10-12T18:25:00.000Z",
-    "sha256": "c24d064f700cf4562b955fb1bc4f80d88ec9848c85f08456733d8ba3a3dd01b1"
+    "modified": "2026-12-11T20:21:36.000Z",
+    "sha256": "a4268ca4df9431724e134fcdbceeae33adba2297daa7e52555e9e95303977385"
   },
   "content/docs/guides/deploying-contracts.mdx": {
-    "modified": "2026-10-12T18:25:00.000Z",
-    "sha256": "c7a0fe9a26893541604e9068c5250e491f861a0100955106a20898f24ee0c819"
+    "modified": "2026-12-11T20:21:36.000Z",
+    "sha256": "33ee1357f1677073fac1e141418dd86d106ffe4ef7312ad2ad6965b9fdc70416"
   },
   "content/docs/guides/encryption.mdx": {
-    "modified": "2026-12-10T18:55:15.000Z",
-    "sha256": "bb2e865ccc57b13108947c7c6b1df96228b56b3d59022962051b9fd01a9bccda"
+    "modified": "2026-12-11T20:21:36.000Z",
+    "sha256": "22d224115ff865a6a62ecc625f6054c1e04f82768877df71a3489c197ee73fe1"
   },
   "content/docs/guides/local-development.mdx": {
-    "modified": "2026-10-12T18:25:00.000Z",
-    "sha256": "197836127e71ca03788c6333de893e9f20be4bc150273cf1f5a324884891eb6c"
+    "modified": "2026-12-16T18:07:21.000Z",
+    "sha256": "8a90c7dcae0a0b6cbf1a1cdabc7ddcd56480a5d5612be11b31a89a076f7bd96d"
   },
   "content/docs/guides/meta.json": {
     "modified": "2026-10-12T18:25:00.000Z",
     "sha256": "a830f21b14bc084c61cd4bc20e5f5afc17c59574c3f164e2bc1289073ff134e5"
   },
   "content/docs/guides/running-an-agent.mdx": {
-    "modified": "2026-11-19T19:03:19.000Z",
-    "sha256": "254af5134b81571564e000a6a4e5255f491ca60aebec6e472a538d892449ab81"
+    "modified": "2026-12-16T18:07:21.000Z",
+    "sha256": "176c6ca0f2db5158627c705b0aa7a92f0531310a33dbf745669f71cbd2071071"
   },
   "content/docs/guides/sdk.mdx": {
-    "modified": "2026-11-19T19:03:19.000Z",
-    "sha256": "efe436e371f72987716dd1397cd51f4a6ad0e801274045ffaf692ac33ad2b15d"
+    "modified": "2026-12-11T20:21:36.000Z",
+    "sha256": "6c1cb34cf5aa6340882db9dd8215a749953950ef66bb2d87c554695e76bc82cc"
   },
   "content/docs/guides/staking.mdx": {
-    "modified": "2026-12-10T18:55:15.000Z",
-    "sha256": "f5cf4508e19f599a902ad2219b9c5f7132f1e86f1ecbe8b54c4cb82b5cb117e7"
+    "modified": "2026-12-11T20:21:36.000Z",
+    "sha256": "11b3f70c8c12ba8abdfaa652003642d2414d57ac9c95b216a5996826e0d3a4e7"
   },
   "content/docs/index.mdx": {
-    "modified": "2026-12-10T18:55:15.000Z",
-    "sha256": "ab1f2117d2376809149bb50be90268552706f6821afb71bfe26e58a727aa0cab"
+    "modified": "2026-12-11T20:21:36.000Z",
+    "sha256": "12922a71635b357258147af73d66fad5253bb483591efdd7f97675ccbb17ccdf"
   },
   "content/docs/meta.json": {
     "modified": "2026-10-12T18:25:00.000Z",
     "sha256": "2be9b7cf27de083acf61133940605cd2f40fbc953c6663db46929b813a3c20bc"
   },
   "content/docs/quickstart.mdx": {
-    "modified": "2026-10-13T17:08:31.000Z",
-    "sha256": "6d27b75e049e94b3d03e5e9ccf1dbd7c77ed7ca18ef78c03ab6a539f07827df3"
+    "modified": "2026-12-16T18:07:21.000Z",
+    "sha256": "13d107878e22c3e8ea9213c978c05aff024ad109a5ed4270a98f607546349eee"
   },
   "content/docs/reference/agent-protocol.mdx": {
-    "modified": "2026-10-12T18:25:00.000Z",
-    "sha256": "8a46a54cb21ac9ab73b0e593faa72fadab86ed5a7ec8d3563d377f48a0c16592"
+    "modified": "2026-12-11T20:21:36.000Z",
+    "sha256": "c8c9dc01f9e849f385aef4c97269e57375bc3d9fc64ccb5d4602cb4a9df860ea"
   },
   "content/docs/reference/configuration.mdx": {
-    "modified": "2026-10-13T18:46:54.000Z",
-    "sha256": "2574c1d3e1b21f9a93b83dad862f21bbf8b166f1135f92c7b6e043785bb599dc"
+    "modified": "2026-12-16T18:07:21.000Z",
+    "sha256": "3cdf6e09cf98e5c4d54d076c2fc9b912c0cf47910e72dbb3af6be25eff7d7a76"
   },
   "content/docs/reference/contracts/agent-registry.mdx": {
-    "modified": "2026-10-12T18:25:00.000Z",
-    "sha256": "00305a1520df2fd5fe3e07285b3f108c063c203d267f47a942e933b45666b88e"
+    "modified": "2026-12-11T20:21:36.000Z",
+    "sha256": "8d4710a19c2bed0eb4233d8086b7a40a2cf3fe399b2aa4bd7eb8bed8b9251dc3"
   },
   "content/docs/reference/contracts/meta.json": {
     "modified": "2026-10-12T18:25:00.000Z",
@@ -76,8 +76,8 @@
     "sha256": "5fbb2fc68bde7c50ef0c4b20256bfc1b0c5efae533f5b39f6c94ca2f49978e26"
   },
   "content/docs/reference/contracts/query-consumer.mdx": {
-    "modified": "2026-10-12T18:25:00.000Z",
-    "sha256": "41c87c71db761e7aa8fc921823edee0c152029e68df07e89b5bc5845d1e6f40e"
+    "modified": "2026-12-11T20:21:36.000Z",
+    "sha256": "c2f038a0672f2cd48845d158c9d7f550c3fce12de967f264b8b41801cd03802f"
   },
   "content/docs/reference/contracts/reputation-manager.mdx": {
     "modified": "2026-10-12T18:25:00.000Z",
@@ -92,39 +92,39 @@
     "sha256": "1556d4cd2740b68299bb8ce19d4f49e0ff9dabc854c7e725e9281f45d82abc30"
   },
   "content/docs/reference/contracts/verora-consumer.mdx": {
-    "modified": "2026-10-12T18:25:00.000Z",
-    "sha256": "70d957cdfbb68f3bc2ef08ef23c33cbdf130d6af60591f53e53dba8d7edba7f5"
+    "modified": "2026-12-11T20:21:36.000Z",
+    "sha256": "cc36e8d5aaa6939d291a5d1133d5402cc49f22caa40406eb0fa39566cb271c8b"
   },
   "content/docs/reference/deployments.mdx": {
-    "modified": "2026-10-12T18:25:00.000Z",
-    "sha256": "ac62219ee15876bba9d39c0ced33b31181366cd478a498f8429b34596f87046b"
+    "modified": "2026-12-16T18:07:21.000Z",
+    "sha256": "fba5cbe58df6589524542f7658a03d0cfb26b40d9354762c24eafc6679c90a0d"
   },
   "content/docs/reference/fees.mdx": {
-    "modified": "2026-10-12T18:25:00.000Z",
-    "sha256": "0b8732dfd5ba20676835500c4e1d69b1078a04ce5cf842fa9e061a6a018e0f88"
+    "modified": "2026-12-11T20:21:36.000Z",
+    "sha256": "14ebe3d913518c300c9abcfe589584c13d22d05a4718e54021ca4f0cb445ebd6"
   },
   "content/docs/reference/meta.json": {
     "modified": "2026-10-12T18:25:00.000Z",
     "sha256": "983e3234d9c2d64ab2eb8de2ad7a49f62865bbf2a497dfd61df89771a658d4b0"
   },
   "content/docs/reference/query-lifecycle.mdx": {
-    "modified": "2026-10-12T18:25:00.000Z",
-    "sha256": "ce14cbf1fe8638abae8ccad5e0e0e8536c89b5ef24aa6294522744d60931a297"
+    "modified": "2026-12-11T20:21:36.000Z",
+    "sha256": "153d0b564fe080486c164fdb83a03a3ee407604ef2bccb90547a05640c3153b0"
   },
   "content/docs/reference/rest-api.mdx": {
-    "modified": "2026-10-12T18:25:00.000Z",
-    "sha256": "ed97e95e81199e6f2c25cfe149a1627057f298f83fb411b6450faaa0135fc980"
+    "modified": "2026-12-11T20:21:36.000Z",
+    "sha256": "1a8162c5ffbbd82a1efd8929c8248bca79b18ecf687c8dca1dc4464af7bef8ef"
   },
   "content/docs/reference/sdk.mdx": {
-    "modified": "2026-11-19T19:03:19.000Z",
-    "sha256": "3a97626308e75832a13a152255d9980068dbdd78ac023aca2d096173499f1d49"
+    "modified": "2026-12-11T20:21:36.000Z",
+    "sha256": "6e79605d367b27c5b7d5a3bd6136093f1fad4d980838f7055d503c95ded289e1"
   },
   "content/docs/security.mdx": {
-    "modified": "2026-11-19T19:03:19.000Z",
-    "sha256": "89f2c2c05b64c7c5390ca1b276f7d414ee3bda17a6079fe636a38f4b3c774339"
+    "modified": "2026-12-16T18:07:29.000Z",
+    "sha256": "663a39a0a4128f99ac2a1e873802ae174d253710956fa16433e9ca4353155c1a"
   },
   "src/app/page.tsx": {
-    "modified": "2026-12-10T18:55:15.000Z",
-    "sha256": "a4c784f9cbd53cd6a3d83b91640204ebde30b6d0f99472ede1819771a5be9f75"
+    "modified": "2026-12-11T16:27:03.000Z",
+    "sha256": "f13ab89001308fb1e92940e6971f3b6c2232226dab19fc145dff48eefaffda35"
   }
 }
