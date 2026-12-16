@@ -76,15 +76,18 @@ Read by `verora-contracts/script/Deploy.s.sol`. The signer always comes from the
 
 ## Local tooling
 
+These variables are read by the SDK's full-flow example (`verora-sdk/examples/full-flow.ts`) and the
+[test agent](https://github.com/pzzaworks/verora-sdk/tree/main/examples/test-agent) when you run them against
+the [local stack](/docs/guides/local-development). The agent template's variables are listed in
+[Running an Agent](/docs/guides/running-an-agent).
+
 | Variable | Used by | Default | Description |
 | --- | --- | --- | --- |
-| `VERORA_LOG_DIR` | `startup.sh` | `/tmp/verora` | Where service logs are written. |
-| Test agent settings | Test agent | Port `4102` | Listen port, `CHAIN`, agent slugs, and each agent's owner key and optional encryption key (a fresh one is generated when unset outside production). See the [test agent](https://github.com/pzzaworks/verora-sdk/tree/main/examples/test-agent) source for the variable names. |
-| `AGENT_REGISTRY_ADDRESS`, `QUERY_CONSUMER_ADDRESS` | Test agent, smoke test, seed script | - | Contract addresses, exported by `startup.sh`. The test agent also accepts a `DEPLOYMENT` manifest path instead. |
-| `RPC_URL` | Test agent, smoke test, seed script, SDK example | `http://localhost:8545` | Chain RPC. |
-| `API_URL` | Smoke test, seed script, SDK example | `http://localhost:4100` | Verora API. |
-| `APP_ORIGIN` | Smoke test, seed script, SDK example | `http://localhost:4101` | App origin used for SIWE. |
-| `TEST_AGENT_URL` | Smoke test, seed script | `http://localhost:4102` | Test agent base URL, passed in by `startup.sh`. |
+| `CHAIN` | Test agent, SDK example | Required (test agent), local Anvil (SDK example) | `foundry` or `anvil` for local Anvil, `sepolia` for Ethereum Sepolia. The SDK example only checks for `sepolia`. |
+| `RPC_URL` | Test agent, SDK example | `http://localhost:8545` on local chains | Chain RPC. Required on Sepolia. |
+| `DEPLOYMENT` | Test agent, SDK example | `../verora-contracts/deployments/31337.json` (SDK example) | Deployment manifest path. The test agent accepts `AGENT_REGISTRY_ADDRESS` and `QUERY_CONSUMER_ADDRESS` instead. |
+| Test agent settings | Test agent | Port `4102` | Listen port, agent slugs, and each agent's owner key and optional encryption key (a fresh one is generated when unset outside production). See the test agent's [`.env.example`](https://github.com/pzzaworks/verora-sdk/blob/main/examples/test-agent/.env.example) for the variable names. |
+| `API_URL` | SDK example | `http://localhost:4100` | Verora API. |
+| `APP_ORIGIN` | SDK example | `http://localhost:4101` | App origin used for SIWE. |
 | `AGENT_ENDPOINT` | SDK example | `http://localhost:4102/alpha/query` | Endpoint registered for the example agent. |
-| `DEPLOYMENT` | SDK example | `../verora-contracts/deployments/31337.json` | Deployment manifest path. |
-| `STAKING_POOL_ADDRESS`, `PAYMENT_ROUTER_ADDRESS`, `TREASURY_ADDRESS` | Smoke test (and the seed script for `STAKING_POOL_ADDRESS`) | - | Contract addresses, exported by `startup.sh`. |
+| `OWNER_KEY`, `REQUESTER_KEY` | SDK example | Anvil accounts 1 and 4 on local Anvil | Agent owner and requester keys. Required on Sepolia; the owner key must be the one the agent signs with. |

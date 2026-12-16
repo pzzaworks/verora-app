@@ -104,8 +104,10 @@ pnpm test:e2e    # Playwright tests
 
 The Playwright tests run against a local stack: Anvil on port 8545, the API on port 4100, and the app on port
 4101 (override with `RPC_URL`, `API_URL`, and `APP_URL`). They use unlocked Anvil development accounts and start
-`pnpm dev --port 4101` themselves when no app is running. `pnpm test:e2e:ui` and `pnpm test:e2e:headed` open the
-Playwright UI or a visible browser.
+`pnpm dev --port 4101` themselves when no app is running. The wallet tests also need an active agent owned by Anvil
+account 1 that answers queries; the [Local Development guide](https://veroraprotocol.com/docs/guides/local-development)
+sets up the stack and registers one. `pnpm test:e2e:ui` and `pnpm test:e2e:headed` open the Playwright UI or a
+visible browser.
 
 The documentation lives in [`content/docs`](content/docs) as MDX and is rendered with
 [pzzadocs](https://www.npmjs.com/package/pzzadocs). The contract ABIs in `src/config/abis.ts` are generated from

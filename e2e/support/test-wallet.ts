@@ -5,9 +5,9 @@ export const API_URL = process.env.API_URL || 'http://localhost:4100';
 
 /** Unlocked Anvil dev accounts (public test keys); Anvil signs and sends on their behalf */
 export const TEST_ACCOUNTS = {
-  /** Agent owner seeded by startup.sh; the mock agent answers for it */
+  /** Anvil account 1: owner of the agent registered by the SDK full-flow example */
   agentOwner: '0x70997970C51812dc3A010C7d01b50e0d17dc79C8',
-  /** Not used by startup.sh, so it acts as a regular user */
+  /** Anvil account 5: owns no agent, so it acts as a regular user */
   user: '0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc',
 } as const;
 

@@ -29,7 +29,8 @@ export default defineConfig({
   ],
 
   webServer: {
-    // Normally reused from `startup.sh`; otherwise the NEXT_PUBLIC_* variables must be set in the shell
+    // Reuses an app already running on port 4101; otherwise starts one, which reads the NEXT_PUBLIC_*
+    // variables from .env.local or the shell (local values in the Local Development guide)
     command: 'pnpm dev --port 4101',
     port: 4101,
     reuseExistingServer: true,

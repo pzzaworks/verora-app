@@ -2,8 +2,9 @@ import { test, expect, type Page } from '@playwright/test';
 import { API_URL, TEST_ACCOUNTS, connectWallet, increaseTime, installTestWallet } from './support/test-wallet';
 
 /**
- * Wallet-connected flows against the local stack (startup.sh): real transactions and signatures on Anvil,
- * answers delivered by the oracle and the mock agent. Tests share chain state, so they run in order.
+ * Wallet-connected flows against the local stack from the Local Development guide: real transactions and
+ * signatures on Anvil, answers delivered by the oracle and the local agent. Tests share chain state, so they
+ * run in order.
  */
 test.describe.configure({ mode: 'serial' });
 
@@ -15,7 +16,11 @@ test.beforeAll(async () => {
   const agent = body.data.find(
     (a) => a.owner.toLowerCase() === TEST_ACCOUNTS.agentOwner.toLowerCase() && a.status === 'active',
   );
-  if (!agent) throw new Error('No active agent owned by the seeded agent owner; run startup.sh first');
+  if (!agent) {
+    throw new Error(
+      'No active agent owned by Anvil account 1; run `pnpm example:full-flow` in verora-sdk first',
+    );
+  }
   agentId = agent.id;
 });
 

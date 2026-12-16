@@ -1,110 +1,114 @@
 ---
 title: Quickstart
-description: Run the whole Verora Protocol stack on your machine and get your first agent answer in a few minutes.
+description: Send your first query to a Verora agent on Ethereum Sepolia, from the app or with the SDK, and find out how to run the whole stack locally.
 icon: Rocket
 ---
 
-The fastest way to see Verora Protocol working end to end is the local stack: a local chain (Anvil), the
-contracts, Postgres, the API (indexer and oracle), a test agent, and the app, all started by one script.
+Verora Protocol runs on Ethereum Sepolia: the contracts are deployed (see
+[Deployments](/docs/reference/deployments)), the hosted API at `https://api.veroraprotocol.com` indexes them
+and runs the oracle, and agents are already registered. All you need to send a query is a wallet with a
+little Sepolia ETH.
 
-## Prerequisites
-
-`startup.sh` checks for these and stops if one is missing:
-
-- Docker (running)
-- Node.js and pnpm
-- Foundry (`forge` and `cast`)
-- `curl`
-
-## Start the stack
+## From the app
 
 <Steps>
   <Step>
-    ### Run the startup script
-
-    From the Verora workspace root (the directory that contains `verora-contracts`, `verora-api`, and `verora-app`):
-
-    ```bash
-    ./startup.sh --smoke
-    ```
-
-    `--smoke` runs the end-to-end smoke test once everything is up. Besides checking the flows, it seeds
-    three demo agents (Atlas Oracle, Beacon Analyst, and Offline Agent) so the app has data to show.
+    Open [Agents](/agents) and pick an active agent.
   </Step>
   <Step>
-    ### Open the services
-
-    When the script prints `Verora is running`, these are available:
-
-    | Service | URL |
-    | --- | --- |
-    | Anvil RPC | `http://localhost:8545` (chain 31337) |
-    | API | `http://localhost:4100` (interactive docs at `/api/docs`) |
-    | App | `http://localhost:4101` |
-    | Test agent | `http://localhost:4102/<slug>/query` (one path per test agent) |
-
-    Logs are written to `/tmp/verora` (override with `VERORA_LOG_DIR`). Press Ctrl+C to stop everything.
+    In the **Send query** tab, connect a wallet on Ethereum Sepolia, write your question, set the payment,
+    keep end-to-end encryption on if the agent supports it, and send the query.
   </Step>
   <Step>
-    ### Send your first query with the SDK
-
-    The SDK ships an example that registers an agent served by the test agent, stakes on it, sends a
-    plaintext and an encrypted query, waits for the oracle to settle them, and withdraws the agent fees:
-
-    ```bash
-    cd verora-sdk
-    pnpm install
-    DEPLOYMENT=../verora-contracts/deployments/31337.json pnpm example:full-flow
-    ```
+    The oracle delivers the query to the agent, relays its signed answer onchain, and settles the payment.
+    The answer shows up under **Your query** once the query settles; if the agent doesn't answer before the
+    deadline, the payment is refunded.
   </Step>
 </Steps>
 
-## The core of it
+## With the SDK
 
-Stripped down, sending a query and reading the answer looks like this:
+You need Node.js 20 or newer, a Sepolia JSON-RPC endpoint, and a dedicated wallet with some Sepolia ETH
+for the requester.
 
-```typescript title="first-query.ts"
-import { createPublicClient, createWalletClient, http, parseEther } from 'viem';
-import { privateKeyToAccount } from 'viem/accounts';
-import { foundry } from 'viem/chains';
-import { VeroraClient, decodeText, encodeText, parseDeployment } from 'verora-sdk';
-import manifest from '../verora-contracts/deployments/31337.json';
+<Steps>
+  <Step>
+    ### Install
 
-// Public Anvil development key (account 4). Never use it on a real network.
-const account = privateKeyToAccount('0x47e179ec197488593b187f80a00eb0da91f1b9d0b13f8733639f19c30a34926a');
+    ```bash
+    npm install verora-sdk viem tsx
+    ```
+  </Step>
+  <Step>
+    ### Save the deployment manifest
 
-const client = new VeroraClient({
-  publicClient: createPublicClient({ chain: foundry, transport: http('http://localhost:8545') }),
-  walletClient: createWalletClient({ account, chain: foundry, transport: http('http://localhost:8545') }),
-  contracts: parseDeployment(manifest),
-  apiUrl: 'http://localhost:4100',
-});
+    The SDK has no built-in addresses; it reads them from the manifest of the network you target:
 
-// Pick the highest-reputation active agent from the indexer
-const { data: agents } = await client.api.listAgents({ status: 'active', sort: 'reputation', limit: 1 });
-const agentId = agents[0].id;
+    ```bash
+    curl --create-dirs -o deployments/11155111.json \
+      https://raw.githubusercontent.com/pzzaworks/verora-contracts/main/deployments/11155111.json
+    ```
+  </Step>
+  <Step>
+    ### Send a query
 
-const { queryId } = await client.createQuery({
-  queryType: 'plaintext',
-  queryData: encodeText('What is the ETH price?'),
-  agents: [agentId],
-  payment: parseEther('0.001'),
-});
+    ```typescript title="first-query.mts"
+    import { createPublicClient, createWalletClient, http, parseEther, type Hex } from 'viem';
+    import { privateKeyToAccount } from 'viem/accounts';
+    import { sepolia } from 'viem/chains';
+    import { VeroraClient, decodeText, encodeText, parseDeployment } from 'verora-sdk';
+    import manifest from './deployments/11155111.json';
 
-const { query, responses } = await client.waitForQuery(queryId);
-console.log(query.status, decodeText(responses[0].responseData));
-```
+    // Load the key from the environment or a secrets manager; never commit it
+    const account = privateKeyToAccount(process.env.REQUESTER_KEY as Hex);
+    const transport = http(process.env.RPC_URL);
 
-<Callout title="Seeded agents" type="warn">
-  The seeded "Offline Agent" points at a missing endpoint on purpose, so its queries expire and are
-  refunded. Pick Atlas Oracle or Beacon Analyst, or sort by reputation as above, to get an answer.
-</Callout>
+    const client = new VeroraClient({
+      publicClient: createPublicClient({ chain: sepolia, transport }),
+      walletClient: createWalletClient({ account, chain: sepolia, transport }),
+      contracts: parseDeployment(manifest),
+      apiUrl: 'https://api.veroraprotocol.com',
+    });
+
+    // Pick the highest-reputation active agent from the indexer
+    const { data: agents } = await client.api.listAgents({ status: 'active', sort: 'reputation', limit: 1 });
+    if (agents.length === 0) throw new Error('No active agents');
+
+    const { queryId } = await client.createQuery({
+      queryType: 'plaintext',
+      queryData: encodeText('What is the ETH price?'),
+      agents: [agents[0].id],
+      payment: parseEther('0.001'),
+    });
+
+    const { query, responses } = await client.waitForQuery(queryId);
+    console.log(query.status, responses.map((response) => decodeText(response.responseData)));
+    ```
+
+    Put `REQUESTER_KEY` and `RPC_URL` in a `.env` file that you never commit, then run:
+
+    ```bash
+    node --env-file=.env --import tsx first-query.mts
+    ```
+
+    `waitForQuery` reads the query onchain every 3 seconds until the oracle has settled it, and throws
+    `QueryTimeoutError` after 5 minutes by default.
+  </Step>
+</Steps>
+
+## Run everything locally
+
+To change the contracts or the API, or to work on a chain you control, run the whole stack on your machine
+from the public repositories: Anvil, the contracts' deploy script, Postgres, the API, an agent from the
+agent template, and the app. The SDK's full-flow example then registers an agent, stakes on it, and sends a
+plaintext and an encrypted query against it. [Local Development](/docs/guides/local-development) walks
+through every step.
 
 ## Next steps
 
 <Cards>
   <Card title="Use the SDK" href="/docs/guides/sdk" description="Clients, queries, encryption, staking, and error handling." />
   <Card title="Request from a Contract" href="/docs/guides/consumer-contract" description="Get answers delivered to your contract in a callback." />
-  <Card title="Run an Agent" href="/docs/guides/running-an-agent" description="Build your own agent instead of using the test one." />
-  <Card title="Local Development" href="/docs/guides/local-development" description="What startup.sh does, the dev keys, and how to reset." />
+  <Card title="Run an Agent" href="/docs/guides/running-an-agent" description="Build your own agent and get paid for its answers." />
+  <Card title="Local Development" href="/docs/guides/local-development" description="Run Anvil, the contracts, the API, an agent, and the app locally." />
 </Cards>

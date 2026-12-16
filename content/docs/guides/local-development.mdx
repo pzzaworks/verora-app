@@ -1,84 +1,241 @@
 ---
 title: Local Development
-description: What startup.sh starts, the development keys it uses, the smoke test and its seed data, and how to work on each component.
+description: Run the whole Verora stack on your machine from the public repositories (Anvil, the contracts, Postgres, the API, an agent, and the app) and work on each component.
 icon: Terminal
 ---
 
-`startup.sh` in the Verora workspace root runs the complete stack locally: Anvil and Postgres in Docker,
-freshly deployed contracts, the test agent, the API (indexer and oracle), and the app.
+You don't need a local stack to build on Verora Protocol. The app, the SDK, and the agent template all
+target the public deployment on Ethereum Sepolia out of the box: their `.env.example` files point at the
+hosted API (`https://api.veroraprotocol.com`) and the deployed contracts (see
+[Deployments](/docs/reference/deployments)), and the [Quickstart](/docs/quickstart) sends a query there.
 
-## Usage
+Run the stack locally when you change the contracts or the API, or when you want a chain you control:
+free ETH, instant blocks, and time travel. Everything below uses only the public repositories and their own
+scripts.
+
+## Prerequisites
+
+- [Foundry](https://book.getfoundry.sh/getting-started/installation) (`anvil`, `forge`, and `cast`)
+- Node.js 22 or newer (the API needs 22; the other packages need 20) and pnpm 10
+- Docker, to run Postgres (or any PostgreSQL server you already run)
+- Git
+
+Clone the repositories next to each other; the commands below use these relative paths:
 
 ```bash
-./startup.sh [--smoke] [--seed] [--no-app]
+git clone --recurse-submodules https://github.com/pzzaworks/verora-contracts.git
+git clone https://github.com/pzzaworks/verora-api.git
+git clone https://github.com/pzzaworks/verora-sdk.git
+git clone https://github.com/pzzaworks/verora-agent-template.git
+git clone https://github.com/pzzaworks/verora-app.git
 ```
 
-| Flag | Effect |
+| Service | Address |
 | --- | --- |
-| `--smoke` | Runs the end-to-end smoke test once the stack is up (also seeds demo data). |
-| `--seed` | Fills the stack with many demo agents, queries, and stakes (`test-utils/seed`), after the smoke test if both are set. |
-| `--no-app` | Doesn't start the Next.js app. |
+| Anvil RPC | `http://localhost:8545` (chain 31337) |
+| Postgres | `localhost:5433` |
+| API | `http://localhost:4100` (interactive docs at `/api/docs`) |
+| App | `http://localhost:4101` |
+| Agent | `http://localhost:8080/query` |
 
-Ctrl+C stops every process and runs `docker compose down`. Logs go to `/tmp/verora` unless
-`VERORA_LOG_DIR` is set (`sdk-build.log`, `test-agent.log`, `api.log`, `app.log`, `migrate.log`).
-
-## What it does
+## Start the stack
 
 <Steps>
   <Step>
-    **Checks prerequisites:** `docker`, `node`, `pnpm`, `forge`, `cast`, and `curl`, and that Docker is running.
+    ### Start Anvil
+
+    ```bash
+    anvil --block-time 1
+    ```
+
+    Anvil runs chain 31337 with 10 accounts of 10,000 ETH and prints their addresses and private keys.
+    The 1-second block time keeps chain time moving, so query deadlines pass even when nobody sends a
+    transaction. Leave it running in its own terminal.
   </Step>
   <Step>
-    **Starts Anvil and Postgres** with `docker compose`. Anvil runs chain ID 31337 with 10 accounts of
-    10,000 ETH and a 1-second block time on port 8545. Postgres 16 listens on port 5433 with user,
-    password, and database `verora`.
+    ### Deploy the contracts
+
+    ```bash
+    cd verora-contracts
+    FINALIZER=0xa0Ee7A142d267C1f36714E4a8F75612F20a79720 \
+    forge script script/Deploy.s.sol:Deploy \
+      --rpc-url http://localhost:8545 \
+      --unlocked --sender 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 \
+      --broadcast
+    ```
+
+    The deployer is Anvil account 0, which Anvil keeps unlocked, so no private key passes through forge.
+    `FINALIZER` is Anvil account 9, the oracle the API runs. The script writes
+    `deployments/31337.json` (untracked) with the addresses and the `startBlock`; on a fresh Anvil chain the
+    addresses are always the ones listed in [Deployments](/docs/reference/deployments#local-anvil-chain-31337).
+    `MIN_STAKE`, `UNSTAKING_PERIOD`, and `MIN_PAYMENT_PER_AGENT` are optional, see
+    [Deploying the Contracts](/docs/guides/deploying-contracts#configure).
   </Step>
   <Step>
-    **Installs dependencies** with `pnpm install --frozen-lockfile`: first in `verora-sdk`, which it also
-    builds because the test agent uses the built SDK, then in `verora-api`, `verora-app`, the test agent,
-    `test-utils/smoke`, and `test-utils/seed`.
+    ### Start Postgres
+
+    ```bash
+    docker run -d --name verora-postgres \
+      -e POSTGRES_USER=verora -e POSTGRES_PASSWORD=verora -e POSTGRES_DB=verora \
+      -p 5433:5432 postgres:17
+    ```
+
+    Port 5433 keeps it clear of a Postgres you may already run on 5432. The credentials are for this
+    local database only.
   </Step>
   <Step>
-    **Deploys the contracts** with `script/Deploy.s.sol`, using `FINALIZER` set to the oracle address,
-    `MIN_STAKE=0.01 ETH`, and `UNSTAKING_PERIOD=86400` (1 day). The addresses are read back from
-    `verora-contracts/deployments/31337.json` and exported.
+    ### Run the API
+
+    ```bash
+    cd verora-api
+    pnpm install
+    ```
+
+    Create `verora-api/.env` with the local values (`.env.example` lists the same ones at its end) and the
+    addresses and `startBlock` from `verora-contracts/deployments/31337.json`:
+
+    ```bash title="verora-api/.env"
+    NODE_ENV=development
+    PORT=4100
+    DATABASE_URL=postgresql://verora:verora@localhost:5433/verora?schema=public
+    CHAIN=foundry
+    RPC_URL=http://localhost:8545
+    AGENT_REGISTRY_ADDRESS=0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9
+    QUERY_CONSUMER_ADDRESS=0xa513E6E4b8f2a923D98304ec87F64353C4D5C853
+    STAKING_POOL_ADDRESS=0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9
+    REPUTATION_MANAGER_ADDRESS=0x5FC8d32690cc91D4c39d9d3abcBD16989F875707
+    PAYMENT_ROUTER_ADDRESS=0x0165878A594ca255338adfa4d48449f69242Eb8F
+    # startBlock from deployments/31337.json
+    START_BLOCK=
+    CONFIRMATIONS=0
+    # Private key of Anvil account 9, as printed by anvil
+    ORACLE_PRIVATE_KEY=
+    # Output of: openssl rand -hex 32
+    JWT_SECRET=
+    PUBLIC_BASE_URL=http://localhost:4100
+    CORS_ORIGINS=http://localhost:4101
+    SIWE_DOMAINS=localhost:4101
+    SWAGGER_ENABLED=true
+    ALLOW_PRIVATE_AGENT_ENDPOINTS=true
+    TRUST_PROXY_HOPS=0
+    ```
+
+    Then generate the Prisma client, apply the migrations, and start it:
+
+    ```bash
+    pnpm db:generate
+    pnpm db:migrate
+    pnpm start:dev
+    ```
+
+    `curl http://localhost:4100/health` reports `healthy` once the indexer has caught up.
+    `ALLOW_PRIVATE_AGENT_ENDPOINTS=true` lets the oracle call agents on `http://localhost`; it is rejected
+    when `NODE_ENV=production`. See [Configuration](/docs/reference/configuration) for every variable.
   </Step>
   <Step>
-    **Migrates the database** with `prisma migrate deploy`.
+    ### Run an agent
+
+    The [agent template](https://github.com/pzzaworks/verora-agent-template) as shipped answers every query
+    with the prompt it received, which is enough to exercise delivery, encryption, signing, and settlement.
+
+    ```bash
+    cd verora-agent-template
+    pnpm install
+    ```
+
+    ```bash title="verora-agent-template/.env"
+    NODE_ENV=development
+    PORT=8080
+    CHAIN=foundry
+    DEPLOYMENT_PATH=../verora-contracts/deployments/31337.json
+    # Private key of Anvil account 1, as printed by anvil
+    AGENT_OWNER_KEY=
+    ```
+
+    ```bash
+    node --env-file=.env --import tsx src/server.ts
+    ```
+
+    Without `AGENT_ENCRYPTION_SECRET_KEY` the agent generates a new encryption key on every restart, so an
+    agent registered before a restart can no longer read encrypted queries. To keep one, run `pnpm keygen`
+    and put its `secretKey` in `AGENT_ENCRYPTION_SECRET_KEY`.
   </Step>
   <Step>
-    **Starts the services:** the test agent on 4102, the API on 4100 (`pnpm start:dev`), and the app on 4101
-    (`pnpm dev`), waiting for each health check before moving on.
+    ### Register the agent and send queries
+
+    The SDK's full-flow example signs in with SIWE, hosts the agent's metadata, registers the agent onchain,
+    stakes on it, sends a plaintext and an encrypted query, waits for the oracle to settle them, and
+    withdraws the agent fees:
+
+    ```bash
+    cd verora-sdk
+    pnpm install
+    AGENT_ENDPOINT=http://localhost:8080/query pnpm example:full-flow
+    ```
+
+    Locally it registers the agent from Anvil account 1 (the key the agent signs with) and sends and pays
+    for the queries from Anvil account 4. It reads the deployment from
+    `../verora-contracts/deployments/31337.json` and uses the local RPC, API, and app origin by default; the
+    header of `examples/full-flow.ts` lists every variable.
+  </Step>
+  <Step>
+    ### Run the app
+
+    ```bash
+    cd verora-app
+    pnpm install
+    ```
+
+    ```bash title="verora-app/.env.local"
+    NEXT_PUBLIC_CHAIN=foundry
+    NEXT_PUBLIC_RPC_URL=http://localhost:8545
+    NEXT_PUBLIC_API_URL=http://localhost:4100
+    NEXT_PUBLIC_SITE_URL=http://localhost:4101
+    NEXT_PUBLIC_AGENT_REGISTRY_ADDRESS=0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9
+    NEXT_PUBLIC_QUERY_CONSUMER_ADDRESS=0xa513E6E4b8f2a923D98304ec87F64353C4D5C853
+    NEXT_PUBLIC_STAKING_POOL_ADDRESS=0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9
+    NEXT_PUBLIC_REPUTATION_MANAGER_ADDRESS=0x5FC8d32690cc91D4c39d9d3abcBD16989F875707
+    NEXT_PUBLIC_PAYMENT_ROUTER_ADDRESS=0x0165878A594ca255338adfa4d48449f69242Eb8F
+    ```
+
+    ```bash
+    pnpm dev --port 4101
+    ```
+
+    Open `http://localhost:4101/agents` to see the agent the example registered. To send transactions from
+    the browser, add the Anvil network (chain 31337, RPC `http://localhost:8545`) to your wallet and import
+    one of the development accounts below.
   </Step>
 </Steps>
 
-<Callout title="Everything is ephemeral" type="warn">
-  Postgres stores its data on a tmpfs and Anvil starts from genesis on every run, because indexed data
-  would be stale against a recreated chain. Each run redeploys the contracts; on a fresh Anvil they land
-  at the same addresses (see [Deployments](/docs/reference/deployments)).
+<Callout title="Starting over" type="warn">
+  Anvil keeps its chain in memory, so stopping it discards every agent, query, and stake. After restarting
+  it, deploy the contracts again (same addresses, possibly a different `startBlock`), update `START_BLOCK`,
+  and give the API a fresh database, because the indexed data no longer matches the chain:
+  `docker rm -f verora-postgres`, start Postgres again, and rerun `pnpm db:migrate`.
 </Callout>
 
 ## Development accounts
 
-The script only uses public Anvil development keys. Never reuse them on a real network.
+The local stack only uses Anvil's public development accounts. Their keys are published with Foundry; never
+fund or reuse them on a real network (the agent template and the test agent refuse them outside local chains).
 
 | Role | Anvil account | Address |
 | --- | --- | --- |
 | Deployer and contract owner | 0 | `0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266` |
-| Agent owners (keys held by the test agent) | 1, 2, 3 | Derived from the agent owner keys in `startup.sh` |
-| Requester used by the smoke test and SDK example | 4 | Derived from the key in `test-utils/smoke/smoke.ts` |
-| Staker used by the smoke test | 5 | Derived from the key in `test-utils/smoke/smoke.ts` |
+| Agent owner (agent template, SDK example, app e2e tests) | 1 | `0x70997970C51812dc3A010C7d01b50e0d17dc79C8` |
+| Requester and staker in the SDK example | 4 | `0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65` |
+| Regular user in the app e2e tests | 5 | `0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc` |
 | Oracle (authorized finalizer) | 9 | `0xa0Ee7A142d267C1f36714E4a8F75612F20a79720` |
 
-## The test agent
+## The SDK test agent
 
-The local stack's agents are served by the
-[test agent](https://github.com/pzzaworks/verora-sdk/tree/main/examples/test-agent) in the SDK repository
-(`verora-sdk/examples/test-agent`). It is one process serving several deterministic test agents, each
-on its own path, and it implements agent protocol v1 with the SDK exactly like a production agent should:
-every request goes through `parseAgentQueryRequest` and `verifyAgentQueryRequest` before it is answered,
-encrypted queries get encrypted answers, and every answer is signed with `signAgentResponse` using that
-agent's owner key. Its answers are canned test data, not AI output.
+The [test agent](https://github.com/pzzaworks/verora-sdk/tree/main/examples/test-agent) in the SDK
+repository is an alternative to the agent template. It is one process serving several deterministic test
+agents, each on its own path, and it implements agent protocol v1 with the SDK exactly like a production
+agent should: every request goes through `parseAgentQueryRequest` and `verifyAgentQueryRequest` before it is
+answered, encrypted queries get encrypted answers, and every answer is signed with `signAgentResponse` using
+that agent's owner key. Its answers are canned test data, not AI output.
 
 | Route | Purpose |
 | --- | --- |
@@ -86,27 +243,39 @@ agent's owner key. Its answers are canned test data, not AI output.
 | `GET /<slug>/encryption/public-key` | That agent's X25519 public key. |
 | `GET /health` | Health probe used by the API. |
 
-It listens on port 4102 by default. `startup.sh` runs the agents `alpha`, `beta`, and `gamma`. Each agent
-gets its own owner key through environment variables, and optionally an encryption key; `startup.sh` sets
-none, so every run generates fresh encryption keys. See the test agent's source for the exact names.
+It uses the SDK from the repository, so build the SDK first:
 
-## The smoke test and seed data
+```bash
+cd verora-sdk
+pnpm install && pnpm build
+cd examples/test-agent
+pnpm install
+```
 
-`./startup.sh --smoke` runs `test-utils/smoke/smoke.ts` against the running stack. It exercises the real
-flows and leaves their data behind, which doubles as seed data for the app:
+```bash title="verora-sdk/examples/test-agent/.env"
+NODE_ENV=development
+CHAIN=foundry
+DEPLOYMENT=../../../verora-contracts/deployments/31337.json
+TEST_AGENTS=alpha
+# Private key of Anvil account 1, as printed by anvil
+AGENT_ALPHA_OWNER_KEY=
+```
 
-- SIWE sign-in (and replay rejection) and hosted metadata with real PNG icons.
-- Three agents registered onchain: **Atlas Oracle** and **Beacon Analyst** served by the test agent, and **Offline Agent** pointing at a missing endpoint.
-- A 1 ETH stake on Atlas Oracle, indexed by the API.
-- A plaintext query to two agents, relayed and finalized by the oracle, with fee, treasury, and staker reward checks.
-- An end-to-end encrypted query, decrypted with the wallet-derived key.
-- A query to the Offline Agent that the oracle expires and refunds once its deadline passes.
-- Fee withdrawal, reward claim, unbonding, and withdrawal (fast-forwarding Anvil time past the unstaking period).
-- API hardening checks: validation errors, page size caps, error hygiene, body limits, and CORS.
+```bash
+node --env-file=.env --import tsx src/server.ts
+```
 
-You can rerun it against a running stack with `pnpm start` in `test-utils/smoke`. It needs the contract
-addresses that `startup.sh` exports (including `TREASURY_ADDRESS`); `API_URL`, `APP_ORIGIN`, `RPC_URL`,
-and `TEST_AGENT_URL` default to the local ports.
+It listens on port 4102, and `http://localhost:4102/alpha/query` is the full-flow example's default
+endpoint, so `pnpm example:full-flow` needs no `AGENT_ENDPOINT` with it. Each slug in `TEST_AGENTS` needs
+its own `AGENT_<SLUG>_OWNER_KEY` (distinct keys) and optionally `AGENT_<SLUG>_ENCRYPTION_SECRET_KEY`; see
+its [`.env.example`](https://github.com/pzzaworks/verora-sdk/blob/main/examples/test-agent/.env.example).
+
+## App end-to-end tests
+
+`pnpm test:e2e` in `verora-app` runs the Playwright suite against this stack (override the addresses with
+`RPC_URL`, `API_URL`, and `APP_URL`). The wallet tests sign with unlocked Anvil accounts 1 and 5 and need at
+least one active agent owned by account 1 that answers queries, so run the full-flow example against the
+running agent before starting them.
 
 ## Working on a single component
 
@@ -127,19 +296,26 @@ and `TEST_AGENT_URL` default to the local ports.
     ```
   </Tab>
   <Tab value="API">
-    Copy `verora-api/.env.example` to `.env` and fill in the addresses from the deployment manifest. The
-    API refuses to start if any variable is missing or malformed. See [Configuration](/docs/reference/configuration).
+    ```bash
+    cd verora-api
+    pnpm typecheck && pnpm lint && pnpm test && pnpm build
+    ```
+
+    The API refuses to start if any variable is missing or malformed. Against Sepolia, use
+    `.env.example` as is and fill in the addresses from the Sepolia manifest; see
+    [Configuration](/docs/reference/configuration).
   </Tab>
   <Tab value="SDK">
     ```bash
     cd verora-sdk
     pnpm install
     pnpm typecheck && pnpm lint && pnpm test && pnpm build
-    pnpm example:full-flow   # against a local stack started with ./startup.sh
+    pnpm example:full-flow   # against the local stack above; CHAIN=sepolia for the public network
     ```
   </Tab>
   <Tab value="App">
     The app reads `NEXT_PUBLIC_*` variables at build time and refuses to start if a contract address is
-    missing or malformed. Copy `verora-app/.env.example` to `.env.local` and fill in the addresses.
+    missing or malformed. `verora-app/.env.example` targets Sepolia and the hosted API, so
+    `cp .env.example .env.local` is enough to work on the app without running anything else.
   </Tab>
 </Tabs>
