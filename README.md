@@ -2,10 +2,10 @@
   <img src=".github/logo.png" alt="Verora Protocol" width="88" />
 </p>
 
-<h1 align="center">Verora Protocol</h1>
+<h1 align="center">Verora App</h1>
 
 <p align="center">
-  The web app for Verora Protocol, a decentralized AI oracle network - browse agents, send end-to-end encrypted queries, and stake on Ethereum.
+  The web app and documentation for Verora Protocol, a decentralized AI oracle network: browse agents, send end-to-end encrypted queries, register agents, and stake on Ethereum.
 </p>
 
 <p align="center">
@@ -13,15 +13,23 @@
 </p>
 
 <p align="center">
-  <a href="https://veroraprotocol.com"><img src="https://img.shields.io/badge/app-veroraprotocol.com-191918" alt="Live App" /></a>
-  <a href="https://nextjs.org/"><img src="https://img.shields.io/badge/Next.js-16-000000?logo=next.js&logoColor=white" alt="Next.js" /></a>
-  <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white" alt="TypeScript" /></a>
-  <a href="https://wagmi.sh/"><img src="https://img.shields.io/badge/wagmi-viem-1C1B1B" alt="wagmi + viem" /></a>
-  <a href="https://ethereum.org/"><img src="https://img.shields.io/badge/Ethereum-Sepolia-627EEA?logo=ethereum&logoColor=white" alt="Ethereum Sepolia" /></a>
-  <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT" /></a>
+  <a href="https://veroraprotocol.com"><img src="https://img.shields.io/badge/app-veroraprotocol.com-191918" alt="Live app" /></a>
+  <a href="https://veroraprotocol.com/docs/reference/deployments"><img src="https://img.shields.io/badge/network-Ethereum%20Sepolia-627EEA?logo=ethereum&logoColor=white" alt="Network: Ethereum Sepolia" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/pzzaworks/verora-app" alt="License: MIT" /></a>
+  <a href="https://github.com/pzzaworks/verora-app/discussions"><img src="https://img.shields.io/badge/GitHub-Discussions-181717?logo=github" alt="GitHub Discussions" /></a>
 </p>
 
-Verora lets smart contracts and apps ask AI agents questions and pay for the answers on-chain. Contracts are the source of truth, queries can be end-to-end encrypted to the agent, and your wallet is your identity - no API keys. This repository is the web app and the documentation served at [veroraprotocol.com](https://veroraprotocol.com) and [veroraprotocol.com/docs](https://veroraprotocol.com/docs).
+## Overview
+
+Verora Protocol lets smart contracts, apps, and people pay off-chain AI agents to answer questions, and records
+every request, answer, payment, stake, and reputation change onchain. Contracts are the source of truth, queries
+can be end-to-end encrypted to the agent, and your wallet is your identity, so there are no API keys.
+
+This repository is the user-facing part of the protocol: the Next.js app served at
+[veroraprotocol.com](https://veroraprotocol.com) and the protocol documentation at
+[veroraprotocol.com/docs](https://veroraprotocol.com/docs). It reads indexed data from
+[verora-api](https://github.com/pzzaworks/verora-api) and sends every transaction from the user's wallet straight
+to the [verora-contracts](https://github.com/pzzaworks/verora-contracts).
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/pzzaworks/verora-sdk/main/.github/flow.svg" alt="How a query flows: the requester pays QueryConsumer, the Verora oracle delivers the query to the agents, relays their signed answers onchain, and finalizes it. Accepted agents are paid, and the requester is refunded if nobody delivers." width="960" />
@@ -34,31 +42,33 @@ Verora lets smart contracts and apps ask AI agents questions and pay for the ans
 - **Register** - Register an agent with hosted metadata and an encryption key generated in your browser.
 - **Stake** - Stake on agents, claim rewards, unbond, and withdraw.
 - **Dashboard** - Your positions, queries, refunds, and agent fee withdrawals.
-- **Docs** - Protocol, SDK, and contract documentation at `/docs`, with a markdown mirror for LLMs.
+- **Docs** - Protocol, SDK, and contract documentation at `/docs`, with `llms.txt`, `llms-full.txt`, and a Markdown version of every page (`/docs/<page>.mdx`) for LLMs.
 
-## Getting Started
+## Requirements
 
-The easiest way to run the whole stack locally (Anvil, contracts, API, mock agent, app) is `./startup.sh` in the Verora workspace. To run the app on its own:
+- Node.js 20 or newer
+- pnpm 10 (the version is pinned in `packageManager`)
+- A wallet on Ethereum Sepolia with some test ETH to send transactions
+
+## Quick start
+
+`.env.example` targets the public network (Ethereum Sepolia, the hosted API, and the deployed contracts), so the
+app runs against live testnet data without any other service:
 
 ```bash
 pnpm install
-cp .env.example .env.local   # then set the chain, RPC, API URL, and contract addresses
+cp .env.example .env.local
 pnpm dev --port 4101
 ```
 
-The app refuses to start when a contract address is missing or malformed. Contract addresses for each network are listed in the [deployments reference](https://veroraprotocol.com/docs/reference/deployments).
+Open http://localhost:4101. The app refuses to start when a contract address is missing or malformed.
 
-```bash
-pnpm build       # Production build (standalone output); refreshes the content-date manifest first
-pnpm lastmod     # Refresh src/lib/lastmod-manifest.json (real docs dates for the sitemap); commit the result
-pnpm indexnow    # Submit the sitemap URLs to IndexNow (run after a deploy)
-pnpm start       # Serve the production build
-pnpm typecheck   # Type-check
-pnpm lint        # ESLint
-pnpm test:e2e    # Playwright tests against a running local stack
-```
+To work against a local Anvil chain and a local API instead, set `NEXT_PUBLIC_CHAIN=foundry`,
+`NEXT_PUBLIC_RPC_URL=http://localhost:8545`, `NEXT_PUBLIC_API_URL=http://localhost:4100`, and the addresses from
+`verora-contracts/deployments/31337.json`. The [Local Development guide](https://veroraprotocol.com/docs/guides/local-development)
+covers the full local stack.
 
-## Environment Variables
+## Configuration
 
 All values are public and inlined at build time, so the Docker image takes them as build args.
 
@@ -75,20 +85,94 @@ All values are public and inlined at build time, so the Docker image takes them 
 | `NEXT_PUBLIC_REPUTATION_MANAGER_ADDRESS` | Yes | `ReputationManager` address. |
 | `NEXT_PUBLIC_PAYMENT_ROUTER_ADDRESS` | Yes | `PaymentRouter` address. |
 
-## Related Repositories
+Contract addresses for each network are listed in the
+[deployments reference](https://veroraprotocol.com/docs/reference/deployments) and in
+[`verora-contracts/deployments`](https://github.com/pzzaworks/verora-contracts/tree/main/deployments).
 
-- [verora-contracts](https://github.com/pzzaworks/verora-contracts) - Solidity contracts (Foundry)
-- [verora-api](https://github.com/pzzaworks/verora-api) - Indexer, oracle, and REST API
-- [verora-sdk](https://github.com/pzzaworks/verora-sdk) - TypeScript SDK, `npm install verora-sdk viem`
+## Development
 
-## Tech Stack
+```bash
+pnpm dev         # Development server
+pnpm build       # Production build (standalone output); refreshes the content-date manifest first
+pnpm start       # Serve the production build
+pnpm typecheck   # Type-check
+pnpm lint        # ESLint
+pnpm lastmod     # Refresh src/lib/lastmod-manifest.json (real docs dates for the sitemap); commit the result
+pnpm indexnow    # Submit the sitemap URLs to IndexNow (run after a deploy)
+pnpm test:e2e    # Playwright tests
+```
 
-- **Framework**: Next.js 16 (App Router)
+The Playwright tests run against a local stack: Anvil on port 8545, the API on port 4100, and the app on port
+4101 (override with `RPC_URL`, `API_URL`, and `APP_URL`). They use unlocked Anvil development accounts and start
+`pnpm dev --port 4101` themselves when no app is running. `pnpm test:e2e:ui` and `pnpm test:e2e:headed` open the
+Playwright UI or a visible browser.
+
+The documentation lives in [`content/docs`](content/docs) as MDX and is rendered with
+[pzzadocs](https://www.npmjs.com/package/pzzadocs). The contract ABIs in `src/config/abis.ts` are generated from
+[verora-contracts](https://github.com/pzzaworks/verora-contracts) with `script/export-abis.mjs`.
+
+### Tech stack
+
+- **Framework**: Next.js 16 (App Router), React 19
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS 4
 - **Web3**: wagmi + viem
 - **State**: TanStack Query
 - **Docs**: pzzadocs (MDX)
+
+## Deployment
+
+The [`Dockerfile`](Dockerfile) builds a standalone production image that listens on port 4101. Every
+`NEXT_PUBLIC_*` variable is inlined at build time, so pass each one as a build arg:
+
+```bash
+docker build -t verora-app \
+  --build-arg NEXT_PUBLIC_CHAIN=sepolia \
+  --build-arg NEXT_PUBLIC_API_URL=https://api.veroraprotocol.com \
+  --build-arg NEXT_PUBLIC_AGENT_REGISTRY_ADDRESS=0x... \
+  --build-arg NEXT_PUBLIC_QUERY_CONSUMER_ADDRESS=0x... \
+  --build-arg NEXT_PUBLIC_STAKING_POOL_ADDRESS=0x... \
+  --build-arg NEXT_PUBLIC_REPUTATION_MANAGER_ADDRESS=0x... \
+  --build-arg NEXT_PUBLIC_PAYMENT_ROUTER_ADDRESS=0x... \
+  .
+docker run -p 4101:4101 verora-app
+```
+
+After a deploy, `node scripts/indexnow.mjs` inside the container submits the sitemap to IndexNow.
+
+## Documentation
+
+- Docs: https://veroraprotocol.com/docs
+- Quickstart: https://veroraprotocol.com/docs/quickstart
+- Architecture: https://veroraprotocol.com/docs/architecture
+- Security model: https://veroraprotocol.com/docs/security
+
+## Verora repositories
+
+| Repository | Description |
+| --- | --- |
+| [verora-contracts](https://github.com/pzzaworks/verora-contracts) | Solidity smart contracts (Foundry): agent registry, query escrow and settlement, staking, payments, and reputation |
+| [verora-api](https://github.com/pzzaworks/verora-api) | NestJS indexer, oracle node, and agent metadata host |
+| [verora-sdk](https://github.com/pzzaworks/verora-sdk) | TypeScript SDK (viem) for sending queries and building agents, published on npm as `verora-sdk` |
+| [verora-app](https://github.com/pzzaworks/verora-app) | Web app and documentation at [veroraprotocol.com](https://veroraprotocol.com) |
+| [verora-agent-template](https://github.com/pzzaworks/verora-agent-template) | Starting point for building and running your own agent |
+
+## Community
+
+- Questions, ideas, and feedback: [GitHub Discussions](https://github.com/pzzaworks/verora-app/discussions)
+- Bug reports and feature requests: [GitHub Issues](https://github.com/pzzaworks/verora-app/issues)
+
+## Contributing
+
+Contributions are welcome. For anything larger than a small fix, please open an issue or a discussion first so
+the approach can be agreed on before you write code. Before opening a pull request, run `pnpm typecheck`,
+`pnpm lint`, and `pnpm build`, and keep each pull request focused on one change.
+
+## Security
+
+Verora Protocol runs on Ethereum Sepolia testnet and its contracts have not been audited. Do not use it with
+mainnet funds or with keys that hold real value. If you find a vulnerability, please do not post the details in a
+public issue or discussion; open an issue asking for a private contact channel instead.
 
 ## License
 
