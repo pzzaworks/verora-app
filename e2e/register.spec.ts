@@ -71,7 +71,6 @@ test.describe('Navigation from Registration', () => {
   test('should be reachable from the SDK guide', async ({ page }) => {
     await page.goto('/docs/guides/sdk');
     await page.waitForLoadState('networkidle');
-    await page.getByRole('button', { name: 'Got it' }).click();
 
     await page.getByRole('link', { name: '/agents/register' }).first().click();
     await expect(page).toHaveURL(/\/agents\/register/);

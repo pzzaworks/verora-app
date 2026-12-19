@@ -6,7 +6,6 @@ import { Toaster } from 'react-hot-toast';
 import { WagmiProvider } from 'wagmi';
 
 import { config } from '@/config/wagmi';
-import { CookieBanner } from '@/components/shared/cookie-banner';
 
 interface ProvidersProps {
   children: ReactNode;
@@ -29,7 +28,6 @@ export function Providers({ children }: ProvidersProps) {
     <WagmiProvider config={config}>
       <QueryClientProvider client={queryClient}>
         {children}
-        <CookieBanner />
         <Toaster
           position="bottom-right"
           toastOptions={{

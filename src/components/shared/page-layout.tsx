@@ -342,6 +342,15 @@ export function PageLayout({ children }: { children: React.ReactNode }) {
                   pzza.works
                 </a>
               </p>
+              {/* What the storage notice used to say: there is nothing to consent to, so it lives
+                  here as a plain line instead of a banner over the page. */}
+              <p className="mt-2 max-w-[44ch] text-[13px] leading-5 text-muted">
+                {siteConfig.rybbitSiteId ? 'No cookies, only cookieless analytics.' : 'No cookies, no analytics.'} Local storage
+                keeps your wallet connection on this device.{' '}
+                <a href={siteConfig.links.privacy} className="underline hover:text-dark transition-colors">
+                  Privacy policy
+                </a>
+              </p>
             </div>
             <div className="grid grid-cols-2 gap-x-16 gap-y-10 lg:col-span-3">
               {footerColumns.map((column) => (
