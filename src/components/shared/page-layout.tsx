@@ -241,7 +241,7 @@ export function PageLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-cream">
       {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-cream">
+      <nav className="sticky top-0 z-50 bg-cream">
         <div className="max-w-[1200px] mx-auto px-5 lg:px-10 h-[60px] flex items-center justify-between relative">
           <Link href="/" className="flex items-center gap-1.5">
             <Image src="/logo.svg" alt="" width={112} height={28} unoptimized priority className="h-7 w-auto" />
@@ -320,7 +320,7 @@ export function PageLayout({ children }: { children: React.ReactNode }) {
       </div>
 
       {/* Main Content */}
-      <main className="pt-[60px]">{children}</main>
+      <main>{children}</main>
 
       {/* Footer */}
       <footer className="bg-cream border-t border-light-btn">

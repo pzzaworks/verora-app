@@ -6,6 +6,7 @@ import { RootProvider } from 'pzzadocs/ui';
 import './globals.css';
 import 'pzzadocs/styles.css';
 import { Providers } from './providers';
+import { AddressNotice } from '@/components/shared/address-notice';
 import { siteConfig } from '@/config/site';
 import config from '@/docs.config';
 import { buildPageMetadata } from '@/lib/page-metadata';
@@ -60,6 +61,7 @@ export default function RootLayout({
           />
         ) : null}
         <RootProvider theme={config.theme} search={config.search}>
+          <AddressNotice />
           <Providers>{children}</Providers>
         </RootProvider>
       </body>
