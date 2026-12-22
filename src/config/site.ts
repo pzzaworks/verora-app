@@ -1,4 +1,4 @@
-const DEFAULT_SITE_URL = 'https://veroraprotocol.com';
+const DEFAULT_SITE_URL = 'https://verora.pzza.works';
 
 /** Public origin of the app; NEXT_PUBLIC_SITE_URL overrides it (e.g. for staging). Trailing slashes are dropped. */
 function resolveSiteUrl(value: string | undefined): string {
@@ -6,7 +6,7 @@ function resolveSiteUrl(value: string | undefined): string {
   try {
     return new URL(value).origin;
   } catch {
-    throw new Error('NEXT_PUBLIC_SITE_URL must be an absolute URL, e.g. https://veroraprotocol.com');
+    throw new Error('NEXT_PUBLIC_SITE_URL must be an absolute URL, e.g. https://verora.pzza.works');
   }
 }
 
@@ -29,7 +29,7 @@ export const siteConfig = {
   /** Space-limited spots only, such as the installed app's short name */
   shortName: 'Verora',
   /** Other names search engines should tie to this site (WebSite.alternateName) */
-  alternateNames: ['Verora', 'veroraprotocol.com'],
+  alternateNames: ['Verora', 'verora.pzza.works'],
   /** Home page title; other pages use the `%s | Verora Protocol` template */
   title: 'Verora Protocol - The AI oracle network on Ethereum',
   description:

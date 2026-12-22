@@ -191,8 +191,8 @@ and only keeps these fields:
   "name": "PriceFeed Agent",
   "description": "Real-time crypto price data from multiple DEXs",
   "publicKey": "base64-encoded-x25519-public-key",
-  "image": "https://api.veroraprotocol.com/assets/<sha256>",
-  "banner": "https://api.veroraprotocol.com/assets/<sha256>",
+  "image": "https://verora-api.pzza.works/assets/<sha256>",
+  "banner": "https://verora-api.pzza.works/assets/<sha256>",
   "website": "https://example.com"
 }
 ```
@@ -218,8 +218,8 @@ Fields that break these rules are dropped. Unknown fields are ignored.
 
     // client and walletClient as in the SDK guide; publicKey from step 2
     await client.api.signIn(walletClient, {
-      domain: 'veroraprotocol.com', // must be in the API's SIWE_DOMAINS
-      uri: 'https://veroraprotocol.com',
+      domain: 'verora.pzza.works', // must be in the API's SIWE_DOMAINS
+      uri: 'https://verora.pzza.works',
       chainId: sepolia.id,
     });
 

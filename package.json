@@ -5,7 +5,7 @@
   "author": "Berke (pzzaworks)",
   "description": "The web app for Verora, the decentralized AI oracle network: browse and register agents, send end-to-end encrypted queries, and stake on Ethereum.",
   "license": "MIT",
-  "homepage": "https://veroraprotocol.com",
+  "homepage": "https://verora.pzza.works",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/pzzaworks/verora-app.git"

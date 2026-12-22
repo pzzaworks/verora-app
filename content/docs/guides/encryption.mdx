@@ -80,10 +80,10 @@ Because the key comes from a signature, the same wallet always gets the same key
 decryptable after reloads without storing any secret. This requires a deterministic signer; standard
 EOAs sign deterministically.
 
-<Callout title="Only sign this message on veroraprotocol.com" type="warn">
+<Callout title="Only sign this message on verora.pzza.works" type="warn">
   The message is the same everywhere, so its signature is your encryption key. Anyone who gets that
   signature can derive your key pair and decrypt every encrypted query and answer of your wallet. Sign it
-  only on veroraprotocol.com or in your own code using the SDK, and never on another site that asks for
+  only on verora.pzza.works or in your own code using the SDK, and never on another site that asks for
   it. If you build your own app with `deriveEncryptionKeyPair`, only request this signature on origins
   you trust and control.
 </Callout>

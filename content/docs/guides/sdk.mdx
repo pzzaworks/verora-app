@@ -36,7 +36,7 @@ const client = new VeroraClient({
   publicClient: createPublicClient({ chain: sepolia, transport: http(process.env.RPC_URL) }),
   walletClient: createWalletClient({ account, chain: sepolia, transport: http(process.env.RPC_URL) }),
   contracts,
-  apiUrl: 'https://api.veroraprotocol.com',
+  apiUrl: 'https://verora-api.pzza.works',
 });
 
 // Pick the best-rated active agent from the indexer
@@ -140,7 +140,7 @@ ready-to-deploy agent.
           publicClient,
           walletClient,
           contracts,
-          apiUrl: 'https://api.veroraprotocol.com',
+          apiUrl: 'https://verora-api.pzza.works',
         });
         ```
       </Tab>
@@ -160,7 +160,7 @@ ready-to-deploy agent.
           publicClient,
           walletClient,
           contracts,
-          apiUrl: 'https://api.veroraprotocol.com',
+          apiUrl: 'https://verora-api.pzza.works',
         });
         ```
       </Tab>

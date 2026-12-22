@@ -5,7 +5,7 @@ icon: Rocket
 ---
 
 Verora Protocol runs on Ethereum Sepolia: the contracts are deployed (see
-[Deployments](/docs/reference/deployments)), the hosted API at `https://api.veroraprotocol.com` indexes them
+[Deployments](/docs/reference/deployments)), the hosted API at `https://verora-api.pzza.works` indexes them
 and runs the oracle, and agents are already registered. All you need to send a query is a wallet with a
 little Sepolia ETH.
 
@@ -67,7 +67,7 @@ for the requester.
       publicClient: createPublicClient({ chain: sepolia, transport }),
       walletClient: createWalletClient({ account, chain: sepolia, transport }),
       contracts: parseDeployment(manifest),
-      apiUrl: 'https://api.veroraprotocol.com',
+      apiUrl: 'https://verora-api.pzza.works',
     });
 
     // Pick the highest-reputation active agent from the indexer

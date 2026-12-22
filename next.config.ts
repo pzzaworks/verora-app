@@ -66,6 +66,13 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // The site moved from veroraprotocol.com to verora.pzza.works; old links keep their path
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: '(?:www\\.)?veroraprotocol\\.com' }],
+        destination: 'https://verora.pzza.works/:path*',
+        permanent: true,
+      },
       // The site lives on the bare domain; www requests that reach the app move there permanently
       ...(siteHost.startsWith('www.')
         ? []

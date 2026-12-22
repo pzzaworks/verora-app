@@ -8,7 +8,7 @@
  * organic crawl. Safe to run repeatedly and idempotent.
  *
  * Verification file: public/358f270cbe0ab2c18e9d8304cedd6b86.txt is served at
- * https://veroraprotocol.com/358f270cbe0ab2c18e9d8304cedd6b86.txt and contains the key below.
+ * https://verora.pzza.works/358f270cbe0ab2c18e9d8304cedd6b86.txt and contains the key below.
  *
  * Usage:  pnpm indexnow               (submits every URL in the sitemap)
  * Deploys run it as the post-deployment command inside the fresh container,
@@ -18,7 +18,7 @@
  * container (or answer 502 while the proxy switches over).
  */
 
-const HOST = 'veroraprotocol.com';
+const HOST = 'verora.pzza.works';
 const KEY = '358f270cbe0ab2c18e9d8304cedd6b86';
 const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
 const PUBLIC_ORIGIN = `https://${HOST}`;
