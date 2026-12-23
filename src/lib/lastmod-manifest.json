@@ -8,8 +8,12 @@
     "sha256": "987997991a4ba40faa0eb34d44182ea2d784f93b9033b924106bde5d9dfaeba9"
   },
   "content/docs/faq.mdx": {
-    "modified": "2026-12-11T20:21:36.000Z",
-    "sha256": "dc4337e886b428729b3cfb6686eb6a914ab1a3cfe25ef6dd17fe30dd6a58e176"
+    "modified": "2026-12-23T08:47:31.333Z",
+    "sha256": "eed105ea17f358efec10006d078e4a70c780d1e35dfdba5f6499d76916cf9587"
+  },
+  "content/docs/guides/ai-in-smart-contracts.mdx": {
+    "modified": "2026-12-23T08:48:10.365Z",
+    "sha256": "3ac68cbd793bda9ff25ff798765eca6e74d49f9f54a4fb5cbc2ec4c677050876"
   },
   "content/docs/guides/consumer-contract.mdx": {
     "modified": "2026-12-11T20:21:36.000Z",
@@ -20,24 +24,24 @@
     "sha256": "33ee1357f1677073fac1e141418dd86d106ffe4ef7312ad2ad6965b9fdc70416"
   },
   "content/docs/guides/encryption.mdx": {
-    "modified": "2026-12-11T20:21:36.000Z",
-    "sha256": "22d224115ff865a6a62ecc625f6054c1e04f82768877df71a3489c197ee73fe1"
+    "modified": "2026-12-22T14:41:51.000Z",
+    "sha256": "e5c3b31e65a336e0438513b088fc08aaee0733e9fb86b6f02d070de8e6402672"
   },
   "content/docs/guides/local-development.mdx": {
-    "modified": "2026-12-16T18:07:21.000Z",
-    "sha256": "8a90c7dcae0a0b6cbf1a1cdabc7ddcd56480a5d5612be11b31a89a076f7bd96d"
+    "modified": "2026-12-22T14:41:51.000Z",
+    "sha256": "d7e6dd4d4b106b09548686131eb9b8969299c2336370dfa55a7c1a7f340a9f0d"
   },
   "content/docs/guides/meta.json": {
-    "modified": "2026-10-12T18:25:00.000Z",
-    "sha256": "a830f21b14bc084c61cd4bc20e5f5afc17c59574c3f164e2bc1289073ff134e5"
+    "modified": "2026-12-23T08:48:10.369Z",
+    "sha256": "d71c329006d77779340d3e78f5383b3792b66f6c3207fb68b27cd93021ab210d"
   },
   "content/docs/guides/running-an-agent.mdx": {
-    "modified": "2026-12-16T18:07:21.000Z",
-    "sha256": "176c6ca0f2db5158627c705b0aa7a92f0531310a33dbf745669f71cbd2071071"
+    "modified": "2026-12-22T14:41:51.000Z",
+    "sha256": "435cede092056292535018f8715717404f06aeff1121529159234a2d4550461a"
   },
   "content/docs/guides/sdk.mdx": {
-    "modified": "2026-12-11T20:21:36.000Z",
-    "sha256": "6c1cb34cf5aa6340882db9dd8215a749953950ef66bb2d87c554695e76bc82cc"
+    "modified": "2026-12-22T14:41:51.000Z",
+    "sha256": "959ebfda94839b02cecdfc7a7f1738e75f3e54942fa6aef13ab5c5710b9f6831"
   },
   "content/docs/guides/staking.mdx": {
     "modified": "2026-12-11T20:21:36.000Z",
@@ -52,16 +56,16 @@
     "sha256": "2be9b7cf27de083acf61133940605cd2f40fbc953c6663db46929b813a3c20bc"
   },
   "content/docs/quickstart.mdx": {
-    "modified": "2026-12-16T18:07:21.000Z",
-    "sha256": "13d107878e22c3e8ea9213c978c05aff024ad109a5ed4270a98f607546349eee"
+    "modified": "2026-12-22T14:41:51.000Z",
+    "sha256": "2e7a8ee6708b5c50596721c15986431aef6dd860440348fe254d5a3939cbc369"
   },
   "content/docs/reference/agent-protocol.mdx": {
     "modified": "2026-12-11T20:21:36.000Z",
     "sha256": "c8c9dc01f9e849f385aef4c97269e57375bc3d9fc64ccb5d4602cb4a9df860ea"
   },
   "content/docs/reference/configuration.mdx": {
-    "modified": "2026-12-16T18:07:21.000Z",
-    "sha256": "3cdf6e09cf98e5c4d54d076c2fc9b912c0cf47910e72dbb3af6be25eff7d7a76"
+    "modified": "2026-12-22T14:41:51.000Z",
+    "sha256": "f6c94b7dbe0e80d0159a3c5eb8557de6c8ccfd1a93e9837f800e9f04a46505c2"
   },
   "content/docs/reference/contracts/agent-registry.mdx": {
     "modified": "2026-12-11T20:21:36.000Z",
@@ -96,8 +100,8 @@
     "sha256": "cc36e8d5aaa6939d291a5d1133d5402cc49f22caa40406eb0fa39566cb271c8b"
   },
   "content/docs/reference/deployments.mdx": {
-    "modified": "2026-12-16T18:07:21.000Z",
-    "sha256": "fba5cbe58df6589524542f7658a03d0cfb26b40d9354762c24eafc6679c90a0d"
+    "modified": "2026-12-22T14:41:51.000Z",
+    "sha256": "6ca2acac96fe5440d35a43bedb27c648722ce84f67213c41e9f7459130fa07a8"
   },
   "content/docs/reference/fees.mdx": {
     "modified": "2026-12-11T20:21:36.000Z",
@@ -112,16 +116,16 @@
     "sha256": "153d0b564fe080486c164fdb83a03a3ee407604ef2bccb90547a05640c3153b0"
   },
   "content/docs/reference/rest-api.mdx": {
-    "modified": "2026-12-11T20:21:36.000Z",
-    "sha256": "1a8162c5ffbbd82a1efd8929c8248bca79b18ecf687c8dca1dc4464af7bef8ef"
+    "modified": "2026-12-22T14:41:51.000Z",
+    "sha256": "29da1f002ea054751970c93020dd7a2ca87af4c28500b0f221bb64f824e9d1bd"
   },
   "content/docs/reference/sdk.mdx": {
-    "modified": "2026-12-11T20:21:36.000Z",
-    "sha256": "6e79605d367b27c5b7d5a3bd6136093f1fad4d980838f7055d503c95ded289e1"
+    "modified": "2026-12-22T14:41:51.000Z",
+    "sha256": "4cde4a957420986089466bde84f527ae23c3ad30a4be2d76fcf46d102a39eb91"
   },
   "content/docs/security.mdx": {
-    "modified": "2026-12-16T18:07:29.000Z",
-    "sha256": "663a39a0a4128f99ac2a1e873802ae174d253710956fa16433e9ca4353155c1a"
+    "modified": "2026-12-22T16:06:04.000Z",
+    "sha256": "8d053b6cfd459acf6602b133e1659ccf4c9c3231183c80b70022d3ff4f0f394b"
   },
   "src/app/page.tsx": {
     "modified": "2026-12-11T16:27:03.000Z",

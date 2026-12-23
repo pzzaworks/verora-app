@@ -56,6 +56,8 @@ export const siteJsonLd: JsonLdNode[] = [
     '@id': appId,
     name: siteConfig.name,
     applicationCategory: 'DeveloperApplication',
+    disambiguatingDescription:
+      'An AI oracle network on the Ethereum Sepolia testnet, made by the software studio pzzaworks. Not related to ORA Protocol or Verora AI.',
     operatingSystem: 'Web',
     url: siteConfig.url,
     description: siteConfig.description,

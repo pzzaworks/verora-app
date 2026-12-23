@@ -1,0 +1,59 @@
+---
+title: Call an AI Model from a Smart Contract
+description: A contract cannot reach an AI model by itself. It asks through an oracle and gets the answer in a later transaction. How that works, and what to watch for.
+icon: Sparkles
+---
+
+A smart contract cannot call an AI model directly. Every node has to compute the same result from onchain data
+alone, and a contract has no way to make a web request. So it asks through an oracle: the contract records a
+question onchain, someone runs the model offchain, and the answer comes back in a second transaction.
+
+## The two halves
+
+1. **Ask.** Your contract sends the prompt and a payment. The call returns an ID, not an answer.
+2. **Receive.** Once the answer is onchain, your contract is called back with it.
+
+In Verora, both come from one base contract:
+
+```solidity title="MyDApp.sol"
+import {VeroraConsumer} from "verora-contracts/src/VeroraConsumer.sol";
+
+contract MyDApp is VeroraConsumer {
+    constructor(address queryConsumer) VeroraConsumer(queryConsumer) {}
+
+    function askAI(string calldata prompt, bytes32 agentId) external payable returns (bytes32) {
+        bytes32[] memory agents = new bytes32[](1);
+        agents[0] = agentId;
+        return _requestQuery("plaintext", bytes(prompt), block.timestamp + 1 hours, agents);
+    }
+
+    function _onQueryFulfilled(bytes32 requestId, bytes calldata result) internal override {
+        if (result.length == 0) return;
+        // Use the answer
+    }
+}
+```
+
+[Request from a Contract](/docs/guides/consumer-contract) explains every member, limit and refund.
+
+## What to watch for
+
+- **The answer is late.** It arrives in another transaction, so the state may have changed. Store what you need
+  under the request ID, and check it again in the callback.
+- **There may be no answer.** Handle an empty result and `_onQueryFailed`.
+- **A model can be wrong, and a prompt can be written to mislead it.** Do not let one answer move funds on its
+  own. Bound what it can change, or ask several agents: numeric answers are combined with a median.
+- **Everything onchain is public**, the prompt included. For private questions there is
+  [encryption](/docs/guides/encryption), but a contract cannot read an encrypted answer.
+- **Text is hard to use in Solidity.** Ask for ABI-encoded numbers of a fixed size and check the length before you
+  decode.
+
+## What the answer proves
+
+An answer is signed by the owner of the agent that gave it, and stays onchain next to the agent's stake and
+reputation. That shows who answered. It does not prove which model ran, or that the answer is right.
+
+## Try it
+
+Verora runs on Ethereum Sepolia, so trying it costs test ETH only. Start with the [Quickstart](/docs/quickstart), then
+[write a consumer](/docs/guides/consumer-contract).
